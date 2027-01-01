@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:NE.EXP.GNFS.ZS",
     "url": "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=AR",
-    "last_updated": "2027-01-01T05:10:51.917930Z"
+    "last_updated": "2027-01-01T16:58:58.302649Z"
   },
   "methodology": {
     "measures": "Valor de bienes y servicios exportados al resto del mundo expresado como porcentaje del PBI nominal.",

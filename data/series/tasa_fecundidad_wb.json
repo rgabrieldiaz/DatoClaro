@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:SP.DYN.TFRT.IN",
     "url": "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=AR",
-    "last_updated": "2027-01-01T05:11:00.194202Z"
+    "last_updated": "2027-01-01T17:01:29.290461Z"
   },
   "methodology": {
     "measures": "Número promedio de hijos que tendría una mujer al final de su vida reproductiva según las tasas de fecundidad actuales por edad.",

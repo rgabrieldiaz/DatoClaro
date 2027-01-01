@@ -16,7 +16,7 @@
     "api_provider": "argentina_datos",
     "external_id": "finanzas/indices/riesgo-pais",
     "url": "https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais.html",
-    "last_updated": "2027-01-01T05:10:50.405779Z"
+    "last_updated": "2027-01-01T16:58:27.629192Z"
   },
   "methodology": {
     "measures": "Diferencial de rendimiento en puntos básicos entre bonos soberanos argentinos en dólares y bonos del Tesoro de EE. UU.",

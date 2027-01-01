@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:SP.POP.TOTL",
     "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AR",
-    "last_updated": "2027-01-01T05:10:59.416358Z"
+    "last_updated": "2027-01-01T17:01:28.989649Z"
   },
   "methodology": {
     "measures": "Estimación de la población total residente a mitad de año, incorporando resultados censales y proyecciones demográficas.",

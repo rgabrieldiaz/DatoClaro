@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:NE.IMP.GNFS.ZS",
     "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=AR",
-    "last_updated": "2027-01-01T05:10:52.836963Z"
+    "last_updated": "2027-01-01T16:58:58.468251Z"
   },
   "methodology": {
     "measures": "Valor de bienes y servicios importados del resto del mundo expresado como porcentaje del PBI nominal.",
