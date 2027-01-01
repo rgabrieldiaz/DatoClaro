@@ -6,6 +6,7 @@ import {
   loadAllSeries,
   loadDeflators,
   loadGovernments,
+  loadPerspectives,
 } from "@/lib/data-loader";
 import type { BoardId } from "@/types/series";
 
@@ -42,10 +43,11 @@ const BOARDS_META: Array<{
 ];
 
 export default async function HomePage() {
-  const [allSeries, deflators, governments] = await Promise.all([
+  const [allSeries, deflators, governments, perspectives] = await Promise.all([
     loadAllSeries(),
     loadDeflators(),
     loadGovernments(),
+    loadPerspectives(),
   ]);
 
   return (
@@ -125,6 +127,7 @@ export default async function HomePage() {
                 allSeries={allSeries}
                 deflators={deflators}
                 governments={governments}
+                perspectives={perspectives}
               />
             </Suspense>
           </div>

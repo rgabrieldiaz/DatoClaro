@@ -8,6 +8,7 @@ import { AnalysisSteps } from "@/components/detector/AnalysisSteps";
 import { RadiografiaCard } from "@/components/detector/RadiografiaCard";
 import { MethodologyDrawer } from "@/components/charts/MethodologyDrawer";
 import { VerifiableCardModal } from "@/components/export/VerifiableCardModal";
+import type { EconomicPerspective } from "@/lib/data-loader";
 import type { DetectorAnalysis } from "@/lib/detector-prompt";
 import { applySuperSwitch } from "@/lib/transforms";
 import { buildShareUrl, parseChartState } from "@/lib/url-state";
@@ -21,12 +22,14 @@ export interface DetectorHomeClientProps {
   allSeries: SeriesV1[];
   deflators: DeflatorsFile;
   governments: GovernmentPeriod[];
+  perspectives?: EconomicPerspective[];
 }
 
 export function DetectorHomeClient({
   allSeries,
   deflators,
   governments,
+  perspectives = [],
 }: DetectorHomeClientProps) {
   const searchParams = useSearchParams();
   const activeUnit = parseChartState(searchParams).unit;
@@ -156,6 +159,9 @@ export function DetectorHomeClient({
           analysis={analysis}
           series={matchedSeries}
           availableOverlays={availableOverlays}
+          perspectives={perspectives.filter(
+            (p) => p.board === matchedSeries.board
+          )}
           deflators={deflators}
           governments={governments}
           activeUnit={activeUnit}

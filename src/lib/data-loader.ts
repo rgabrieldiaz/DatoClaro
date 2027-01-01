@@ -22,6 +22,15 @@ export interface HistoricalEvent {
   source_url: string;
 }
 
+export interface EconomicPerspective {
+  id: string;
+  board: BoardId;
+  school: string;
+  summary: string;
+  source_name: string;
+  source_url: string;
+}
+
 const DATA_DIR = path.join(process.cwd(), "data");
 const SERIES_DIR = path.join(DATA_DIR, "series");
 const SAFE_ID_PATTERN = /^[a-z0-9_]+$/;
@@ -101,6 +110,13 @@ export async function loadGovernments(): Promise<GovernmentPeriod[]> {
 export async function loadEvents(): Promise<HistoricalEvent[]> {
   const data = await readJsonFile<HistoricalEvent[]>(
     path.join(DATA_DIR, "events.json")
+  );
+  return data ?? [];
+}
+
+export async function loadPerspectives(): Promise<EconomicPerspective[]> {
+  const data = await readJsonFile<EconomicPerspective[]>(
+    path.join(DATA_DIR, "perspectives.json")
   );
   return data ?? [];
 }

@@ -7,6 +7,7 @@ import {
   type HighlightWindow,
   type OverlaySeries,
 } from "@/components/charts/TimeSeriesChart";
+import type { EconomicPerspective } from "@/lib/data-loader";
 import type { DetectorAnalysis, DetectorFlag } from "@/lib/detector-prompt";
 import { applySuperSwitch } from "@/lib/transforms";
 import type {
@@ -30,6 +31,7 @@ export interface RadiografiaCardProps {
   analysis: DetectorAnalysis;
   series: SeriesV1;
   availableOverlays: SeriesV1[];
+  perspectives?: EconomicPerspective[];
   deflators: DeflatorsFile;
   governments: GovernmentPeriod[];
   activeUnit: SuperSwitchUnit;
@@ -43,6 +45,7 @@ export function RadiografiaCard({
   analysis,
   series,
   availableOverlays,
+  perspectives = [],
   deflators,
   governments,
   activeUnit,
@@ -53,6 +56,7 @@ export function RadiografiaCard({
   const [showGovernments, setShowGovernments] = useState(true);
   const [rangePreset, setRangePreset] = useState<"5Y" | "10Y" | "MAX">("10Y");
   const [enabledOverlayIds, setEnabledOverlayIds] = useState<string[]>([]);
+  const [showPerspectives, setShowPerspectives] = useState(false);
 
   const transformed = useMemo(
     () => applySuperSwitch(series, activeUnit, deflators),
@@ -207,6 +211,53 @@ export function RadiografiaCard({
               </button>
             );
           })}
+        </div>
+      )}
+
+      {perspectives.length > 0 && (
+        <div className="border-t border-black">
+          <button
+            type="button"
+            onClick={() => setShowPerspectives((prev) => !prev)}
+            aria-expanded={showPerspectives}
+            className="swiss-invert flex w-full items-center justify-between px-5 py-3.5 text-left text-xs font-bold uppercase tracking-widest"
+          >
+            <span>
+              ¿QUÉ FALTA EN LA FOTO? / ENFOQUES ECONÓMICOS ATRIBUIDOS (
+              {perspectives.length})
+            </span>
+            <span>{showPerspectives ? "−" : "+"}</span>
+          </button>
+
+          {showPerspectives && (
+            <div className="grid grid-cols-1 border-t border-black md:grid-cols-2">
+              {perspectives.map((p, idx) => (
+                <article
+                  key={p.id}
+                  className={`flex flex-col justify-between gap-3 p-5 ${
+                    idx % 2 === 0
+                      ? "border-b border-black md:border-b-0 md:border-r"
+                      : ""
+                  }`}
+                >
+                  <div className="space-y-2">
+                    <h4 className="text-[11px] font-bold uppercase tracking-widest">
+                      {p.school}
+                    </h4>
+                    <p className="text-xs leading-relaxed">{p.summary}</p>
+                  </div>
+                  <a
+                    href={p.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] font-bold uppercase tracking-wider underline"
+                  >
+                    {p.source_name} ↗
+                  </a>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

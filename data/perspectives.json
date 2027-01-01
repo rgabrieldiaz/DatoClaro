@@ -1,0 +1,66 @@
+[
+  {
+    "id": "inflacion_monetario",
+    "board": "inflacion-moneda",
+    "school": "Enfoque monetario / ortodoxo",
+    "summary": "En economías con baja demanda de dinero local, la expansión sostenida de agregados monetarios para financiar déficit fiscal tiende a trasladarse a precios y tipo de cambio.",
+    "source_name": "FMI — Manual / Working Papers sobre inflación",
+    "source_url": "https://www.imf.org/en/Publications/fandd"
+  },
+  {
+    "id": "inflacion_estructural",
+    "board": "inflacion-moneda",
+    "school": "Enfoque estructural / multicausal",
+    "summary": "Además de factores monetarios, analiza la inercia de contratos indexados, saltos en el tipo de cambio, ajustes de precios relativos (tarifas) y restricciones externas.",
+    "source_name": "CEPAL — Estudio Económico de América Latina y el Caribe",
+    "source_url": "https://www.cepal.org/es/publicaciones"
+  },
+  {
+    "id": "actividad_oferta",
+    "board": "actividad-empleo",
+    "school": "Enfoque de oferta y estabilidad macro",
+    "summary": "Vincula el crecimiento sostenido del producto y el empleo formal con certidumbre macroeconómica, baja inflación, inversión privada, productividad y apertura comercial.",
+    "source_name": "Banco Mundial — Perspectivas Económicas Mundiales",
+    "source_url": "https://www.worldbank.org/en/publication/global-economic-prospects"
+  },
+  {
+    "id": "actividad_demanda",
+    "board": "actividad-empleo",
+    "school": "Enfoque de demanda agregada",
+    "summary": "Enfatiza el rol del consumo interno, el poder adquisitivo del salario y la inversión pública como determinantes de corto y mediano plazo del ciclo y la capacidad instalada.",
+    "source_name": "OIT — Perspectivas Sociales y del Empleo en el Mundo",
+    "source_url": "https://www.ilo.org/es/research-and-publications"
+  },
+  {
+    "id": "fiscal_sostenibilidad",
+    "board": "cuentas-publicas",
+    "school": "Enfoque de sostenibilidad fiscal",
+    "summary": "Sostiene que déficits persistentes reducen el espacio fiscal, encarecen el financiamiento soberano y aumentan la vulnerabilidad ante reversiones de flujos de capitales.",
+    "source_name": "FMI — Fiscal Monitor",
+    "source_url": "https://www.imf.org/en/Publications/FM"
+  },
+  {
+    "id": "fiscal_contracio",
+    "board": "cuentas-publicas",
+    "school": "Enfoque contracíclico / distributivo",
+    "summary": "Evalúa el impacto del ajuste del gasto sobre el nivel de actividad en recesión y destaca la composición progresiva o regresiva de la recaudación tributaria.",
+    "source_name": "CEPAL — Panorama Fiscal de América Latina",
+    "source_url": "https://www.cepal.org/es/temas/politica-fiscal"
+  },
+  {
+    "id": "pobreza_macro",
+    "board": "pobreza-ingresos",
+    "school": "Enfoque de estabilidad e ingresos reales",
+    "summary": "Señala que la desaceleración inflacionaria y la recuperación del crecimiento del empleo registrado constituyen el principal canal de mejora sostenida del poder adquisitivo.",
+    "source_name": "Banco Mundial — Poverty and Inequality Platform",
+    "source_url": "https://pip.worldbank.org/"
+  },
+  {
+    "id": "pobreza_multidimensional",
+    "board": "pobreza-ingresos",
+    "school": "Enfoque multidimensional y protección social",
+    "summary": "Subraya que la pobreza monetaria por ingresos no captura carencias estructurales en vivienda, educación, salud, acceso a servicios básicos ni segmentación laboral.",
+    "source_name": "OPHI (Oxford) — Multidimensional Poverty Index",
+    "source_url": "https://ophi.org.uk/global-mpi"
+  }
+]
