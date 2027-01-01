@@ -17,6 +17,7 @@ const eslintConfig = [
       "node_modules/**",
       ".venv/**",
       "docs/referencias-chat/**",
+      "next-env.d.ts",
     ],
   },
 ];

@@ -15,26 +15,26 @@ interface UnitOption {
 const UNIT_OPTIONS: UnitOption[] = [
   {
     value: "nominal",
-    label: "Nominal",
-    shortLabel: "Nom.",
+    label: "NOMINAL",
+    shortLabel: "NOM",
     title: "Valores nominales en moneda de origen",
   },
   {
     value: "constant_ipc",
-    label: "Constante (IPC)",
+    label: "IPC",
     shortLabel: "IPC",
     title: "Valores ajustados por inflación (IPC Nacional empalmado)",
   },
   {
     value: "usd_ccl",
-    label: "USD (CCL)",
+    label: "USD",
     shortLabel: "USD",
     title: "Valores convertidos a dólares Contado con Liquidación",
   },
   {
     value: "pct_gdp",
     label: "% PBI",
-    shortLabel: "% PBI",
+    shortLabel: "%PBI",
     title: "Valores expresados como porcentaje del PBI nominal",
   },
 ];
@@ -75,9 +75,9 @@ export function SuperSwitch({
     <div
       role="radiogroup"
       aria-label="Selector global de unidad de medida"
-      className={`inline-flex items-center border border-[#E5E7EB] bg-[#F9F9F7] p-0.5 rounded-md ${className}`}
+      className={`flex h-full items-stretch ${className}`}
     >
-      {UNIT_OPTIONS.map((opt) => {
+      {UNIT_OPTIONS.map((opt, idx) => {
         const isActive = activeUnit === opt.value;
         const isSupported =
           opt.value === "nominal" ||
@@ -96,12 +96,14 @@ export function SuperSwitch({
                 : `${opt.title} (no aplica a este indicador porcentual)`
             }
             onClick={() => handleSelect(opt.value)}
-            className={`rounded px-2.5 py-1.5 font-mono text-[11px] font-medium transition-colors tabular-nums sm:px-3 sm:text-xs ${
+            className={`swiss-invert flex-1 px-3 py-2 text-[11px] font-bold uppercase tracking-widest tabular-nums ${
+              idx < UNIT_OPTIONS.length - 1 ? "border-r border-black" : ""
+            } ${
               isActive
-                ? "bg-[#0F766E] text-white"
+                ? "bg-black text-white"
                 : isSupported
-                  ? "text-[#4B5563] hover:bg-white hover:text-[#111827]"
-                  : "text-[#9CA3AF] hover:bg-white/70"
+                  ? "bg-white text-black"
+                  : "bg-white text-neutral-400"
             }`}
           >
             <span className="hidden sm:inline">{opt.label}</span>

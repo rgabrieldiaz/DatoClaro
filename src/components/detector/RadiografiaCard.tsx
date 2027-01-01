@@ -16,25 +16,13 @@ import type {
   SuperSwitchUnit,
 } from "@/types/series";
 
-const FLAG_META: Record<
-  DetectorFlag,
-  { label: string; tone: "amber" | "neutral" }
-> = {
-  short_window: { label: "Recorte temporal (< 12 meses)", tone: "amber" },
-  nominal_data: { label: "Sin ajustar por inflación", tone: "amber" },
-  unadjusted_seasonality: { label: "Sin desestacionalizar", tone: "amber" },
-  missing_international_context: {
-    label: "Sin contexto regional",
-    tone: "neutral",
-  },
-  non_measurable_opinion: {
-    label: "Frase sin indicador medible",
-    tone: "neutral",
-  },
-  series_not_available: {
-    label: "Serie aún no integrada",
-    tone: "neutral",
-  },
+const FLAG_META: Record<DetectorFlag, string> = {
+  short_window: "RECORTE TEMPORAL (< 12 MESES)",
+  nominal_data: "SIN AJUSTAR POR INFLACIÓN",
+  unadjusted_seasonality: "SIN DESESTACIONALIZAR",
+  missing_international_context: "SIN CONTEXTO REGIONAL",
+  non_measurable_opinion: "FRASE SIN INDICADOR MEDIBLE",
+  series_not_available: "SERIE AÚN NO INTEGRADA",
 };
 
 export interface RadiografiaCardProps {
@@ -111,95 +99,79 @@ export function RadiografiaCard({
   const latestObs = visibleObservations[visibleObservations.length - 1];
 
   return (
-    <section className="w-full space-y-5 rounded-lg border border-[#E5E7EB] bg-white p-5 sm:p-6">
-      <div className="space-y-3 border-b border-[#E5E7EB] pb-4">
-        <p className="text-xs text-[#4B5563]">
-          Consulta: <span className="italic text-[#111827]">«{claim}»</span>
+    <section className="w-full border border-black bg-white">
+      <div className="space-y-3 border-b border-black p-5 sm:p-6">
+        <p className="text-xs font-bold uppercase tracking-widest">
+          CONSULTA: «{claim}»
         </p>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded border border-[#0F766E]/25 bg-[#0F766E]/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#0F766E]">
-            Nivel {series.tier} · {series.source.institution}
+          <span className="border border-black bg-black px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+            NIVEL {series.tier} · {series.source.institution}
           </span>
 
           {analysis.mode === "local_fallback" && (
-            <span className="rounded border border-[#E5E7EB] bg-[#F9F9F7] px-2.5 py-0.5 font-mono text-[11px] text-[#4B5563]">
-              Búsqueda local por palabras clave
+            <span className="border border-black bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest">
+              BÚSQUEDA LOCAL
             </span>
           )}
 
-          {analysis.flags.map((flag) => {
-            const meta = FLAG_META[flag];
-            return (
-              <span
-                key={flag}
-                className={`rounded border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                  meta.tone === "amber"
-                    ? "border-[#C2410C]/25 bg-[#C2410C]/10 text-[#C2410C]"
-                    : "border-[#E5E7EB] bg-[#F9F9F7] text-[#4B5563]"
-                }`}
-              >
-                {meta.label}
-              </span>
-            );
-          })}
+          {analysis.flags.map((flag) => (
+            <span
+              key={flag}
+              className="border border-black bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-widest"
+            >
+              {FLAG_META[flag]}
+            </span>
+          ))}
         </div>
 
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-2xl font-semibold text-[#111827]">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1">
+          <h3 className="text-2xl font-black uppercase tracking-tight">
             {series.title}
-          </h2>
+          </h3>
           {latestObs && (
-            <p className="font-mono text-sm text-[#4B5563] tabular-nums">
-              Último dato:{" "}
-              <strong className="text-[#111827]">
-                {new Intl.NumberFormat("es-AR", {
-                  maximumFractionDigits: 2,
-                }).format(latestObs.value)}{" "}
-                {transformed.unitLabel}
-              </strong>{" "}
-              ({latestObs.date})
+            <p className="font-mono text-sm font-bold uppercase tabular-nums">
+              ÚLTIMO:{" "}
+              {new Intl.NumberFormat("es-AR", {
+                maximumFractionDigits: 2,
+              }).format(latestObs.value)}{" "}
+              {transformed.unitLabel} ({latestObs.date})
             </p>
           )}
         </div>
-
-        {transformed.notice && (
-          <p className="font-mono text-[11px] text-[#4B5563]">
-            {transformed.notice}
-          </p>
-        )}
       </div>
 
-      <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex rounded-md border border-[#E5E7EB] bg-[#F9F9F7] p-0.5">
-            {(["5Y", "10Y", "MAX"] as const).map((preset) => (
-              <button
-                key={preset}
-                type="button"
-                onClick={() => setRangePreset(preset)}
-                className={`rounded px-2.5 py-1 font-mono text-[11px] font-medium transition ${
-                  rangePreset === preset
-                    ? "bg-white text-[#111827]"
-                    : "text-[#4B5563] hover:text-[#111827]"
-                }`}
-              >
-                {preset === "MAX" ? "Máx" : preset.replace("Y", "A")}
-              </button>
-            ))}
-          </div>
-
-          <label className="inline-flex cursor-pointer items-center gap-2 font-mono text-[11px] text-[#4B5563]">
-            <input
-              type="checkbox"
-              checked={showGovernments}
-              onChange={(e) => setShowGovernments(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-[#E5E7EB] accent-[#0F766E]"
-            />
-            Bandas presidenciales
-          </label>
+      <div className="flex flex-wrap items-stretch justify-between border-b border-black">
+        <div className="flex items-stretch">
+          {(["5Y", "10Y", "MAX"] as const).map((preset) => (
+            <button
+              key={preset}
+              type="button"
+              onClick={() => setRangePreset(preset)}
+              className={`swiss-invert border-r border-black px-4 py-2.5 text-xs font-bold uppercase tracking-widest ${
+                rangePreset === preset
+                  ? "bg-black text-white"
+                  : "bg-white text-black"
+              }`}
+            >
+              {preset === "MAX" ? "MÁX" : preset.replace("Y", "A")}
+            </button>
+          ))}
         </div>
 
+        <label className="flex cursor-pointer items-center gap-2 border-l border-black px-4 py-2.5 text-xs font-bold uppercase tracking-widest">
+          <input
+            type="checkbox"
+            checked={showGovernments}
+            onChange={(e) => setShowGovernments(e.target.checked)}
+            className="h-3.5 w-3.5 accent-black"
+          />
+          BANDAS PRESIDENCIALES
+        </label>
+      </div>
+
+      <div className="p-4 sm:p-5">
         <TimeSeriesChart
           title={series.short_title}
           unitLabel={transformed.unitLabel}
@@ -215,9 +187,9 @@ export function RadiografiaCard({
       </div>
 
       {availableOverlays.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#E5E7EB] pt-4">
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-            Sumar contexto:
+        <div className="flex flex-wrap items-center gap-2 border-t border-black px-5 py-4">
+          <span className="text-[11px] font-bold uppercase tracking-widest">
+            SUMAR CONTEXTO:
           </span>
           {availableOverlays.map((ov) => {
             const active = enabledOverlayIds.includes(ov.id);
@@ -226,10 +198,8 @@ export function RadiografiaCard({
                 key={ov.id}
                 type="button"
                 onClick={() => toggleOverlay(ov.id)}
-                className={`rounded border px-2.5 py-1 text-xs font-medium transition ${
-                  active
-                    ? "border-[#0F766E] bg-[#0F766E]/10 text-[#0F766E]"
-                    : "border-[#E5E7EB] bg-[#F9F9F7] text-[#4B5563] hover:text-[#111827]"
+                className={`swiss-invert border border-black px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
+                  active ? "bg-black text-white" : "bg-white text-black"
                 }`}
               >
                 {active ? "− " : "+ "}
@@ -240,21 +210,20 @@ export function RadiografiaCard({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] pt-4">
+      <div className="grid grid-cols-1 border-t border-black sm:grid-cols-2">
         <button
           type="button"
           onClick={onOpenMethodology}
-          className="rounded-md border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#111827] transition hover:bg-[#F9F9F7]"
+          className="swiss-invert border-b border-black px-5 py-4 text-left text-xs font-bold uppercase tracking-widest sm:border-b-0 sm:border-r"
         >
-          Ver fuente y metodología
+          VER FUENTE Y METODOLOGÍA ↗
         </button>
-
         <button
           type="button"
           onClick={onOpenExport}
-          className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0d645d]"
+          className="swiss-invert bg-black px-5 py-4 text-left text-xs font-bold uppercase tracking-widest text-white"
         >
-          Descargar Tarjeta Verificable
+          DESCARGAR TARJETA VERIFICABLE ↓
         </button>
       </div>
     </section>

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 const STEPS = [
-  "Detectando variable y período citado...",
-  "Consultando serie histórica oficial en el repositorio...",
-  "Verificando ajustes, rupturas y contexto comparable...",
+  "DETECTANDO VARIABLE Y PERÍODO CITADO...",
+  "CONSULTANDO SERIE HISTÓRICA EN /DATA...",
+  "VERIFICANDO AJUSTES, RUPTURAS Y CONTEXTO...",
 ];
 
 export function AnalysisSteps() {
@@ -22,12 +22,12 @@ export function AnalysisSteps() {
 
   return (
     <div
-      className="w-full max-w-2xl rounded-lg border border-[#E5E7EB] bg-white p-5"
+      className="w-full border border-black bg-white p-5"
       role="status"
       aria-live="polite"
     >
-      <p className="mb-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-        Procesando consulta
+      <p className="mb-3 text-[11px] font-bold uppercase tracking-widest">
+        PROCESANDO CONSULTA
       </p>
       <ul className="space-y-2.5">
         {STEPS.map((label, idx) => {
@@ -37,21 +37,13 @@ export function AnalysisSteps() {
           return (
             <li
               key={label}
-              className={`flex items-center gap-3 font-mono text-xs transition-opacity ${
-                isDone
-                  ? "text-[#0F766E]"
-                  : isCurrent
-                    ? "text-[#111827]"
-                    : "text-[#9CA3AF]"
+              className={`flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-wider ${
+                isDone || isCurrent ? "text-black" : "text-neutral-400"
               }`}
             >
               <span
-                className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] ${
-                  isDone
-                    ? "border-[#0F766E] bg-[#0F766E] text-white"
-                    : isCurrent
-                      ? "border-[#0F766E] text-[#0F766E]"
-                      : "border-[#E5E7EB]"
+                className={`inline-flex h-5 w-5 shrink-0 items-center justify-center border border-black text-[10px] ${
+                  isDone ? "bg-black text-white" : "bg-white text-black"
                 }`}
               >
                 {isDone ? "✓" : idx + 1}

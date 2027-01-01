@@ -35,33 +35,33 @@ export function ClaimInput({
   };
 
   return (
-    <div className="w-full max-w-3xl space-y-4">
+    <div className="w-full space-y-4">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-2 rounded-lg border border-[#E5E7EB] bg-white p-2 sm:flex-row sm:items-center"
+        className="flex flex-col border border-black bg-white sm:flex-row sm:items-stretch"
       >
         <input
           type="text"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Pegá una frase, un titular o un dato que quieras poner en contexto..."
+          placeholder="PEGÁ UNA FRASE, TITULAR O DATO ECONÓMICO..."
           maxLength={500}
           disabled={isLoading}
           aria-label="Frase o titular económico a analizar"
-          className="w-full flex-1 bg-transparent px-3 py-2.5 text-sm text-[#111827] placeholder-[#6B7280] focus:outline-none disabled:opacity-60"
+          className="w-full flex-1 bg-white px-4 py-4 text-xs font-bold uppercase tracking-wider text-black placeholder-neutral-400 focus:outline-none disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={isLoading || value.trim().length < 4}
-          className="shrink-0 rounded-md bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0d645d] disabled:cursor-not-allowed disabled:opacity-50"
+          className="swiss-invert shrink-0 border-t border-black bg-black px-8 py-4 text-xs font-bold uppercase tracking-widest text-white disabled:cursor-not-allowed disabled:opacity-40 sm:border-l sm:border-t-0"
         >
-          {isLoading ? "Analizando..." : "Analizar"}
+          {isLoading ? "ANALIZANDO..." : "ANALIZAR →"}
         </button>
       </form>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-[#4B5563]">
-          Probar con:
+        <span className="text-[11px] font-bold uppercase tracking-widest">
+          EJEMPLOS:
         </span>
         {EXAMPLE_CLAIMS.map((example) => (
           <button
@@ -69,7 +69,7 @@ export function ClaimInput({
             type="button"
             onClick={() => handleChipClick(example)}
             disabled={isLoading}
-            className="rounded border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs text-[#4B5563] transition hover:border-[#0F766E]/40 hover:text-[#111827] disabled:opacity-50"
+            className="swiss-invert border border-black bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider disabled:opacity-50"
           >
             «{example}»
           </button>

@@ -31,18 +31,6 @@ const DIMENSIONS: Record<CardFormat, { width: number; height: number }> = {
   "1:1": { width: 1080, height: 1080 },
 };
 
-const COLORS = {
-  paper: "#F9F9F7",
-  surface: "#FFFFFF",
-  border: "#E5E7EB",
-  inkPrimary: "#111827",
-  inkSecondary: "#4B5563",
-  teal: "#0F766E",
-  tealSoft: "rgba(15, 118, 110, 0.10)",
-  amber: "#C2410C",
-  amberSoft: "rgba(194, 65, 12, 0.10)",
-};
-
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -51,44 +39,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.onerror = reject;
     img.src = src;
   });
-}
-
-function drawRoundedRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  ctx.beginPath();
-  ctx.roundRect(x, y, w, h, r);
-  ctx.closePath();
-}
-
-function drawPill(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  bgColor: string,
-  textColor: string
-): number {
-  ctx.font = "600 13px 'Inter', system-ui, sans-serif";
-  const textWidth = ctx.measureText(text).width;
-  const padX = 12;
-  const pillW = textWidth + padX * 2;
-  const pillH = 26;
-
-  drawRoundedRect(ctx, x, y, pillW, pillH, 6);
-  ctx.fillStyle = bgColor;
-  ctx.fill();
-
-  ctx.fillStyle = textColor;
-  ctx.textBaseline = "middle";
-  ctx.fillText(text, x + padX, y + pillH / 2 + 0.5);
-
-  return pillW;
 }
 
 export function VerifiableCardModal({
@@ -122,97 +72,73 @@ export function VerifiableCardModal({
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      ctx.fillStyle = COLORS.paper;
+      ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, width, height);
 
-      const pad = format === "16:9" ? 36 : 44;
+      const pad = format === "16:9" ? 32 : 40;
       const innerW = width - pad * 2;
       const innerH = height - pad * 2;
 
-      drawRoundedRect(ctx, pad, pad, innerW, innerH, 10);
-      ctx.fillStyle = COLORS.surface;
-      ctx.fill();
-      ctx.strokeStyle = COLORS.border;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, pad, innerW, innerH);
 
-      const contentX = pad + 32;
-      const contentW = innerW - 64;
-      let cursorY = pad + 30;
+      const contentX = pad + 28;
+      const contentW = innerW - 56;
+      let cursorY = pad + 28;
 
-      ctx.fillStyle = COLORS.teal;
-      ctx.font = "700 13px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#000000";
+      ctx.font = "900 13px 'JetBrains Mono', monospace";
       ctx.textBaseline = "top";
       ctx.fillText(
-        `${BRAND_CONFIG.name.toUpperCase()} · ${BRAND_CONFIG.shortLabel}`,
+        `${BRAND_CONFIG.name.toUpperCase()}® · ${BRAND_CONFIG.shortLabel}`,
         contentX,
         cursorY
       );
 
-      const tierLabel = `Nivel ${tier} · ${institution}`;
-      ctx.font = "600 13px 'Inter', system-ui, sans-serif";
-      const approxPillW = ctx.measureText(tierLabel).width + 24;
-      drawPill(
-        ctx,
-        tierLabel,
-        contentX + contentW - approxPillW,
-        cursorY - 4,
-        COLORS.tealSoft,
-        COLORS.teal
-      );
+      const tierLabel = `NIVEL ${tier} · ${institution.toUpperCase()}`;
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      const tw = ctx.measureText(tierLabel).width + 20;
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(contentX + contentW - tw, cursorY - 4, tw, 24);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(tierLabel, contentX + contentW - tw + 10, cursorY + 2);
 
-      cursorY += 26;
+      cursorY += 32;
 
-      ctx.fillStyle = COLORS.inkPrimary;
+      ctx.fillStyle = "#000000";
       ctx.font =
         format === "16:9"
-          ? "600 28px 'Newsreader', Georgia, serif"
-          : "600 32px 'Newsreader', Georgia, serif";
-      ctx.fillText(title, contentX, cursorY, contentW);
-      cursorY += format === "16:9" ? 40 : 46;
+          ? "900 28px 'Inter', Helvetica, Arial, sans-serif"
+          : "900 32px 'Inter', Helvetica, Arial, sans-serif";
+      ctx.fillText(title.toUpperCase(), contentX, cursorY, contentW);
+      cursorY += format === "16:9" ? 38 : 44;
 
-      drawPill(
-        ctx,
-        unitLabel,
-        contentX,
-        cursorY,
-        "#F3F4F6",
-        COLORS.inkSecondary
-      );
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      ctx.fillStyle = "#404040";
+      ctx.fillText(unitLabel.toUpperCase(), contentX, cursorY);
 
       if (format === "1:1" && latestKpi) {
-        cursorY += 44;
-        ctx.fillStyle = COLORS.inkPrimary;
-        ctx.font = "700 44px 'JetBrains Mono', monospace";
+        cursorY += 32;
+        ctx.fillStyle = "#000000";
+        ctx.font = "900 44px 'JetBrains Mono', monospace";
         ctx.fillText(latestKpi.value, contentX, cursorY);
-
-        ctx.fillStyle = COLORS.inkSecondary;
-        ctx.font = "400 14px 'Inter', system-ui, sans-serif";
-        ctx.fillText(
-          `Último dato oficial (${latestKpi.date})`,
-          contentX,
-          cursorY + 52
-        );
-        cursorY += 74;
+        cursorY += 58;
       } else {
-        cursorY += 36;
+        cursorY += 28;
       }
 
       if (radiografiaSummary) {
-        drawRoundedRect(ctx, contentX, cursorY, contentW, 34, 6);
-        ctx.fillStyle = COLORS.amberSoft;
-        ctx.fill();
-
-        ctx.fillStyle = COLORS.amber;
-        ctx.font = "600 13px 'Inter', system-ui, sans-serif";
-        ctx.textBaseline = "middle";
-        ctx.fillText(radiografiaSummary, contentX + 14, cursorY + 17);
-        ctx.textBaseline = "top";
-        cursorY += 46;
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(contentX, cursorY, contentW, 30);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 12px 'JetBrains Mono', monospace";
+        ctx.fillText(radiografiaSummary.toUpperCase(), contentX + 12, cursorY + 9);
+        cursorY += 42;
       }
 
-      const footerH = format === "16:9" ? 84 : 124;
-      const chartBoxH = pad + innerH - footerH - cursorY - 16;
+      const footerH = format === "16:9" ? 84 : 120;
+      const chartBoxH = pad + innerH - footerH - cursorY - 12;
 
       const chartDataUrl = chartInstance.getDataURL({
         type: "png",
@@ -234,17 +160,17 @@ export function VerifiableCardModal({
 
       const footerY = pad + innerH - footerH;
       ctx.beginPath();
-      ctx.moveTo(contentX, footerY);
-      ctx.lineTo(contentX + contentW, footerY);
-      ctx.strokeStyle = COLORS.border;
-      ctx.lineWidth = 1;
+      ctx.moveTo(pad, footerY);
+      ctx.lineTo(pad + innerW, footerY);
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
       const qrSize = format === "16:9" ? 64 : 84;
       const qrDataUrl = await QRCode.toDataURL(shareUrl, {
         width: qrSize * 2,
         margin: 1,
-        color: { dark: COLORS.inkPrimary, light: "#FFFFFF" },
+        color: { dark: "#000000", light: "#FFFFFF" },
       });
       const qrImg = await loadImage(qrDataUrl);
 
@@ -253,37 +179,26 @@ export function VerifiableCardModal({
       ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
 
       const metaMaxW = contentW - qrSize - 24;
-      const cleanDate = lastUpdated.slice(0, 10);
-
-      ctx.fillStyle = COLORS.inkPrimary;
-      ctx.font = "600 13px 'Inter', system-ui, sans-serif";
-      ctx.textBaseline = "top";
+      ctx.fillStyle = "#000000";
+      ctx.font = "700 12px 'JetBrains Mono', monospace";
       ctx.fillText(
-        `Fuente: ${institution} · Actualizado: ${cleanDate} · Licencia ${BRAND_CONFIG.license}`,
+        `FUENTE: ${institution.toUpperCase()} · ${lastUpdated.slice(0, 10)} · ${BRAND_CONFIG.license}`,
         contentX,
-        footerY + 18,
+        footerY + 20,
         metaMaxW
       );
-
-      ctx.fillStyle = COLORS.teal;
-      ctx.font = "500 12px 'JetBrains Mono', monospace";
-      const displayUrl = shareUrl.replace(/^https?:\/\//, "");
+      ctx.font = "500 11px 'JetBrains Mono', monospace";
       ctx.fillText(
-        `Verificar interactivo: ${displayUrl}`,
+        shareUrl.replace(/^https?:\/\//, "").toUpperCase(),
         contentX,
-        footerY + 42,
+        footerY + 44,
         metaMaxW
       );
 
       if (format === "1:1" && blindSpot) {
-        ctx.fillStyle = COLORS.inkSecondary;
-        ctx.font = "400 12px 'Inter', system-ui, sans-serif";
-        ctx.fillText(
-          `Nota metodológica: ${blindSpot}`,
-          contentX,
-          footerY + 72,
-          metaMaxW
-        );
+        ctx.fillStyle = "#404040";
+        ctx.font = "500 11px 'Inter', sans-serif";
+        ctx.fillText(`NOTA: ${blindSpot}`, contentX, footerY + 72, metaMaxW);
       }
 
       setPreviewUrl(canvas.toDataURL("image/png"));
@@ -334,80 +249,74 @@ export function VerifiableCardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Exportar Tarjeta Verificable"
     >
-      <div className="w-full max-w-3xl rounded-xl border border-[#E5E7EB] bg-[#F9F9F7] p-6">
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4">
-          <div>
-            <h2 className="font-serif text-xl font-semibold text-[#111827]">
-              Descargar Tarjeta Verificable
-            </h2>
-            <p className="text-xs text-[#4B5563]">
-              Imagen PNG con fuente primaria, nivel de rigor y código QR al estado interactivo.
-            </p>
+      <div className="w-full max-w-3xl border border-black bg-white text-black">
+        <div className="grid grid-cols-12 border-b border-black">
+          <div className="col-span-9 flex items-center px-6 py-4 text-xs font-bold uppercase tracking-widest">
+            EXPORTAR TARJETA VERIFICABLE
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md px-2.5 py-1 text-sm text-[#4B5563] hover:bg-white hover:text-[#111827]"
+            className="swiss-invert col-span-3 border-l border-black px-6 py-4 text-xs font-bold uppercase tracking-widest"
           >
-            Cerrar
+            CLOSE [×]
           </button>
         </div>
 
-        <div className="mt-4 flex items-center gap-2">
-          {(["16:9", "1:1"] as const).map((opt) => (
+        <div className="grid grid-cols-2 border-b border-black">
+          {(["16:9", "1:1"] as const).map((opt, idx) => (
             <button
               key={opt}
               type="button"
               onClick={() => setFormat(opt)}
-              className={`rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition ${
+              className={`swiss-invert px-4 py-3 text-xs font-bold uppercase tracking-widest ${
+                idx === 0 ? "border-r border-black" : ""
+              } ${
                 format === opt
-                  ? "border-[#0F766E] bg-[#0F766E] text-white"
-                  : "border-[#E5E7EB] bg-white text-[#4B5563] hover:text-[#111827]"
+                  ? "bg-black text-white"
+                  : "bg-white text-black"
               }`}
             >
-              {opt === "16:9"
-                ? "16:9 (X / LinkedIn / Web)"
-                : "1:1 (Instagram / WhatsApp)"}
+              {opt === "16:9" ? "16:9 (WEB / X)" : "1:1 (IG / WA)"}
             </button>
           ))}
         </div>
 
-        <div className="mt-4 flex min-h-[280px] items-center justify-center rounded-lg border border-[#E5E7EB] bg-white p-3">
+        <div className="flex min-h-[280px] items-center justify-center border-b border-black bg-neutral-50 p-4">
           {isGenerating || !previewUrl ? (
-            <span className="font-mono text-xs text-[#4B5563]">
-              Generando tarjeta en alta resolución...
+            <span className="font-mono text-xs font-bold uppercase tracking-widest">
+              GENERANDO PNG...
             </span>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={previewUrl}
               alt={`Vista previa de Tarjeta Verificable ${format}`}
-              className="max-h-[420px] w-auto rounded border border-[#E5E7EB] object-contain"
+              className="max-h-[420px] w-auto border border-black object-contain"
             />
           )}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="grid grid-cols-2">
           <button
             type="button"
             onClick={handleCopyUrl}
-            className="rounded-md border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-medium text-[#111827] hover:bg-gray-50"
+            className="swiss-invert border-r border-black px-5 py-4 text-xs font-bold uppercase tracking-widest"
           >
-            {copied ? "Enlace copiado" : "Copiar enlace verificable"}
+            {copied ? "ENLACE COPIADO" : "COPIAR ENLACE"}
           </button>
-
           <button
             type="button"
             onClick={handleDownload}
             disabled={!previewUrl || isGenerating}
-            className="rounded-md bg-[#0F766E] px-5 py-2 text-xs font-semibold text-white hover:bg-[#0d645d] disabled:opacity-50"
+            className="swiss-invert bg-black px-5 py-4 text-xs font-bold uppercase tracking-widest text-white disabled:opacity-40"
           >
-            Descargar PNG ({format})
+            DESCARGAR PNG ({format}) ↓
           </button>
         </div>
       </div>

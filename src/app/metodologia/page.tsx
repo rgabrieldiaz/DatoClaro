@@ -7,7 +7,7 @@ function renderInlineMarkdown(text: string) {
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={i} className="font-semibold text-[#111827]">
+        <strong key={i} className="font-bold text-black">
           {part.slice(2, -2)}
         </strong>
       );
@@ -16,7 +16,7 @@ function renderInlineMarkdown(text: string) {
       return (
         <code
           key={i}
-          className="rounded border border-[#E5E7EB] bg-[#F9F9F7] px-1 py-0.5 font-mono text-[12px] text-[#0F766E]"
+          className="border border-black bg-neutral-100 px-1 py-0.5 font-mono text-[12px] text-black"
         >
           {part.slice(1, -1)}
         </code>
@@ -37,7 +37,6 @@ export default async function MethodologyPage() {
   const filePath = path.join(process.cwd(), "docs", "METODOLOGIA.md");
   const raw = await readFile(filePath, "utf-8");
 
-  // Remueve frontmatter YAML si existe
   const content = raw.replace(/^---[\s\S]*?---\s*/, "");
   const lines = content.split("\n");
 
@@ -51,26 +50,26 @@ export default async function MethodologyPage() {
     elements.push(
       <div
         key={`tbl-${keyCounter++}`}
-        className="my-5 overflow-x-auto rounded-lg border border-[#E5E7EB]"
+        className="my-6 overflow-x-auto border border-black"
       >
         <table className="w-full border-collapse text-left text-xs sm:text-sm">
-          <thead className="bg-[#F9F9F7] font-mono text-[11px] uppercase tracking-wider text-[#4B5563]">
+          <thead className="bg-black text-[11px] font-bold uppercase tracking-widest text-white">
             <tr>
               {header.map((cell, i) => (
-                <th
-                  key={i}
-                  className="border-b border-[#E5E7EB] px-4 py-3 font-semibold"
-                >
+                <th key={i} className="border-r border-white/20 px-4 py-3 last:border-r-0">
                   {cell}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#E5E7EB] bg-white">
+          <tbody className="divide-y divide-black bg-white">
             {body.map((row, rIdx) => (
               <tr key={rIdx}>
                 {row.map((cell, cIdx) => (
-                  <td key={cIdx} className="px-4 py-3 align-top text-[#4B5563]">
+                  <td
+                    key={cIdx}
+                    className="border-r border-black px-4 py-3 align-top last:border-r-0"
+                  >
                     {renderInlineMarkdown(cell)}
                   </td>
                 ))}
@@ -104,7 +103,7 @@ export default async function MethodologyPage() {
       elements.push(
         <h1
           key={keyCounter++}
-          className="font-serif text-3xl font-semibold text-[#111827] sm:text-4xl"
+          className="text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl"
         >
           {line.slice(2)}
         </h1>
@@ -113,7 +112,7 @@ export default async function MethodologyPage() {
       elements.push(
         <h2
           key={keyCounter++}
-          className="mt-10 border-t border-[#E5E7EB] pt-6 font-serif text-2xl font-semibold text-[#111827]"
+          className="mt-10 border-t border-black pt-6 text-2xl font-black uppercase tracking-tight"
         >
           {line.slice(3)}
         </h2>
@@ -122,7 +121,7 @@ export default async function MethodologyPage() {
       elements.push(
         <h3
           key={keyCounter++}
-          className="mt-6 font-mono text-xs font-semibold uppercase tracking-wider text-[#0F766E]"
+          className="mt-6 text-xs font-bold uppercase tracking-widest"
         >
           {line.slice(4)}
         </h3>
@@ -132,17 +131,14 @@ export default async function MethodologyPage() {
       elements.push(
         <p
           key={keyCounter++}
-          className="ml-4 border-l border-[#E5E7EB] pl-4 text-sm leading-relaxed text-[#4B5563]"
+          className="ml-4 border-l-2 border-black pl-4 text-sm leading-relaxed"
         >
           {renderInlineMarkdown(clean)}
         </p>
       );
     } else {
       elements.push(
-        <p
-          key={keyCounter++}
-          className="text-sm leading-relaxed text-[#4B5563] sm:text-[15px]"
-        >
+        <p key={keyCounter++} className="text-sm leading-relaxed">
           {renderInlineMarkdown(line)}
         </p>
       );
@@ -151,12 +147,20 @@ export default async function MethodologyPage() {
   flushTable();
 
   return (
-    <article className="mx-auto max-w-3xl space-y-4 rounded-lg border border-[#E5E7EB] bg-white p-6 sm:p-10">
-      <div className="mb-2 flex items-center justify-between border-b border-[#E5E7EB] pb-4 font-mono text-[11px] uppercase tracking-wider text-[#4B5563]">
-        <span>{BRAND_CONFIG.name} · Documento Vivo</span>
-        <span>docs/METODOLOGIA.md</span>
+    <article className="grid grid-cols-1 md:grid-cols-12">
+      <div className="border-b border-black px-4 py-6 md:col-span-3 md:border-b-0 md:border-r md:px-6">
+        <div className="text-xs font-bold uppercase tracking-widest">
+          04 / METODOLOGÍA
+        </div>
+        <div className="mt-4 text-[11px] font-bold uppercase tracking-widest text-neutral-500">
+          {BRAND_CONFIG.name}®
+          <br />
+          DOCS/METODOLOGIA.MD
+        </div>
       </div>
-      {elements}
+      <div className="space-y-4 px-4 py-8 md:col-span-9 md:px-10 md:py-12">
+        {elements}
+      </div>
     </article>
   );
 }

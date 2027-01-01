@@ -11,25 +11,10 @@ export interface MethodologyDrawerProps {
   displayedUnitLabel?: string;
 }
 
-const TIER_STYLES: Record<
-  RigorTier,
-  { badge: string; label: string; description: string }
-> = {
-  A: {
-    badge: "bg-[#0F766E]/10 text-[#0F766E] border-[#0F766E]/25",
-    label: "Nivel A · Oficial / Auditable",
-    description: "Organismo público o multilateral con fórmula y serie continua.",
-  },
-  B: {
-    badge: "bg-[#64748B]/10 text-[#475569] border-[#64748B]/25",
-    label: "Nivel B · Académico / Privado",
-    description: "Centro de estudios o consultora con nota metodológica pública.",
-  },
-  C: {
-    badge: "bg-[#C2410C]/10 text-[#C2410C] border-[#C2410C]/25",
-    label: "Nivel C · Proxy / Alta Frecuencia",
-    description: "Estimación rápida o preliminar sin microdatos públicos.",
-  },
+const TIER_LABELS: Record<RigorTier, string> = {
+  A: "NIVEL A · OFICIAL / AUDITABLE",
+  B: "NIVEL B · ACADÉMICO / PRIVADO",
+  C: "NIVEL C · PROXY / ALTA FRECUENCIA",
 };
 
 function escapeCsvCell(value: string | number | boolean): string {
@@ -49,7 +34,6 @@ export function MethodologyDrawer({
 }: MethodologyDrawerProps) {
   useEffect(() => {
     if (!isOpen) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
@@ -59,7 +43,6 @@ export function MethodologyDrawer({
 
   if (!isOpen || !series) return null;
 
-  const tierInfo = TIER_STYLES[series.tier];
   const rowsToExport = displayedObservations ?? series.observations;
   const activeUnit = displayedUnitLabel ?? series.unit.label;
 
@@ -91,103 +74,98 @@ export function MethodologyDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/40"
+      className="fixed inset-0 z-50 flex justify-end bg-black/80"
       role="dialog"
       aria-modal="true"
       aria-label={`Metodología de ${series.title}`}
       onClick={onClose}
     >
       <aside
-        className="flex h-full w-full max-w-[440px] flex-col border-l border-[#E5E7EB] bg-white"
+        className="flex h-full w-full max-w-[460px] flex-col border-l border-black bg-white text-black"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[#E5E7EB] px-6 py-5">
-          <div className="space-y-2">
-            <span
-              className={`inline-flex items-center rounded border px-2 py-0.5 font-mono text-[11px] font-medium ${tierInfo.badge}`}
-              title={tierInfo.description}
-            >
-              {tierInfo.label}
-            </span>
-            <h2 className="font-serif text-xl font-semibold leading-snug text-[#111827]">
-              {series.title}
-            </h2>
-            <p className="font-mono text-[11px] text-[#4B5563] tabular-nums">
-              Actualizado: {series.source.last_updated.slice(0, 10)} ·{" "}
-              {series.source.institution}
-            </p>
+        <div className="grid grid-cols-12 border-b border-black">
+          <div className="col-span-9 px-6 py-4 text-xs font-bold uppercase tracking-widest">
+            {TIER_LABELS[series.tier]}
           </div>
-
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar panel de metodología"
-            className="rounded-md border border-transparent px-2 py-1 text-sm text-[#4B5563] hover:border-[#E5E7EB] hover:bg-[#F9F9F7] hover:text-[#111827]"
+            className="swiss-invert col-span-3 border-l border-black px-4 py-4 text-xs font-bold uppercase tracking-widest"
           >
-            Cerrar
+            [×]
           </button>
         </div>
 
-        <div className="flex-1 space-y-6 overflow-y-auto px-6 py-5">
-          <section className="space-y-1.5">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-              Qué mide exactamente
+        <div className="border-b border-black px-6 py-5">
+          <h2 className="text-2xl font-black uppercase leading-tight tracking-tight">
+            {series.title}
+          </h2>
+          <p className="mt-2 font-mono text-[11px] font-bold uppercase tabular-nums">
+            ACTUALIZADO: {series.source.last_updated.slice(0, 10)} ·{" "}
+            {series.source.institution}
+          </p>
+        </div>
+
+        <div className="flex-1 divide-y divide-black overflow-y-auto">
+          <section className="px-6 py-5">
+            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-widest">
+              01 / QUÉ MIDE EXACTAMENTE
             </h3>
-            <p className="text-sm leading-relaxed text-[#111827]">
+            <p className="text-sm leading-relaxed">
               {series.methodology.measures}
             </p>
           </section>
 
-          <section className="space-y-1.5 rounded-lg border border-[#E5E7EB] bg-[#F9F9F7] p-4">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#C2410C]">
-              Punto ciego y limitaciones
+          <section className="bg-neutral-100 px-6 py-5">
+            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-widest">
+              02 / PUNTO CIEGO Y LIMITACIONES
             </h3>
-            <p className="text-sm leading-relaxed text-[#111827]">
+            <p className="text-sm leading-relaxed">
               {series.methodology.blind_spots}
             </p>
           </section>
 
-          <section className="space-y-2">
-            <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-              Último cambio de fórmula
+          <section className="px-6 py-5">
+            <h3 className="mb-2 text-[11px] font-bold uppercase tracking-widest">
+              03 / ÚLTIMO CAMBIO DE FÓRMULA
             </h3>
-            <div className="rounded-lg border border-[#E5E7EB] p-3.5 text-sm">
-              <p className="font-mono text-xs font-medium text-[#111827] tabular-nums">
-                {series.methodology.last_formula_change.date}
-              </p>
-              <p className="mt-1 leading-relaxed text-[#4B5563]">
-                {series.methodology.last_formula_change.description}
-              </p>
-              <a
-                href={series.methodology.last_formula_change.doc_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center font-mono text-xs font-medium text-[#0F766E] hover:underline"
-              >
-                Ver documento técnico oficial ↗
-              </a>
-            </div>
+            <p className="font-mono text-xs font-bold tabular-nums">
+              {series.methodology.last_formula_change.date}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed">
+              {series.methodology.last_formula_change.description}
+            </p>
+            <a
+              href={series.methodology.last_formula_change.doc_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-xs font-bold uppercase tracking-widest underline"
+            >
+              DOCUMENTO TÉCNICO OFICIAL ↗
+            </a>
           </section>
 
           {series.structural_breaks.length > 0 && (
-            <section className="space-y-2">
-              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-                Rupturas metodológicas señalizadas
+            <section className="px-6 py-5">
+              <h3 className="mb-3 text-[11px] font-bold uppercase tracking-widest">
+                04 / RUPTURAS METODOLÓGICAS
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {series.structural_breaks.map((brk) => (
                   <li
                     key={`${brk.date}-${brk.type}`}
-                    className="rounded-md border border-[#E5E7EB] bg-[#F9F9F7] p-3 text-xs text-[#111827]"
+                    className="border border-black p-3 text-xs"
                   >
-                    <span className="font-mono font-semibold text-[#9A3412] tabular-nums">
+                    <span className="font-mono font-bold tabular-nums">
                       {brk.date}
                       {brk.end_date ? ` → ${brk.end_date}` : ""}
                     </span>
-                    <p className="mt-1 text-[#4B5563]">{brk.label}</p>
+                    <p className="mt-1">{brk.label}</p>
                     {brk.splice_available && brk.splice_source && (
-                      <p className="mt-1 font-mono text-[11px] text-[#0F766E]">
-                        Empalme disponible: {brk.splice_source}
+                      <p className="mt-1 font-mono text-[11px] uppercase">
+                        EMPALME: {brk.splice_source}
                       </p>
                     )}
                   </li>
@@ -197,22 +175,21 @@ export function MethodologyDrawer({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] bg-[#F9F9F7] px-6 py-4">
+        <div className="grid grid-cols-2 border-t border-black">
           <a
             href={series.source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs font-medium text-[#0F766E] hover:underline"
+            className="swiss-invert flex items-center justify-center border-r border-black px-4 py-4 text-xs font-bold uppercase tracking-widest"
           >
-            Fuente primaria ({series.source.institution}) ↗
+            FUENTE ↗
           </a>
-
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0d645d]"
+            className="swiss-invert bg-black px-4 py-4 text-xs font-bold uppercase tracking-widest text-white"
           >
-            Descargar CSV ({rowsToExport.length})
+            CSV ({rowsToExport.length}) ↓
           </button>
         </div>
       </aside>

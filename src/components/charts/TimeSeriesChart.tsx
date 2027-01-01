@@ -71,21 +71,20 @@ export interface TimeSeriesChartProps {
 }
 
 const COLORS = {
-  primary: "#0F766E",
-  secondary: "#64748B",
-  highlight: "#C2410C",
-  highlightFill: "rgba(194, 65, 12, 0.14)",
-  breakLine: "#9A3412",
-  breakFill: "rgba(154, 52, 18, 0.06)",
-  inkPrimary: "#111827",
-  inkSecondary: "#4B5563",
-  gridLine: "#E5E7EB",
-  govBandEven: "rgba(17, 24, 39, 0.03)",
-  govBandOdd: "rgba(17, 24, 39, 0.065)",
+  primary: "#000000",
+  secondary: "#525252",
+  highlight: "#000000",
+  highlightFill: "rgba(0, 0, 0, 0.12)",
+  breakLine: "#000000",
+  breakFill: "rgba(0, 0, 0, 0.05)",
+  inkPrimary: "#000000",
+  inkSecondary: "#404040",
+  gridLine: "#D4D4D4",
+  govBandEven: "rgba(0, 0, 0, 0.025)",
+  govBandOdd: "rgba(0, 0, 0, 0.06)",
 };
 
 const MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
-const SANS_FONT = "'Inter', ui-sans-serif, system-ui, sans-serif";
 
 function formatNumber(val: number): string {
   return new Intl.NumberFormat("es-AR", {
@@ -124,7 +123,7 @@ export function TimeSeriesChart({
         if (start <= end) {
           markAreaData.push([
             {
-              name: gov.label,
+              name: gov.label.toUpperCase(),
               xAxis: start,
               itemStyle: {
                 color: idx % 2 === 0 ? COLORS.govBandEven : COLORS.govBandOdd,
@@ -132,11 +131,11 @@ export function TimeSeriesChart({
               label: {
                 show: true,
                 position: "insideTop",
-                distance: 6,
+                distance: 8,
                 color: COLORS.inkSecondary,
-                fontFamily: SANS_FONT,
-                fontSize: 10,
-                fontWeight: 500,
+                fontFamily: MONO_FONT,
+                fontSize: 9,
+                fontWeight: 700,
               },
             },
             { xAxis: end },
@@ -149,7 +148,7 @@ export function TimeSeriesChart({
       if (brk.end_date) {
         markAreaData.push([
           {
-            name: brk.label,
+            name: brk.label.toUpperCase(),
             xAxis: brk.date,
             itemStyle: {
               color: COLORS.breakFill,
@@ -162,8 +161,9 @@ export function TimeSeriesChart({
               position: "insideBottom",
               distance: 8,
               color: COLORS.breakLine,
-              fontFamily: SANS_FONT,
-              fontSize: 10,
+              fontFamily: MONO_FONT,
+              fontSize: 9,
+              fontWeight: 700,
             },
           },
           { xAxis: brk.end_date },
@@ -174,7 +174,7 @@ export function TimeSeriesChart({
     if (highlightWindow) {
       markAreaData.push([
         {
-          name: highlightWindow.label ?? "Ventana citada",
+          name: (highlightWindow.label ?? "VENTANA CITADA").toUpperCase(),
           xAxis: highlightWindow.startDate,
           itemStyle: {
             color: COLORS.highlightFill,
@@ -184,11 +184,11 @@ export function TimeSeriesChart({
           label: {
             show: true,
             position: "insideTop",
-            distance: 22,
+            distance: 24,
             color: COLORS.highlight,
-            fontFamily: SANS_FONT,
-            fontSize: 11,
-            fontWeight: 600,
+            fontFamily: MONO_FONT,
+            fontSize: 10,
+            fontWeight: 700,
           },
         },
         { xAxis: highlightWindow.endDate },
@@ -208,20 +208,21 @@ export function TimeSeriesChart({
           },
           label: {
             show: true,
-            formatter: brk.label,
+            formatter: brk.label.toUpperCase(),
             position: "insideEndTop",
             color: COLORS.breakLine,
-            fontFamily: SANS_FONT,
-            fontSize: 10,
+            fontFamily: MONO_FONT,
+            fontSize: 9,
           },
         }));
 
     const seriesList: LineSeriesOption[] = [
       {
-        name: title,
+        name: title.toUpperCase(),
         type: "line",
         data: primaryData,
         showSymbol: observations.length <= 24,
+        symbol: "rect",
         symbolSize: 5,
         smooth: false,
         lineStyle: {
@@ -241,7 +242,7 @@ export function TimeSeriesChart({
             : undefined,
       },
       ...overlays.map<LineSeriesOption>((ov) => ({
-        name: ov.label,
+        name: ov.label.toUpperCase(),
         type: "line",
         data: ov.observations.map((o) => [o.date, o.value]),
         showSymbol: false,
@@ -259,9 +260,9 @@ export function TimeSeriesChart({
 
     return {
       backgroundColor: "#FFFFFF",
-      animationDuration: 350,
+      animationDuration: 250,
       grid: {
-        top: overlays.length > 0 ? 48 : 32,
+        top: overlays.length > 0 ? 48 : 34,
         right: 20,
         bottom: 56,
         left: 64,
@@ -273,21 +274,23 @@ export function TimeSeriesChart({
               top: 6,
               left: 0,
               textStyle: {
-                color: COLORS.inkSecondary,
-                fontFamily: SANS_FONT,
-                fontSize: 12,
+                color: COLORS.inkPrimary,
+                fontFamily: MONO_FONT,
+                fontSize: 10,
+                fontWeight: 700,
               },
             }
           : undefined,
       tooltip: {
         trigger: "axis",
-        backgroundColor: "#FFFFFF",
-        borderColor: COLORS.gridLine,
+        backgroundColor: "#000000",
+        borderColor: "#000000",
         borderWidth: 1,
+        extraCssText: "border-radius:0;box-shadow:none;",
         textStyle: {
-          color: COLORS.inkPrimary,
-          fontFamily: SANS_FONT,
-          fontSize: 12,
+          color: "#FFFFFF",
+          fontFamily: MONO_FONT,
+          fontSize: 11,
         },
         formatter: (params: unknown) => {
           const items = Array.isArray(params) ? params : [params];
@@ -296,7 +299,6 @@ export function TimeSeriesChart({
           const rows = items
             .map((raw) => {
               const item = raw as {
-                marker?: string;
                 seriesName?: string;
                 value?: [string, number];
               };
@@ -304,14 +306,14 @@ export function TimeSeriesChart({
               const formatted =
                 typeof val === "number" ? formatNumber(val) : "—";
               return `<div style="display:flex;justify-content:space-between;gap:16px;margin-top:4px;">
-                <span>${item.marker ?? ""}${item.seriesName ?? ""}</span>
-                <strong style="font-family:${MONO_FONT};font-variant-numeric:tabular-nums;">${formatted}</strong>
+                <span>${item.seriesName ?? ""}</span>
+                <strong style="font-variant-numeric:tabular-nums;">${formatted}</strong>
               </div>`;
             })
             .join("");
 
           return `<div style="min-width:170px;">
-            <div style="font-family:${MONO_FONT};font-size:11px;color:${COLORS.inkSecondary};margin-bottom:4px;">
+            <div style="font-size:10px;opacity:0.75;margin-bottom:4px;text-transform:uppercase;">
               ${first.axisValueLabel ?? ""} · ${unitLabel}
             </div>
             ${rows}
@@ -320,35 +322,40 @@ export function TimeSeriesChart({
       },
       xAxis: {
         type: "time",
-        axisLine: { lineStyle: { color: COLORS.gridLine } },
-        axisTick: { lineStyle: { color: COLORS.gridLine } },
+        axisLine: { lineStyle: { color: "#000000", width: 1 } },
+        axisTick: { lineStyle: { color: "#000000" } },
         axisLabel: {
-          color: COLORS.inkSecondary,
+          color: COLORS.inkPrimary,
           fontFamily: MONO_FONT,
-          fontSize: 11,
+          fontSize: 10,
+          fontWeight: 600,
         },
         splitLine: { show: false },
       },
       yAxis: {
         type: "value",
-        name: unitLabel,
+        name: unitLabel.toUpperCase(),
         nameTextStyle: {
-          color: COLORS.inkSecondary,
-          fontFamily: SANS_FONT,
-          fontSize: 11,
-          align: "left",
-          padding: [0, 0, 4, 0],
-        },
-        axisLabel: {
-          color: COLORS.inkSecondary,
+          color: COLORS.inkPrimary,
           fontFamily: MONO_FONT,
-          fontSize: 11,
+          fontSize: 10,
+          fontWeight: 700,
+          align: "left",
+          padding: [0, 0, 6, 0],
+        },
+        axisLine: { show: true, lineStyle: { color: "#000000", width: 1 } },
+        axisLabel: {
+          color: COLORS.inkPrimary,
+          fontFamily: MONO_FONT,
+          fontSize: 10,
+          fontWeight: 600,
           formatter: (val: number) => formatNumber(val),
         },
         splitLine: {
           lineStyle: {
             color: COLORS.gridLine,
-            type: "dashed",
+            type: "solid",
+            width: 0.75,
           },
         },
       },
@@ -359,13 +366,13 @@ export function TimeSeriesChart({
         },
         {
           type: "slider",
-          height: 22,
+          height: 20,
           bottom: 8,
-          borderColor: COLORS.gridLine,
-          fillerColor: "rgba(15, 118, 110, 0.12)",
-          handleStyle: { color: COLORS.primary },
+          borderColor: "#000000",
+          fillerColor: "rgba(0, 0, 0, 0.14)",
+          handleStyle: { color: "#000000", borderColor: "#000000" },
           textStyle: {
-            color: COLORS.inkSecondary,
+            color: COLORS.inkPrimary,
             fontFamily: MONO_FONT,
             fontSize: 10,
           },
@@ -413,7 +420,7 @@ export function TimeSeriesChart({
     <div
       ref={containerRef}
       style={{ height }}
-      className="w-full rounded-lg border border-[#E5E7EB] bg-white"
+      className="w-full border border-black bg-white"
       role="img"
       aria-label={`Gráfico de serie temporal: ${title} (${unitLabel})`}
     />

@@ -38,27 +38,27 @@ export function CompareView({
 
   if (!activeSeries || !transformed) {
     return (
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-8 text-sm text-[#4B5563]">
-        No hay series disponibles todavía en /data/series/.
+      <div className="p-8 text-xs font-bold uppercase tracking-widest">
+        SIN SERIES DISPONIBLES.
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg border border-[#E5E7EB] bg-white p-5">
-        <div className="space-y-1.5">
+    <div>
+      <div className="grid grid-cols-1 border-b border-black md:grid-cols-12">
+        <div className="border-b border-black px-4 py-5 md:col-span-8 md:border-b-0 md:border-r md:px-6">
           <label
             htmlFor="compare-series"
-            className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]"
+            className="mb-2 block text-[11px] font-bold uppercase tracking-widest"
           >
-            Serie a comparar (Base 100 = mes 0)
+            SERIE A COMPARAR (BASE 100 = MES 0)
           </label>
           <select
             id="compare-series"
             value={activeSeries.id}
             onChange={(e) => setSelectedId(e.target.value)}
-            className="rounded-md border border-[#E5E7EB] bg-[#F9F9F7] px-3 py-2 text-sm text-[#111827] focus:border-[#0F766E] focus:outline-none"
+            className="w-full border border-black bg-white px-3 py-2.5 text-xs font-bold uppercase tracking-wider focus:outline-none"
           >
             {allSeries.map((s) => (
               <option key={s.id} value={s.id}>
@@ -68,45 +68,45 @@ export function CompareView({
           </select>
         </div>
 
-        <div className="space-y-1.5">
-          <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-            Horizonte por gestión
-          </span>
-          <div className="inline-flex rounded-md border border-[#E5E7EB] bg-[#F9F9F7] p-0.5">
-            {[12, 24, 36, 48].map((m) => (
+        <div className="flex flex-col justify-between md:col-span-4">
+          <div className="border-b border-black px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest md:px-6">
+            HORIZONTE POR GESTIÓN
+          </div>
+          <div className="grid flex-1 grid-cols-4">
+            {[12, 24, 36, 48].map((m, idx) => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMaxMonths(m)}
-                className={`rounded px-2.5 py-1 font-mono text-xs font-medium ${
+                className={`swiss-invert text-xs font-bold uppercase tracking-widest tabular-nums ${
+                  idx < 3 ? "border-r border-black" : ""
+                } ${
                   maxMonths === m
-                    ? "bg-[#0F766E] text-white"
-                    : "text-[#4B5563] hover:text-[#111827]"
+                    ? "bg-black text-white"
+                    : "bg-white text-black"
                 }`}
               >
-                {m}m
+                {m}M
               </button>
             ))}
           </div>
         </div>
       </div>
 
-      <DayOneComparator
-        title={activeSeries.title}
-        observations={transformed.observations}
-        governments={governments}
-        maxMonths={maxMonths}
-        height={460}
-      />
+      <div className="p-4 md:p-6">
+        <DayOneComparator
+          title={activeSeries.title}
+          observations={transformed.observations}
+          governments={governments}
+          maxMonths={maxMonths}
+          height={460}
+        />
+      </div>
 
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-5 text-xs leading-relaxed text-[#4B5563]">
-        <strong className="font-mono uppercase tracking-wider text-[#111827]">
-          Cómo leer este gráfico:
-        </strong>{" "}
-        Cada curva se normaliza a <span className="font-mono">100</span> en la
-        primera observación válida de cada período presidencial (mes 0). Permite
-        comparar trayectorias relativas desde el inicio de cada mandato sin
-        ocultar el nivel de partida ni la frecuencia real del indicador.
+      <div className="border-t border-black px-4 py-5 text-xs leading-relaxed md:px-6">
+        <strong className="uppercase tracking-widest">METODOLOGÍA:</strong> Cada
+        curva se normaliza a <span className="font-mono font-bold">100</span> en
+        la primera observación válida de cada período presidencial (mes 0).
       </div>
     </div>
   );

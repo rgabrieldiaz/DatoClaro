@@ -43,18 +43,16 @@ export interface DayOneComparatorProps {
   onChartReady?: (instance: echarts.ECharts) => void;
 }
 
-// Paleta neutra editorial sin asociación partidaria
 const SERIES_COLORS = [
-  "#0F766E",
-  "#475569",
-  "#9A3412",
-  "#111827",
-  "#64748B",
-  "#334155",
+  "#000000",
+  "#404040",
+  "#737373",
+  "#171717",
+  "#525252",
+  "#262626",
 ];
 
 const MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
-const SANS_FONT = "'Inter', ui-sans-serif, system-ui, sans-serif";
 
 export function DayOneComparator({
   title,
@@ -76,15 +74,16 @@ export function DayOneComparator({
     const series: LineSeriesOption[] = trajectories.map((traj, idx) => {
       const color = SERIES_COLORS[idx % SERIES_COLORS.length];
       return {
-        name: traj.label,
+        name: traj.label.toUpperCase(),
         type: "line",
         data: traj.points.map((p) => [p.monthIndex, p.indexedValue]),
         showSymbol: traj.points.length <= 12,
+        symbol: "rect",
         symbolSize: 5,
         smooth: false,
         lineStyle: {
           color,
-          width: idx === trajectories.length - 1 ? 2.5 : 1.75,
+          width: idx === trajectories.length - 1 ? 2.5 : 1.5,
           type: idx % 2 === 1 ? "dashed" : "solid",
         },
         itemStyle: { color },
@@ -93,8 +92,8 @@ export function DayOneComparator({
             ? {
                 silent: true,
                 symbol: ["none", "none"],
-                lineStyle: { color: "#9CA3AF", type: "dotted", width: 1 },
-                data: [{ yAxis: 100, name: "Base 100" }],
+                lineStyle: { color: "#000000", type: "dotted", width: 1 },
+                data: [{ yAxis: 100, name: "BASE 100" }],
               }
             : undefined,
       };
@@ -102,24 +101,26 @@ export function DayOneComparator({
 
     return {
       backgroundColor: "#FFFFFF",
-      animationDuration: 300,
+      animationDuration: 250,
       grid: { top: 56, right: 20, bottom: 48, left: 60 },
       legend: {
         top: 8,
         left: 0,
         type: "scroll",
         textStyle: {
-          color: "#4B5563",
-          fontFamily: SANS_FONT,
-          fontSize: 11,
+          color: "#000000",
+          fontFamily: MONO_FONT,
+          fontSize: 10,
+          fontWeight: 700,
         },
       },
       tooltip: {
         trigger: "axis",
-        backgroundColor: "#FFFFFF",
-        borderColor: "#E5E7EB",
+        backgroundColor: "#000000",
+        borderColor: "#000000",
         borderWidth: 1,
-        textStyle: { color: "#111827", fontFamily: SANS_FONT, fontSize: 12 },
+        extraCssText: "border-radius:0;box-shadow:none;",
+        textStyle: { color: "#FFFFFF", fontFamily: MONO_FONT, fontSize: 11 },
         valueFormatter: (val) =>
           typeof val === "number"
             ? new Intl.NumberFormat("es-AR", {
@@ -129,35 +130,45 @@ export function DayOneComparator({
       },
       xAxis: {
         type: "value",
-        name: "Meses desde inicio de gestión",
+        name: "MESES DESDE INICIO DE GESTIÓN",
         nameLocation: "middle",
         nameGap: 28,
+        nameTextStyle: {
+          color: "#000000",
+          fontFamily: MONO_FONT,
+          fontSize: 10,
+          fontWeight: 700,
+        },
         min: 0,
         max: maxMonths,
-        axisLine: { lineStyle: { color: "#E5E7EB" } },
+        axisLine: { lineStyle: { color: "#000000" } },
         axisLabel: {
-          color: "#4B5563",
+          color: "#000000",
           fontFamily: MONO_FONT,
-          fontSize: 11,
+          fontSize: 10,
+          fontWeight: 600,
           formatter: (val: number) => `M${val}`,
         },
         splitLine: { show: false },
       },
       yAxis: {
         type: "value",
-        name: "Base 100 (mes 0)",
+        name: "BASE 100 (MES 0)",
         nameTextStyle: {
-          color: "#4B5563",
-          fontFamily: SANS_FONT,
-          fontSize: 11,
+          color: "#000000",
+          fontFamily: MONO_FONT,
+          fontSize: 10,
+          fontWeight: 700,
           align: "left",
         },
+        axisLine: { show: true, lineStyle: { color: "#000000" } },
         axisLabel: {
-          color: "#4B5563",
+          color: "#000000",
           fontFamily: MONO_FONT,
-          fontSize: 11,
+          fontSize: 10,
+          fontWeight: 600,
         },
-        splitLine: { lineStyle: { color: "#E5E7EB", type: "dashed" } },
+        splitLine: { lineStyle: { color: "#D4D4D4", type: "solid" } },
       },
       series,
     };
@@ -190,8 +201,8 @@ export function DayOneComparator({
 
   if (trajectories.length === 0) {
     return (
-      <div className="flex h-[260px] items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F9F9F7] px-6 text-center text-sm text-[#4B5563]">
-        No hay suficientes observaciones comparables entre gestiones para esta serie.
+      <div className="flex h-[260px] items-center justify-center border border-black bg-white px-6 text-center text-xs font-bold uppercase tracking-widest">
+        SIN OBSERVACIONES COMPARABLES ENTRE GESTIONES.
       </div>
     );
   }
@@ -200,7 +211,7 @@ export function DayOneComparator({
     <div
       ref={containerRef}
       style={{ height }}
-      className="w-full rounded-lg border border-[#E5E7EB] bg-white"
+      className="w-full border border-black bg-white"
       role="img"
       aria-label={`Comparador Día 1 a Día N en Base 100: ${title}`}
     />

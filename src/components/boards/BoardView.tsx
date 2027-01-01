@@ -25,11 +25,11 @@ import type {
   SeriesV1,
 } from "@/types/series";
 
-const ALL_BOARDS: Array<{ id: BoardId; label: string }> = [
-  { id: "inflacion-moneda", label: "Inflación y Moneda" },
-  { id: "actividad-empleo", label: "Actividad y Empleo" },
-  { id: "cuentas-publicas", label: "Cuentas Públicas" },
-  { id: "pobreza-ingresos", label: "Pobreza e Ingresos" },
+const ALL_BOARDS: Array<{ id: BoardId; no: string; label: string }> = [
+  { id: "inflacion-moneda", no: "01", label: "Inflación y Moneda" },
+  { id: "actividad-empleo", no: "02", label: "Actividad y Empleo" },
+  { id: "cuentas-publicas", no: "03", label: "Cuentas Públicas" },
+  { id: "pobreza-ingresos", no: "04", label: "Pobreza e Ingresos" },
 ];
 
 export interface BoardViewProps {
@@ -121,14 +121,12 @@ export function BoardView({
 
   if (!primarySeries || !transformedPrimary) {
     return (
-      <div className="rounded-lg border border-[#E5E7EB] bg-white p-8 text-center">
-        <h1 className="font-serif text-2xl font-semibold text-[#111827]">
+      <div className="border-b border-black p-10 text-center">
+        <h1 className="text-3xl font-black uppercase tracking-tight">
           {boardTitle}
         </h1>
-        <p className="mt-2 text-sm text-[#4B5563]">
-          Todavía no hay series descargadas para este tablero. Ejecutá{" "}
-          <code className="font-mono text-xs">python etl/run_etl.py</code> para
-          poblar <code className="font-mono text-xs">/data/series/</code>.
+        <p className="mt-3 text-xs font-bold uppercase tracking-widest">
+          SIN SERIES EN /DATA/SERIES/
         </p>
       </div>
     );
@@ -148,77 +146,81 @@ export function BoardView({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Navegación horizontal entre los 4 tableros */}
+    <div>
+      {/* Strip 1: Board Selector */}
       <nav
         aria-label="Tableros económicos"
-        className="flex items-center gap-2 overflow-x-auto border-b border-[#E5E7EB] pb-3"
+        className="grid grid-cols-2 border-b border-black md:grid-cols-4"
       >
-        {ALL_BOARDS.map((b) => (
+        {ALL_BOARDS.map((b, idx) => (
           <Link
             key={b.id}
             href={`/tableros/${b.id}`}
-            className={`shrink-0 rounded px-3 py-1.5 font-mono text-xs font-medium transition ${
+            className={`swiss-invert px-4 py-4 text-xs font-bold uppercase tracking-widest md:px-6 ${
+              idx < ALL_BOARDS.length - 1 ? "border-r border-black" : ""
+            } ${
               b.id === boardId
-                ? "bg-[#111827] text-white"
-                : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:text-[#111827]"
-            }`}
+                ? "bg-black text-white"
+                : "bg-white text-black"
+            } border-b border-black md:border-b-0`}
           >
-            {b.label}
+            {b.no} / {b.label}
           </Link>
         ))}
       </nav>
 
-      {/* Encabezado */}
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5E7EB] pb-5">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded border border-[#0F766E]/25 bg-[#0F766E]/10 px-2 py-0.5 font-mono text-[11px] font-medium text-[#0F766E]">
-              Nivel {primarySeries.tier} · {primarySeries.source.institution}
+      {/* Strip 2: Board Header */}
+      <header className="grid grid-cols-1 border-b border-black lg:grid-cols-12">
+        <div className="border-b border-black px-4 py-8 md:px-6 md:py-10 lg:col-span-9 lg:border-b-0 lg:border-r">
+          <div className="mb-4 flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-widest tabular-nums">
+            <span className="border border-black bg-black px-2 py-0.5 text-white">
+              NIVEL {primarySeries.tier} · {primarySeries.source.institution}
             </span>
-            <span className="font-mono text-[11px] text-[#4B5563] tabular-nums">
-              Actualizado: {primarySeries.source.last_updated.slice(0, 10)}
-            </span>
+            <span>ACTUALIZADO: {primarySeries.source.last_updated.slice(0, 10)}</span>
           </div>
-          <h1 className="font-serif text-3xl font-semibold text-[#111827] sm:text-4xl">
+          <h1 className="text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] sm:text-5xl md:text-6xl">
             {boardTitle}
           </h1>
-          <p className="max-w-2xl text-sm text-[#4B5563]">{boardDescription}</p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed">
+            {boardDescription}
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col justify-between lg:col-span-3">
           <button
             type="button"
             onClick={() => setIsMethodologyOpen(true)}
-            className="rounded-md border border-[#E5E7EB] bg-white px-3.5 py-2 text-xs font-medium text-[#111827] hover:bg-[#F9F9F7]"
+            className="swiss-invert flex flex-1 items-center justify-between border-b border-black px-4 py-5 text-left text-xs font-bold uppercase tracking-widest md:px-6"
           >
-            Metodología
+            <span>METODOLOGÍA</span>
+            <span>↗</span>
           </button>
           <button
             type="button"
             onClick={() => setIsExportOpen(true)}
-            className="rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0d645d]"
+            className="swiss-invert flex flex-1 items-center justify-between bg-black px-4 py-5 text-left text-xs font-bold uppercase tracking-widest text-white md:px-6"
           >
-            Descargar Tarjeta
+            <span>DESCARGAR TARJETA</span>
+            <span>↓</span>
           </button>
         </div>
       </header>
 
-      {/* Selector de series del tablero */}
+      {/* Strip 3: Indicator Selector */}
       {seriesList.length > 1 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-[#4B5563]">
-            Indicador principal:
-          </span>
+        <div className="flex flex-wrap items-stretch border-b border-black">
+          <div className="flex items-center border-r border-black px-4 py-3 text-xs font-bold uppercase tracking-widest md:px-6">
+            INDICADOR:
+          </div>
           {seriesList.map((s) => (
             <button
               key={s.id}
               type="button"
               onClick={() => setSelectedSeriesId(s.id)}
-              className={`rounded border px-3 py-1.5 text-xs font-medium transition ${
+              className={`swiss-invert border-r border-black px-4 py-3 text-xs font-bold uppercase tracking-widest md:px-5 ${
                 s.id === primarySeries.id
-                  ? "border-[#0F766E] bg-[#0F766E]/10 text-[#0F766E]"
-                  : "border-[#E5E7EB] bg-white text-[#4B5563] hover:text-[#111827]"
+                  ? "bg-black text-white"
+                  : "bg-white text-black"
               }`}
             >
               {s.short_title}
@@ -227,81 +229,84 @@ export function BoardView({
         </div>
       )}
 
-      {/* Capa 1: KPIs */}
-      <div className="grid grid-cols-1 border-l border-t border-[#E5E7EB] bg-white sm:grid-cols-3">
-        <div className="border-b border-r border-[#E5E7EB] p-4">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#4B5563]">
-            Último dato ({latestObs?.date ?? "—"})
+      {/* Strip 4: KPIs */}
+      <div className="grid grid-cols-1 border-b border-black sm:grid-cols-3">
+        <div className="border-b border-black px-4 py-6 sm:border-b-0 sm:border-r md:px-6">
+          <p className="text-[11px] font-bold uppercase tracking-widest tabular-nums">
+            ÚLTIMO DATO ({latestObs?.date ?? "—"})
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+          <p className="mt-2 font-mono text-3xl font-black tracking-tight tabular-nums md:text-4xl">
             {latestObs
               ? new Intl.NumberFormat("es-AR", {
                   maximumFractionDigits: 2,
                 }).format(latestObs.value)
-              : "—"}{" "}
-            <span className="text-xs font-normal text-[#4B5563]">
-              {transformedPrimary.unitLabel}
-            </span>
+              : "—"}
+          </p>
+          <p className="mt-1 text-xs font-bold uppercase tracking-widest">
+            {transformedPrimary.unitLabel}
           </p>
         </div>
 
-        <div className="border-b border-r border-[#E5E7EB] p-4">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#4B5563]">
-            Dato previo ({prevObs?.date ?? "—"})
+        <div className="border-b border-black px-4 py-6 sm:border-b-0 sm:border-r md:px-6">
+          <p className="text-[11px] font-bold uppercase tracking-widest tabular-nums">
+            DATO PREVIO ({prevObs?.date ?? "—"})
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+          <p className="mt-2 font-mono text-3xl font-black tracking-tight tabular-nums md:text-4xl">
             {prevObs
               ? new Intl.NumberFormat("es-AR", {
                   maximumFractionDigits: 2,
                 }).format(prevObs.value)
-              : "—"}{" "}
-            <span className="text-xs font-normal text-[#4B5563]">
-              {transformedPrimary.unitLabel}
-            </span>
+              : "—"}
+          </p>
+          <p className="mt-1 text-xs font-bold uppercase tracking-widest">
+            {transformedPrimary.unitLabel}
           </p>
         </div>
 
-        <div className="border-b border-r border-[#E5E7EB] p-4">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[#4B5563]">
-            Observaciones visibles
+        <div className="px-4 py-6 md:px-6">
+          <p className="text-[11px] font-bold uppercase tracking-widest">
+            OBSERVACIONES VISIBLES
           </p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums">
+          <p className="mt-2 font-mono text-3xl font-black tracking-tight tabular-nums md:text-4xl">
             {visibleObservations.length}
-            <span className="ml-1.5 text-xs font-normal text-[#4B5563]">
-              ({primarySeries.frequency})
-            </span>
+          </p>
+          <p className="mt-1 text-xs font-bold uppercase tracking-widest">
+            {primarySeries.frequency}
           </p>
         </div>
       </div>
 
       {transformedPrimary.notice && (
-        <p className="rounded border border-[#E5E7EB] bg-white px-3.5 py-2 font-mono text-xs text-[#4B5563]">
-          {transformedPrimary.notice}
-        </p>
+        <div className="border-b border-black px-4 py-3 text-xs font-bold uppercase tracking-widest md:px-6">
+          AVISO: {transformedPrimary.notice}
+        </div>
       )}
 
-      {/* Capa 1 + Capa 2 (layout con panel lateral colapsable) */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      {/* Main Chart + Capa 2 Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
         <div
-          className={`space-y-3 ${
-            showComparePanel ? "lg:col-span-9" : "lg:col-span-12"
+          className={`${
+            showComparePanel
+              ? "lg:col-span-9 lg:border-r lg:border-black"
+              : "lg:col-span-12"
           }`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-md border border-[#E5E7EB] bg-white p-0.5">
+          {/* Controls bar */}
+          <div className="flex flex-wrap items-stretch justify-between border-b border-black">
+            <div className="flex items-stretch">
               {(["1Y", "5Y", "10Y", "MAX"] as DateRangePreset[]).map(
                 (preset) => (
                   <button
                     key={preset}
                     type="button"
                     onClick={() => updateUrl({ range: preset })}
-                    className={`rounded px-2.5 py-1 font-mono text-[11px] font-medium transition ${
+                    className={`swiss-invert border-r border-black px-4 py-3 text-xs font-bold uppercase tracking-widest tabular-nums ${
                       viewState.range === preset
-                        ? "bg-[#111827] text-white"
-                        : "text-[#4B5563] hover:text-[#111827]"
+                        ? "bg-black text-white"
+                        : "bg-white text-black"
                     }`}
                   >
-                    {preset === "MAX" ? "Máx" : preset.replace("Y", "A")}
+                    {preset === "MAX" ? "MÁX" : preset.replace("Y", "A")}
                   </button>
                 )
               )}
@@ -310,76 +315,77 @@ export function BoardView({
             <button
               type="button"
               onClick={() => setShowComparePanel((prev) => !prev)}
-              className="rounded border border-[#E5E7EB] bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#111827] hover:bg-[#F9F9F7]"
+              className="swiss-invert border-l border-black px-4 py-3 text-xs font-bold uppercase tracking-widest"
             >
-              {showComparePanel ? "Ocultar Capa 2" : "Comparar y cruzar"}
+              {showComparePanel ? "OCULTAR CAPA 2" : "COMPARAR Y CRUZAR"}
             </button>
           </div>
 
-          {viewState.dayOneMode ? (
-            <DayOneComparator
-              title={primarySeries.title}
-              observations={transformedPrimary.observations}
-              governments={governments}
-              height={440}
-              onChartReady={setChartInstance}
-            />
-          ) : (
-            <TimeSeriesChart
-              title={primarySeries.short_title}
-              unitLabel={transformedPrimary.unitLabel}
-              observations={visibleObservations}
-              overlays={overlays}
-              governments={governments}
-              showGovernments={viewState.showGovernments}
-              structuralBreaks={primarySeries.structural_breaks}
-              height={440}
-              onChartReady={setChartInstance}
-            />
-          )}
+          <div className="p-4 md:p-6">
+            {viewState.dayOneMode ? (
+              <DayOneComparator
+                title={primarySeries.title}
+                observations={transformedPrimary.observations}
+                governments={governments}
+                height={440}
+                onChartReady={setChartInstance}
+              />
+            ) : (
+              <TimeSeriesChart
+                title={primarySeries.short_title}
+                unitLabel={transformedPrimary.unitLabel}
+                observations={visibleObservations}
+                overlays={overlays}
+                governments={governments}
+                showGovernments={viewState.showGovernments}
+                structuralBreaks={primarySeries.structural_breaks}
+                height={440}
+                onChartReady={setChartInstance}
+              />
+            )}
+          </div>
 
-          {/* Capa 3: Laboratorio / Auditoría */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-xs text-[#4B5563]">
-            <span className="font-mono text-[11px]">
-              Fuente primaria:{" "}
+          {/* Capa 3 Footer Bar */}
+          <div className="flex flex-wrap items-stretch justify-between border-t border-black text-xs font-bold uppercase tracking-widest">
+            <div className="flex items-center px-4 py-3 md:px-6">
+              FUENTE:&nbsp;
               <a
                 href={primarySeries.source.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0F766E] hover:underline"
+                className="underline"
               >
                 {primarySeries.source.institution} ↗
               </a>
-            </span>
-
-            <div className="flex flex-wrap items-center gap-2">
+            </div>
+            <div className="flex items-stretch">
               <button
                 type="button"
                 onClick={handleCopyShareUrl}
-                className="rounded border border-[#E5E7EB] bg-[#F9F9F7] px-3 py-1.5 font-mono text-[11px] text-[#111827] hover:bg-white"
+                className="swiss-invert border-l border-black px-4 py-3"
               >
-                {copiedLink ? "Enlace copiado" : "Copiar enlace verificable"}
+                {copiedLink ? "ENLACE COPIADO" : "COPIAR ENLACE"}
               </button>
               <button
                 type="button"
                 onClick={() => setIsMethodologyOpen(true)}
-                className="rounded border border-[#E5E7EB] bg-[#F9F9F7] px-3 py-1.5 font-mono text-[11px] text-[#111827] hover:bg-white"
+                className="swiss-invert border-l border-black px-4 py-3"
               >
-                CSV y Ficha Metodológica
+                CSV / FICHA
               </button>
             </div>
           </div>
         </div>
 
-        {/* Capa 2: Panel lateral */}
+        {/* Capa 2 Side Column */}
         {showComparePanel && (
-          <aside className="space-y-5 rounded-lg border border-[#E5E7EB] bg-white p-4 lg:col-span-3">
-            <h2 className="border-b border-[#E5E7EB] pb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#111827]">
-              Capa 2 · Comparador
-            </h2>
+          <aside className="flex flex-col border-t border-black lg:col-span-3 lg:border-t-0">
+            <div className="border-b border-black px-4 py-3 text-xs font-bold uppercase tracking-widest md:px-6">
+              CAPA 2 / COMPARADOR
+            </div>
 
-            <div className="space-y-3">
-              <label className="flex cursor-pointer items-center justify-between gap-2 text-xs text-[#111827]">
+            <div className="space-y-4 border-b border-black px-4 py-5 md:px-6">
+              <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
                 <span>Bandas presidenciales</span>
                 <input
                   type="checkbox"
@@ -387,38 +393,38 @@ export function BoardView({
                   onChange={(e) =>
                     updateUrl({ showGovernments: e.target.checked })
                   }
-                  className="h-4 w-4 accent-[#0F766E]"
+                  className="h-4 w-4 accent-black"
                 />
               </label>
 
-              <label className="flex cursor-pointer items-center justify-between gap-2 text-xs text-[#111827]">
-                <span>Modo Día 1 a Día N (Base 100)</span>
+              <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
+                <span>Día 1 a Día N (Base 100)</span>
                 <input
                   type="checkbox"
                   checked={viewState.dayOneMode}
                   onChange={(e) => updateUrl({ dayOneMode: e.target.checked })}
-                  className="h-4 w-4 accent-[#0F766E]"
+                  className="h-4 w-4 accent-black"
                 />
               </label>
             </div>
 
             {seriesList.length > 1 && (
-              <div className="space-y-2 border-t border-[#E5E7EB] pt-4">
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#4B5563]">
-                  Superponer series
+              <div className="space-y-3 border-b border-black px-4 py-5 md:px-6">
+                <p className="text-[11px] font-bold uppercase tracking-widest">
+                  SUPERPONER SERIES
                 </p>
                 {seriesList
                   .filter((s) => s.id !== primarySeries.id)
                   .map((s) => (
                     <label
                       key={s.id}
-                      className="flex cursor-pointer items-start gap-2 text-xs text-[#4B5563] hover:text-[#111827]"
+                      className="flex cursor-pointer items-start gap-2.5 text-xs font-bold uppercase tracking-wide"
                     >
                       <input
                         type="checkbox"
                         checked={viewState.overlays.includes(s.id)}
                         onChange={() => toggleOverlay(s.id)}
-                        className="mt-0.5 h-3.5 w-3.5 accent-[#0F766E]"
+                        className="mt-0.5 h-3.5 w-3.5 accent-black"
                       />
                       <span>{s.short_title}</span>
                     </label>
@@ -426,11 +432,11 @@ export function BoardView({
               </div>
             )}
 
-            <div className="border-t border-[#E5E7EB] pt-4">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#C2410C]">
-                Punto ciego principal
+            <div className="px-4 py-5 md:px-6">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-widest">
+                PUNTO CIEGO PRINCIPAL
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              <p className="text-xs leading-relaxed">
                 {primarySeries.methodology.blind_spots}
               </p>
             </div>
