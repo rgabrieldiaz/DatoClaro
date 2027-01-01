@@ -27,6 +27,9 @@ jobs:
       - name: Instalar dependencias ETL
         run: pip install -r etl/requirements.txt
 
+      - name: Ejecutar tests unitarios Pydantic (pytest)
+        run: pytest etl/tests
+
       - name: Validar data/series/*.json y data/catalog.json contra etl/schema.py
         run: |
           python - <<'EOF'
@@ -72,6 +75,9 @@ jobs:
 
       - name: Instalar dependencias
         run: npm ci
+
+      - name: Tests unitarios (TypeScript / Node)
+        run: npm test
 
       - name: Chequeo de tipos (TypeScript)
         run: npx tsc --noEmit
