@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "PER:FP.CPI.TOTL.ZG",
     "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=PE",
-    "last_updated": "2027-01-01T04:19:32.472619Z"
+    "last_updated": "2027-01-01T05:10:50.684536Z"
   },
   "methodology": {
     "measures": "Variación porcentual anual del índice de precios al consumidor de Perú (referencia regional).",

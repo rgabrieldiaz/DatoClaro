@@ -32,7 +32,32 @@ const BOARD_CONFIG: Record<
   "pobreza-ingresos": {
     title: "Pobreza e Ingresos",
     description:
-      "Incidencia de la pobreza monetaria y distribución del ingreso (Coeficiente de Gini).",
+      "Evolución salarial (RIPTE, Índice de Salarios) y valorización de canastas básicas (CBT y CBA).",
+  },
+  "sector-externo": {
+    title: "Sector Externo",
+    description:
+      "Participación de exportaciones, importaciones y saldo de cuenta corriente sobre el PBI.",
+  },
+  energia: {
+    title: "Energía",
+    description:
+      "Consumo eléctrico per cápita y participación de fuentes renovables en la matriz energética.",
+  },
+  educacion: {
+    title: "Educación",
+    description:
+      "Inversión pública en educación como porcentaje del PBI y tasa bruta de matriculación superior.",
+  },
+  seguridad: {
+    title: "Seguridad",
+    description:
+      "Evolución histórica de la tasa de homicidios intencionales cada 100.000 habitantes (UNODC).",
+  },
+  demografia: {
+    title: "Demografía",
+    description:
+      "Población total, esperanza de vida al nacer y tasa global de fecundidad en serie larga.",
   },
 };
 

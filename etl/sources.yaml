@@ -522,3 +522,305 @@ series:
     structural_breaks: []
     tags: ["inflacion", "peru", "latam", "espejo regional", "banco mundial"]
     related_series: ["inflacion_latam_wb", "inflacion_chile_wb"]
+
+  # --- TABLERO 5: SECTOR EXTERNO ---
+  - id: "exportaciones_pct_pbi_wb"
+    board: "sector-externo"
+    title: "Exportaciones de Bienes y Servicios (% del PBI)"
+    short_title: "Exportaciones (% PBI)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "pct_gdp"
+      label: "% del PBI"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "ARG:NE.EXP.GNFS.ZS"
+      url: "https://data.worldbank.org/indicator/NE.EXP.GNFS.ZS?locations=AR"
+    methodology:
+      measures: "Valor de bienes y servicios exportados al resto del mundo expresado como porcentaje del PBI nominal."
+      blind_spots: "Medido como proporción del PBI en pesos/dólares oficiales: saltos devaluatorios pueden inflar el ratio sin aumento equivalente en cantidades exportadas."
+      last_formula_change:
+        date: "2016-01-01"
+        description: "Armonización bajo Sistema de Cuentas Nacionales SCN 2008 en WDI."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NE.EXP.GNFS.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["exportaciones", "sector externo", "comercio exterior", "balanza", "dolares", "pbi"]
+    related_series: ["importaciones_pct_pbi_wb", "cuenta_corriente_pct_pbi_wb"]
+
+  - id: "importaciones_pct_pbi_wb"
+    board: "sector-externo"
+    title: "Importaciones de Bienes y Servicios (% del PBI)"
+    short_title: "Importaciones (% PBI)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "pct_gdp"
+      label: "% del PBI"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "ARG:NE.IMP.GNFS.ZS"
+      url: "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=AR"
+    methodology:
+      measures: "Valor de bienes y servicios importados del resto del mundo expresado como porcentaje del PBI nominal."
+      blind_spots: "No discrimina entre importación de bienes de capital/insumos productivos y bienes de consumo final."
+      last_formula_change:
+        date: "2016-01-01"
+        description: "Armonización bajo Sistema de Cuentas Nacionales SCN 2008 en WDI."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NE.IMP.GNFS.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["importaciones", "sector externo", "comercio exterior", "balanza", "dolares", "pbi"]
+    related_series: ["exportaciones_pct_pbi_wb", "cuenta_corriente_pct_pbi_wb"]
+
+  - id: "cuenta_corriente_pct_pbi_wb"
+    board: "sector-externo"
+    title: "Saldo de Cuenta Corriente (% del PBI)"
+    short_title: "Cuenta corriente (% PBI)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "pct_gdp"
+      label: "% del PBI"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / FMI"
+      api_provider: "world_bank"
+      external_id: "ARG:BN.CAB.XOKA.GD.ZS"
+      url: "https://data.worldbank.org/indicator/BN.CAB.XOKA.GD.ZS?locations=AR"
+    methodology:
+      measures: "Suma de balanza comercial de bienes y servicios, ingreso primario (intereses y utilidades) y transferencias corrientes como porcentaje del PBI."
+      blind_spots: "No incluye la cuenta financiera ni la formación de activos externos; un superávit comercial puede coexistir con déficit por pago de intereses."
+      last_formula_change:
+        date: "2014-01-01"
+        description: "Adopción del Sexto Manual de Balanza de Pagos (MBP6) del FMI."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/BN.CAB.XOKA.GD.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["cuenta corriente", "balanza de pagos", "sector externo", "dolares", "pbi"]
+    related_series: ["exportaciones_pct_pbi_wb", "importaciones_pct_pbi_wb"]
+
+  # --- TABLERO 6: ENERGÍA ---
+  - id: "consumo_electrico_wb"
+    board: "energia"
+    title: "Consumo de Energía Eléctrica (kWh per cápita)"
+    short_title: "Consumo eléctrico (kWh)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "kwh_per_capita"
+      label: "kWh / hab."
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / AIE"
+      api_provider: "world_bank"
+      external_id: "ARG:EG.USE.ELEC.KH.PC"
+      url: "https://data.worldbank.org/indicator/EG.USE.ELEC.KH.PC?locations=AR"
+    methodology:
+      measures: "Producción de centrales eléctricas más importaciones menos exportaciones y pérdidas de transmisión, dividido por la población total."
+      blind_spots: "Agrega consumo residencial, comercial e industrial sin distinguir eficiencia ni cortes de suministro."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Actualización de series energéticas armonizadas con la Agencia Internacional de Energía (AIE)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.USE.ELEC.KH.PC"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["energia", "electricidad", "kwh", "consumo energetico", "infraestructura"]
+    related_series: ["energias_renovables_wb"]
+
+  - id: "energias_renovables_wb"
+    board: "energia"
+    title: "Participación de Energías Renovables (% consumo final)"
+    short_title: "Renovables (% total)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% consumo final"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / AIE"
+      api_provider: "world_bank"
+      external_id: "ARG:EG.FEC.RNEW.ZS"
+      url: "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=AR"
+    methodology:
+      measures: "Proporción de energías renovables (hidroeléctrica, eólica, solar, biomasa) en el consumo final total de energía."
+      blind_spots: "Se publica con rezago de algunos años y no refleja el avance mensual reciente de parques eólicos/solares ni producción de gas/petróleo."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Armonización metodológica con balances energéticos de la AIE y ONU."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.FEC.RNEW.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["energia", "renovables", "matriz energetica", "transicion", "electricidad"]
+    related_series: ["consumo_electrico_wb"]
+
+  # --- TABLERO 7: EDUCACIÓN ---
+  - id: "gasto_educacion_wb"
+    board: "educacion"
+    title: "Gasto Público en Educación (% del PBI)"
+    short_title: "Gasto en educación (% PBI)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "pct_gdp"
+      label: "% del PBI"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / UNESCO"
+      api_provider: "world_bank"
+      external_id: "ARG:SE.XPD.TOTL.GD.ZS"
+      url: "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=AR"
+    methodology:
+      measures: "Gasto público consolidado (nacional y provincial) en educación expresado como porcentaje del PBI."
+      blind_spots: "Mide insumo presupuestario, no calidad educativa ni resultados de aprendizaje (PISA / Aprender)."
+      last_formula_change:
+        date: "2015-01-01"
+        description: "Criterios estandarizados por el Instituto de Estadística de la UNESCO (UIS)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SE.XPD.TOTL.GD.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["educacion", "gasto publico", "escuelas", "universidad", "presupuesto", "pbi"]
+    related_series: ["matricula_superior_wb"]
+
+  - id: "matricula_superior_wb"
+    board: "educacion"
+    title: "Matrícula Bruta en Educación Superior (%)"
+    short_title: "Matrícula superior (%)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% tasa bruta"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / UNESCO"
+      api_provider: "world_bank"
+      external_id: "ARG:SE.TER.ENRR"
+      url: "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=AR"
+    methodology:
+      measures: "Total de matriculados en educación terciaria y universitaria (sin importar edad) sobre la población del grupo etario oficial."
+      blind_spots: "Al incluir recursantes y mayores de 24 años puede superar el 100%; no mide tasa de graduación ni deserción."
+      last_formula_change:
+        date: "2015-01-01"
+        description: "Clasificación Internacional Normalizada de la Educación (CINE 2011)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SE.TER.ENRR"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["educacion", "universidad", "matricula", "terciario", "capital humano"]
+    related_series: ["gasto_educacion_wb"]
+
+  # --- TABLERO 8: SEGURIDAD ---
+  - id: "tasa_homicidios_wb"
+    board: "seguridad"
+    title: "Tasa de Homicidios Intencionales (cada 100.000 hab.)"
+    short_title: "Homicidios (c/ 100k hab.)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "per_100k"
+      label: "Cada 100.000 hab."
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / UNODC"
+      api_provider: "world_bank"
+      external_id: "ARG:VC.IHR.PSRC.P5"
+      url: "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=AR"
+    methodology:
+      measures: "Homicidios dolosos registrados por autoridades policiales/judiciales cada 100.000 habitantes."
+      blind_spots: "Es un promedio nacional que oculta fuertes disparidades territoriales (por ejemplo entre provincias o grandes aglomerados) y no mide delitos contra la propiedad."
+      last_formula_change:
+        date: "2015-01-01"
+        description: "Armonización bajo la Clasificación Internacional de Delitos con Fines Estadísticos (ICCS)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/VC.IHR.PSRC.P5"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["seguridad", "homicidios", "delito", "violencia", "unodc", "tasa"]
+    related_series: ["poblacion_total_wb"]
+
+  # --- TABLERO 9: DEMOGRAFÍA ---
+  - id: "poblacion_total_wb"
+    board: "demografia"
+    title: "Población Total de Argentina"
+    short_title: "Población total"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "people"
+      label: "Habitantes"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / ONU"
+      api_provider: "world_bank"
+      external_id: "ARG:SP.POP.TOTL"
+      url: "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AR"
+    methodology:
+      measures: "Estimación de la población total residente a mitad de año, incorporando resultados censales y proyecciones demográficas."
+      blind_spots: "En períodos intercensales se basa en proyecciones que pueden revisarse cuando se publican censos nacionales."
+      last_formula_change:
+        date: "2022-01-01"
+        description: "Actualización periódica según revisiones de World Population Prospects (ONU)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["demografia", "poblacion", "habitantes", "censo", "crecimiento poblacional"]
+    related_series: ["esperanza_vida_wb", "tasa_fecundidad_wb"]
+
+  - id: "esperanza_vida_wb"
+    board: "demografia"
+    title: "Esperanza de Vida al Nacer (años)"
+    short_title: "Esperanza de vida (años)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "years"
+      label: "Años"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / ONU"
+      api_provider: "world_bank"
+      external_id: "ARG:SP.DYN.LE00.IN"
+      url: "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=AR"
+    methodology:
+      measures: "Número promedio de años que viviría un recién nacido si las tasas de mortalidad por edad observadas se mantuvieran constantes."
+      blind_spots: "Indicador agregado que no refleja brechas por nivel socioeconómico, sexo o región geográfica."
+      last_formula_change:
+        date: "2022-01-01"
+        description: "Revisión de tablas de mortalidad tras el impacto de la pandemia 2020–2021."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.DYN.LE00.IN"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["demografia", "esperanza de vida", "salud", "mortalidad", "longevidad"]
+    related_series: ["poblacion_total_wb", "tasa_fecundidad_wb"]
+
+  - id: "tasa_fecundidad_wb"
+    board: "demografia"
+    title: "Tasa Global de Fecundidad (hijos por mujer)"
+    short_title: "Fecundidad (hijos/mujer)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "births_per_woman"
+      label: "Hijos por mujer"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / ONU"
+      api_provider: "world_bank"
+      external_id: "ARG:SP.DYN.TFRT.IN"
+      url: "https://data.worldbank.org/indicator/SP.DYN.TFRT.IN?locations=AR"
+    methodology:
+      measures: "Número promedio de hijos que tendría una mujer al final de su vida reproductiva según las tasas de fecundidad actuales por edad."
+      blind_spots: "No anticipa cambios rápidos de comportamiento migratorio o diferencias provinciales en natalidad."
+      last_formula_change:
+        date: "2022-01-01"
+        description: "Actualización según revisiones demográficas de Naciones Unidas."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.DYN.TFRT.IN"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["demografia", "fecundidad", "natalidad", "envejecimiento", "previsional"]
+    related_series: ["poblacion_total_wb", "esperanza_vida_wb"]

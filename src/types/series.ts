@@ -9,7 +9,12 @@ export type BoardId =
   | "inflacion-moneda"
   | "actividad-empleo"
   | "cuentas-publicas"
-  | "pobreza-ingresos";
+  | "pobreza-ingresos"
+  | "sector-externo"
+  | "energia"
+  | "educacion"
+  | "seguridad"
+  | "demografia";
 
 export type RigorTier = "A" | "B" | "C";
 

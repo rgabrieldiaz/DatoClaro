@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:NY.GDP.PCAP.KD",
     "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
-    "last_updated": "2027-01-01T04:19:31.763963Z"
+    "last_updated": "2027-01-01T05:10:50.518264Z"
   },
   "methodology": {
     "measures": "Producto Bruto Interno dividido por la población total a mitad de año, expresado en dólares constantes de 2015.",

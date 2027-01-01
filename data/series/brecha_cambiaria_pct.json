@@ -16,7 +16,7 @@
     "api_provider": "curated",
     "external_id": "calc:ccl_vs_a3500",
     "url": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Tipos_de_cambios.asp",
-    "last_updated": "2027-01-01T04:19:33.499934Z"
+    "last_updated": "2027-01-01T05:11:01.367714Z"
   },
   "methodology": {
     "measures": "Diferencia porcentual diaria entre la cotización de venta del Dólar Contado con Liquidación (CCL) y el Tipo de Cambio Oficial Mayorista A3500.",

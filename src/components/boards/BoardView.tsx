@@ -31,6 +31,11 @@ const ALL_BOARDS: Array<{ id: BoardId; no: string; label: string }> = [
   { id: "actividad-empleo", no: "02", label: "Actividad y Empleo" },
   { id: "cuentas-publicas", no: "03", label: "Cuentas Públicas" },
   { id: "pobreza-ingresos", no: "04", label: "Pobreza e Ingresos" },
+  { id: "sector-externo", no: "05", label: "Sector Externo" },
+  { id: "energia", no: "06", label: "Energía" },
+  { id: "educacion", no: "07", label: "Educación" },
+  { id: "seguridad", no: "08", label: "Seguridad" },
+  { id: "demografia", no: "09", label: "Demografía" },
 ];
 
 export interface BoardViewProps {
@@ -167,22 +172,22 @@ export function BoardView({
 
   return (
     <div>
-      {/* Strip 1: Board Selector (sticky debajo del Navbar) */}
+      {/* Strip 1: Board Selector (sticky debajo del Navbar, 1 fila scrollable) */}
       <nav
         aria-label="Tableros económicos"
-        className="sticky top-[56px] z-40 grid grid-cols-2 border-b border-black bg-white md:grid-cols-4"
+        className="sticky top-[56px] z-40 flex overflow-x-auto border-b border-black bg-white"
       >
         {ALL_BOARDS.map((b, idx) => (
           <Link
             key={b.id}
             href={`/tableros/${b.id}`}
-            className={`swiss-invert px-4 py-4 text-xs font-bold uppercase tracking-widest md:px-6 ${
+            className={`swiss-invert shrink-0 px-4 py-3.5 text-[11px] font-bold uppercase tracking-widest md:px-5 ${
               idx < ALL_BOARDS.length - 1 ? "border-r border-black" : ""
             } ${
               b.id === boardId
                 ? "bg-black text-white"
                 : "bg-white text-black"
-            } border-b border-black md:border-b-0`}
+            }`}
           >
             {b.no} / {b.label}
           </Link>

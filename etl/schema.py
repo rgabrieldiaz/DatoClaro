@@ -53,6 +53,11 @@ class SeriesV1(BaseModel):
         "actividad-empleo",
         "cuentas-publicas",
         "pobreza-ingresos",
+        "sector-externo",
+        "energia",
+        "educacion",
+        "seguridad",
+        "demografia",
     ]
     title: str
     short_title: str

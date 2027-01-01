@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "id": "tasa_homicidios_wb",
+  "board": "seguridad",
+  "title": "Tasa de Homicidios Intencionales (cada 100.000 hab.)",
+  "short_title": "Homicidios (c/ 100k hab.)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "per_100k",
+    "label": "Cada 100.000 hab.",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / UNODC",
+    "api_provider": "world_bank",
+    "external_id": "ARG:VC.IHR.PSRC.P5",
+    "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=AR",
+    "last_updated": "2027-01-01T05:10:58.722125Z"
+  },
+  "methodology": {
+    "measures": "Homicidios dolosos registrados por autoridades policiales/judiciales cada 100.000 habitantes.",
+    "blind_spots": "Es un promedio nacional que oculta fuertes disparidades territoriales (por ejemplo entre provincias o grandes aglomerados) y no mide delitos contra la propiedad.",
+    "last_formula_change": {
+      "date": "2015-01-01",
+      "description": "Armonización bajo la Clasificación Internacional de Delitos con Fines Estadísticos (ICCS).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/VC.IHR.PSRC.P5"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "seguridad",
+    "homicidios",
+    "delito",
+    "violencia",
+    "unodc",
+    "tasa"
+  ],
+  "related_series": [
+    "poblacion_total_wb"
+  ],
+  "observations": [
+    {
+      "date": "2001-01-01",
+      "value": 8.3163,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 9.3875,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 7.7217,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 6.0233,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 5.6047,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 5.3278,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 5.3453,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 5.8653,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 6.4668,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 5.774,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 6.0172,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 6.2806,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 7.2142,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 7.5028,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 6.5253,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 5.9795,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 5.2316,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 5.3387,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 5.1319,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 5.3527,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 4.6213,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 4.312,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 4.4929,
+      "is_preliminary": false
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "id": "consumo_electrico_wb",
+  "board": "energia",
+  "title": "Consumo de Energía Eléctrica (kWh per cápita)",
+  "short_title": "Consumo eléctrico (kWh)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "kwh_per_capita",
+    "label": "kWh / hab.",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / AIE",
+    "api_provider": "world_bank",
+    "external_id": "ARG:EG.USE.ELEC.KH.PC",
+    "url": "https://data.worldbank.org/indicator/EG.USE.ELEC.KH.PC?locations=AR",
+    "last_updated": "2027-01-01T05:10:55.445900Z"
+  },
+  "methodology": {
+    "measures": "Producción de centrales eléctricas más importaciones menos exportaciones y pérdidas de transmisión, dividido por la población total.",
+    "blind_spots": "Agrega consumo residencial, comercial e industrial sin distinguir eficiencia ni cortes de suministro.",
+    "last_formula_change": {
+      "date": "2018-01-01",
+      "description": "Actualización de series energéticas armonizadas con la Agencia Internacional de Energía (AIE).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.USE.ELEC.KH.PC"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "energia",
+    "electricidad",
+    "kwh",
+    "consumo energetico",
+    "infraestructura"
+  ],
+  "related_series": [
+    "energias_renovables_wb"
+  ],
+  "observations": [
+    {
+      "date": "1990-01-01",
+      "value": 1306.1158,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 1346.8734,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 1414.0995,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 1504.5069,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 1595.4473,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 1671.0284,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 1732.51,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 1837.4147,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 1956.5412,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 2018.6613,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 2091.7943,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 2093.1127,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 2027.0397,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 2142.6295,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 2257.0123,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 2369.5464,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 2502.5418,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 2596.6118,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 2702.5678,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 2680.0992,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 2777.7338,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 2880.7836,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 2917.6228,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 2940.9295,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 3036.2073,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 3140.4642,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 3104.9893,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 3005.7648,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 2971.3436,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 2876.7185,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 2827.4274,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 2942.9108,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 2833.1191,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 2821.7723,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 2822.0971,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 2835.0293,
+      "is_preliminary": false
+    }
+  ]
+}

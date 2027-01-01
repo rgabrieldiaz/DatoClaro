@@ -40,6 +40,36 @@ const BOARDS_META: Array<{
     title: "Pobreza e Ingresos",
     category: "RIPTE / CBT",
   },
+  {
+    id: "sector-externo",
+    no: "005",
+    title: "Sector Externo",
+    category: "Comercio / Cta. Cte.",
+  },
+  {
+    id: "energia",
+    no: "006",
+    title: "Energía",
+    category: "Electricidad / Renovables",
+  },
+  {
+    id: "educacion",
+    no: "007",
+    title: "Educación",
+    category: "Gasto / Matrícula",
+  },
+  {
+    id: "seguridad",
+    no: "008",
+    title: "Seguridad",
+    category: "Homicidios (UNODC)",
+  },
+  {
+    id: "demografia",
+    no: "009",
+    title: "Demografía",
+    category: "Población / Vida",
+  },
 ];
 
 export default async function HomePage() {
@@ -93,7 +123,7 @@ export default async function HomePage() {
             </div>
             <div className="flex items-center justify-between border-b border-black px-4 py-6 text-xs font-bold uppercase tracking-widest tabular-nums md:px-6">
               <span>TABLEROS</span>
-              <span>04 EJES</span>
+              <span>09 EJES</span>
             </div>
             <a
               href="#index"

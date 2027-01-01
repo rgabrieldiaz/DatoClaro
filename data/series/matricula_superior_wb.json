@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0.0",
+  "id": "matricula_superior_wb",
+  "board": "educacion",
+  "title": "Matrícula Bruta en Educación Superior (%)",
+  "short_title": "Matrícula superior (%)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "percent",
+    "label": "% tasa bruta",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / UNESCO",
+    "api_provider": "world_bank",
+    "external_id": "ARG:SE.TER.ENRR",
+    "url": "https://data.worldbank.org/indicator/SE.TER.ENRR?locations=AR",
+    "last_updated": "2027-01-01T05:10:58.060094Z"
+  },
+  "methodology": {
+    "measures": "Total de matriculados en educación terciaria y universitaria (sin importar edad) sobre la población del grupo etario oficial.",
+    "blind_spots": "Al incluir recursantes y mayores de 24 años puede superar el 100%; no mide tasa de graduación ni deserción.",
+    "last_formula_change": {
+      "date": "2015-01-01",
+      "description": "Clasificación Internacional Normalizada de la Educación (CINE 2011).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SE.TER.ENRR"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "educacion",
+    "universidad",
+    "matricula",
+    "terciario",
+    "capital humano"
+  ],
+  "related_series": [
+    "gasto_educacion_wb"
+  ],
+  "observations": [
+    {
+      "date": "1970-01-01",
+      "value": 13.2804,
+      "is_preliminary": false
+    },
+    {
+      "date": "1971-01-01",
+      "value": 15.3106,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 16.4729,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 19.5784,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 22.7022,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": 26.9143,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": 26.9439,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 23.9531,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": 21.2026,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 22.0106,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 21.565,
+      "is_preliminary": false
+    },
+    {
+      "date": "1981-01-01",
+      "value": 22.9634,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 23.6957,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 24.7787,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 28.7276,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 35.6666,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 37.8025,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 39.7574,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 38.3297,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 37.3899,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 47.9862,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 49.5107,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 54.0844,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 58.4698,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 61.7229,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 64.0305,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 64.5891,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 63.4893,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 66.9445,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 66.6672,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 68.5611,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 70.6932,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 73.8037,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 77.0101,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 78.1465,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 78.5682,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 81.0726,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 83.7557,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 86.6744,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 89.3297,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 91.0846,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 95.1928,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 99.3697,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 107.2196,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 107.1039,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 107.8226,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 109.0359,
+      "is_preliminary": false
+    }
+  ]
+}

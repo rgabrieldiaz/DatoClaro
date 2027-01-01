@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0.0",
+  "id": "importaciones_pct_pbi_wb",
+  "board": "sector-externo",
+  "title": "Importaciones de Bienes y Servicios (% del PBI)",
+  "short_title": "Importaciones (% PBI)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "pct_gdp",
+    "label": "% del PBI",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial",
+    "api_provider": "world_bank",
+    "external_id": "ARG:NE.IMP.GNFS.ZS",
+    "url": "https://data.worldbank.org/indicator/NE.IMP.GNFS.ZS?locations=AR",
+    "last_updated": "2027-01-01T05:10:52.836963Z"
+  },
+  "methodology": {
+    "measures": "Valor de bienes y servicios importados del resto del mundo expresado como porcentaje del PBI nominal.",
+    "blind_spots": "No discrimina entre importación de bienes de capital/insumos productivos y bienes de consumo final.",
+    "last_formula_change": {
+      "date": "2016-01-01",
+      "description": "Armonización bajo Sistema de Cuentas Nacionales SCN 2008 en WDI.",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NE.IMP.GNFS.ZS"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "importaciones",
+    "sector externo",
+    "comercio exterior",
+    "balanza",
+    "dolares",
+    "pbi"
+  ],
+  "related_series": [
+    "exportaciones_pct_pbi_wb",
+    "cuenta_corriente_pct_pbi_wb"
+  ],
+  "observations": [
+    {
+      "date": "1960-01-01",
+      "value": 7.604,
+      "is_preliminary": false
+    },
+    {
+      "date": "1961-01-01",
+      "value": 5.9949,
+      "is_preliminary": false
+    },
+    {
+      "date": "1962-01-01",
+      "value": 9.3837,
+      "is_preliminary": false
+    },
+    {
+      "date": "1963-01-01",
+      "value": 7.8905,
+      "is_preliminary": false
+    },
+    {
+      "date": "1964-01-01",
+      "value": 5.5637,
+      "is_preliminary": false
+    },
+    {
+      "date": "1965-01-01",
+      "value": 4.1506,
+      "is_preliminary": false
+    },
+    {
+      "date": "1966-01-01",
+      "value": 4.9897,
+      "is_preliminary": false
+    },
+    {
+      "date": "1967-01-01",
+      "value": 4.9971,
+      "is_preliminary": false
+    },
+    {
+      "date": "1968-01-01",
+      "value": 5.4037,
+      "is_preliminary": false
+    },
+    {
+      "date": "1969-01-01",
+      "value": 6.3987,
+      "is_preliminary": false
+    },
+    {
+      "date": "1970-01-01",
+      "value": 4.7359,
+      "is_preliminary": false
+    },
+    {
+      "date": "1971-01-01",
+      "value": 6.608,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 6.8379,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 5.7095,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 6.289,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": 5.9787,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": 5.9215,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 7.3264,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": 5.7154,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 6.3298,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 6.4837,
+      "is_preliminary": false
+    },
+    {
+      "date": "1981-01-01",
+      "value": 7.3719,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 6.521,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 5.8361,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 4.7565,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 6.2733,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 6.3241,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 7.5758,
+      "is_preliminary": false
+    },
+    {
+      "date": "1988-01-01",
+      "value": 6.2118,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": 6.5794,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": 4.6313,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 6.078,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 8.1328,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 9.3138,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 10.6044,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 10.091,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 11.0779,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 12.7753,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 12.9344,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 11.5556,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 11.6361,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 10.2732,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 13.3701,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 14.7138,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 16.845,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 17.3054,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 17.4068,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 18.2824,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 18.3418,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 14.4961,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 16.0372,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 16.7569,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 14.2887,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 14.7168,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 14.0013,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 11.7806,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 13.5668,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 13.9693,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 16.3259,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 14.7057,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 13.5983,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 15.012,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 15.2985,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 13.6737,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 12.4994,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 14.8161,
+      "is_preliminary": false
+    }
+  ]
+}

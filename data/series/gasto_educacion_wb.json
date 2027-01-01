@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "id": "gasto_educacion_wb",
+  "board": "educacion",
+  "title": "Gasto Público en Educación (% del PBI)",
+  "short_title": "Gasto en educación (% PBI)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "pct_gdp",
+    "label": "% del PBI",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / UNESCO",
+    "api_provider": "world_bank",
+    "external_id": "ARG:SE.XPD.TOTL.GD.ZS",
+    "url": "https://data.worldbank.org/indicator/SE.XPD.TOTL.GD.ZS?locations=AR",
+    "last_updated": "2027-01-01T05:10:57.335152Z"
+  },
+  "methodology": {
+    "measures": "Gasto público consolidado (nacional y provincial) en educación expresado como porcentaje del PBI.",
+    "blind_spots": "Mide insumo presupuestario, no calidad educativa ni resultados de aprendizaje (PISA / Aprender).",
+    "last_formula_change": {
+      "date": "2015-01-01",
+      "description": "Criterios estandarizados por el Instituto de Estadística de la UNESCO (UIS).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SE.XPD.TOTL.GD.ZS"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "educacion",
+    "gasto publico",
+    "escuelas",
+    "universidad",
+    "presupuesto",
+    "pbi"
+  ],
+  "related_series": [
+    "matricula_superior_wb"
+  ],
+  "observations": [
+    {
+      "date": "1970-01-01",
+      "value": 1.4581,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 1.9362,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 1.7805,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 1.9235,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": 1.8436,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": 1.1656,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 1.7198,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": 1.9355,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 2.4003,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 2.6072,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 1.5979,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 1.6175,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 2.5697,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 1.3619,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 1.2615,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 1.2823,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": 1.0461,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": 1.0674,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 3.732,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 4.0399,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 4.5217,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 4.5803,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 4.8337,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 4.0173,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 3.535,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 3.4865,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 3.86,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 4.1282,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 4.4626,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 4.8444,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 5.5311,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 5.0197,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 5.2906,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 5.3458,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 5.4366,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 5.3614,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 5.7761,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 5.5455,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 5.4543,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 4.8777,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 4.7716,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 5.2769,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 4.6539,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 4.7835,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 4.9771,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 4.2353,
+      "is_preliminary": false
+    }
+  ]
+}

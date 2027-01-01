@@ -62,5 +62,85 @@
     "summary": "Subraya que la pobreza monetaria por ingresos no captura carencias estructurales en vivienda, educación, salud, acceso a servicios básicos ni segmentación laboral.",
     "source_name": "OPHI (Oxford) — Multidimensional Poverty Index",
     "source_url": "https://ophi.org.uk/global-mpi"
+  },
+  {
+    "id": "externo_apertura",
+    "board": "sector-externo",
+    "school": "Enfoque de apertura e integración comercial",
+    "summary": "Sostiene que mayor participación de exportaciones e importaciones en el PBI mejora la asignación de recursos, la competitividad y el acceso a bienes de capital.",
+    "source_name": "OMC — World Trade Statistical Review",
+    "source_url": "https://www.wto.org/english/res_e/statis_e/statis_e.htm"
+  },
+  {
+    "id": "externo_restriccion",
+    "board": "sector-externo",
+    "school": "Enfoque de restricción externa / estructura productiva",
+    "summary": "Analiza la dependencia de divisas frente a los ciclos de precios de commodities y el peso de las importaciones industriales en fases de expansión del PBI.",
+    "source_name": "CEPAL — Panorama de la Inserción Internacional",
+    "source_url": "https://www.cepal.org/es/temas/comercio-internacional"
+  },
+  {
+    "id": "energia_inversion",
+    "board": "energia",
+    "school": "Enfoque de precios relativos e inversión privada",
+    "summary": "Destaca la necesidad de señales de precios sostenibles y reglas estables para financiar exploración, transporte y expansión de la capacidad instalada.",
+    "source_name": "AIE — World Energy Outlook",
+    "source_url": "https://www.iea.org/reports/world-energy-outlook-2024"
+  },
+  {
+    "id": "energia_transicion",
+    "board": "energia",
+    "school": "Enfoque de transición y acceso energético",
+    "summary": "Prioriza la diversificación de la matriz hacia fuentes renovables, eficiencia energética y el rol de las tarifas en los presupuestos de hogares y pymes.",
+    "source_name": "IRENA — Renewable Energy Statistics",
+    "source_url": "https://www.irena.org/Data"
+  },
+  {
+    "id": "educacion_calidad",
+    "board": "educacion",
+    "school": "Enfoque de resultados de aprendizaje",
+    "summary": "Enfatiza que el nivel de gasto debe complementarse con evaluaciones estandarizadas, formación docente y tasas de terminalidad en nivel secundario y superior.",
+    "source_name": "OCDE — Programme for International Student Assessment (PISA)",
+    "source_url": "https://www.oecd.org/en/about/programmes/pisa.html"
+  },
+  {
+    "id": "educacion_cobertura",
+    "board": "educacion",
+    "school": "Enfoque de financiamiento y equidad de acceso",
+    "summary": "Subraya el rol del presupuesto público en infraestructura, becas y salarios docentes para sostener la cobertura universal y reducir brechas socioeconómicas.",
+    "source_name": "UNESCO — Institute for Statistics (UIS)",
+    "source_url": "https://uis.unesco.org/"
+  },
+  {
+    "id": "seguridad_institucional",
+    "board": "seguridad",
+    "school": "Enfoque de aplicación de la ley y sistema penal",
+    "summary": "Centra el análisis en la capacidad estatal de prevención, investigación judicial, coordinación entre fuerzas y respuesta efectiva frente al delito organizado.",
+    "source_name": "UNODC — Global Study on Homicide",
+    "source_url": "https://www.unodc.org/unodc/en/data-and-analysis/global-study-on-homicide.html"
+  },
+  {
+    "id": "seguridad_socioeconomico",
+    "board": "seguridad",
+    "school": "Enfoque multicausal y territorial",
+    "summary": "Evalúa factores sociales, urbanos y comunitarios asociados a la violencia letal focalizada en determinados aglomerados y franjas etarias.",
+    "source_name": "Banco Interamericano de Desarrollo — Seguridad Ciudadana",
+    "source_url": "https://www.iadb.org/es/sectores/seguridad-ciudadana"
+  },
+  {
+    "id": "demografia_bono",
+    "board": "demografia",
+    "school": "Enfoque fiscal y sostenibilidad previsional",
+    "summary": "Estudia el impacto de la caída de la fecundidad y el aumento de la esperanza de vida sobre la relación activos/pasivos del sistema jubilatorio y de salud.",
+    "source_name": "ONU — World Population Prospects",
+    "source_url": "https://population.un.org/wpp/"
+  },
+  {
+    "id": "demografia_desarrollo",
+    "board": "demografia",
+    "school": "Enfoque de capital humano y cuidados",
+    "summary": "Analiza cómo la transición demográfica abre oportunidades para mejorar la inversión por alumno, la participación laboral femenina y las políticas de cuidado.",
+    "source_name": "CELADE / CEPAL — Observatorio Demográfico",
+    "source_url": "https://www.cepal.org/es/acerca-de-poblacion-y-desarrollo"
   }
 ]

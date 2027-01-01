@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "CHL:FP.CPI.TOTL.ZG",
     "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=CL",
-    "last_updated": "2027-01-01T04:19:28.412306Z"
+    "last_updated": "2027-01-01T05:10:47.822934Z"
   },
   "methodology": {
     "measures": "Variación porcentual anual del índice de precios al consumidor de Chile (referencia regional).",

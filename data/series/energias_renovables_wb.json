@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "id": "energias_renovables_wb",
+  "board": "energia",
+  "title": "Participación de Energías Renovables (% consumo final)",
+  "short_title": "Renovables (% total)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "percent",
+    "label": "% consumo final",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / AIE",
+    "api_provider": "world_bank",
+    "external_id": "ARG:EG.FEC.RNEW.ZS",
+    "url": "https://data.worldbank.org/indicator/EG.FEC.RNEW.ZS?locations=AR",
+    "last_updated": "2027-01-01T05:10:56.334088Z"
+  },
+  "methodology": {
+    "measures": "Proporción de energías renovables (hidroeléctrica, eólica, solar, biomasa) en el consumo final total de energía.",
+    "blind_spots": "Se publica con rezago de algunos años y no refleja el avance mensual reciente de parques eólicos/solares ni producción de gas/petróleo.",
+    "last_formula_change": {
+      "date": "2018-01-01",
+      "description": "Armonización metodológica con balances energéticos de la AIE y ONU.",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/EG.FEC.RNEW.ZS"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "energia",
+    "renovables",
+    "matriz energetica",
+    "transicion",
+    "electricidad"
+  ],
+  "related_series": [
+    "consumo_electrico_wb"
+  ],
+  "observations": [
+    {
+      "date": "1990-01-01",
+      "value": 8.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 8.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 9.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 9.7,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 10.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 10.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 8.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 9.7,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 9.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 8.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 9.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 11.5,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 11.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 10.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 9.3,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 9.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 9.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 7.7,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 7.7,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 8.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 8.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 8.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 8.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 8.9,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 9.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 9.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 9.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 10.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 10.5,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 10.7,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 9.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 9.2,
+      "is_preliminary": false
+    }
+  ]
+}

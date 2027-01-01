@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "id": "poblacion_total_wb",
+  "board": "demografia",
+  "title": "Población Total de Argentina",
+  "short_title": "Población total",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "people",
+    "label": "Habitantes",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / ONU",
+    "api_provider": "world_bank",
+    "external_id": "ARG:SP.POP.TOTL",
+    "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AR",
+    "last_updated": "2027-01-01T05:10:59.416358Z"
+  },
+  "methodology": {
+    "measures": "Estimación de la población total residente a mitad de año, incorporando resultados censales y proyecciones demográficas.",
+    "blind_spots": "En períodos intercensales se basa en proyecciones que pueden revisarse cuando se publican censos nacionales.",
+    "last_formula_change": {
+      "date": "2022-01-01",
+      "description": "Actualización periódica según revisiones de World Population Prospects (ONU).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.POP.TOTL"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "demografia",
+    "poblacion",
+    "habitantes",
+    "censo",
+    "crecimiento poblacional"
+  ],
+  "related_series": [
+    "esperanza_vida_wb",
+    "tasa_fecundidad_wb"
+  ],
+  "observations": [
+    {
+      "date": "1960-01-01",
+      "value": 20386045.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1961-01-01",
+      "value": 20726276.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1962-01-01",
+      "value": 21072538.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1963-01-01",
+      "value": 21421705.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1964-01-01",
+      "value": 21769453.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1965-01-01",
+      "value": 22112629.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1966-01-01",
+      "value": 22453893.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1967-01-01",
+      "value": 22799059.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1968-01-01",
+      "value": 23150583.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1969-01-01",
+      "value": 23508711.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1970-01-01",
+      "value": 23878327.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1971-01-01",
+      "value": 24257208.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 24644328.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 25046005.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 25461351.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": 25874107.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": 26282283.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 26701805.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": 27132158.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 27568895.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 28011596.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1981-01-01",
+      "value": 28463959.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 28924262.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 29391332.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 29863093.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 30336441.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 30811980.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 31291762.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1988-01-01",
+      "value": 31780532.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": 32270948.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": 32755901.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 33230294.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 33693527.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 34152717.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 34613491.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 35070020.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 35513793.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 35947791.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 36372860.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 36794682.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 37213984.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 37624825.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 38029349.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 38424282.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 38815916.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 39216789.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 39622115.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 40016763.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 40424148.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 40854831.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 41288694.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 41730660.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 42161721.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 42582455.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 43024071.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 43477012.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 43900313.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 44288894.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 44654882.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 44973465.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 45191965.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 45312281.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 45407904.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 45538401.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 45696159.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 45851378.0,
+      "is_preliminary": false
+    }
+  ]
+}

@@ -9,11 +9,16 @@ Plataforma abierta y auditable para poner los indicadores económicos y sociales
 
 ## Características principales
 
-* **4 Tableros SSG con UX de 3 capas:**
-  * `01 / Inflación y Moneda` (IPC INDEC, Base Monetaria BCRA, Reservas Brutas, Brecha Cambiaria CCL vs. A3500, Espejo LATAM AR/BR/CL/UY/PE).
-  * `02 / Actividad y Empleo` (EMAE desestacionalizado, Crecimiento PBI, PBI per cápita, Desocupación).
-  * `03 / Cuentas Públicas` (Resultado Fiscal global, Recaudación Tributaria ARCA/ex-AFIP, Riesgo País EMBI+).
-  * `04 / Pobreza e Ingresos` (RIPTE, Índice de Salarios INDEC, Línea de Pobreza CBT, Línea de Indigencia CBA).
+* **9 Tableros SSG con UX de 3 capas (31 series reales):**
+  * `01 / Inflación y Moneda` (9): IPC INDEC, Base Monetaria BCRA, Reservas Brutas, Brecha Cambiaria CCL vs. A3500, Espejo LATAM AR/BR/CL/UY/PE.
+  * `02 / Actividad y Empleo` (4): EMAE desestacionalizado, Crecimiento PBI, PBI per cápita, Desocupación.
+  * `03 / Cuentas Públicas` (3): Resultado Fiscal global, Recaudación Tributaria ARCA/ex-AFIP, Riesgo País EMBI+.
+  * `04 / Pobreza e Ingresos` (4): RIPTE, Índice de Salarios INDEC, Línea de Pobreza CBT, Línea de Indigencia CBA.
+  * `05 / Sector Externo` (3): Exportaciones % PBI, Importaciones % PBI, Saldo de Cuenta Corriente % PBI.
+  * `06 / Energía` (2): Consumo eléctrico (kWh/hab.), Energías renovables (% consumo final).
+  * `07 / Educación` (2): Gasto público en educación (% PBI), Matrícula bruta en educación superior (%).
+  * `08 / Seguridad` (1): Tasa de homicidios intencionales (cada 100.000 hab., UNODC).
+  * `09 / Demografía` (3): Población total, Esperanza de vida al nacer, Tasa global de fecundidad.
 * **Super-Switch global en URL:** Conversión en tiempo real en el cliente entre `NOMINAL`, `IPC` (pesos constantes), `USD` (CCL) y `% PBI`, usando `data/deflators.json`.
 * **Detector de Recortes (`POST /api/detector`):** Traducción *Text-to-Query* estricta con Gemini Flash (con caché y rate-limit distribuido opcional vía Upstash Redis REST) y degradación automática a búsqueda local si no hay API key. Incluye acordeón de enfoques económicos atribuidos (`data/perspectives.json`).
 * **Transparencia metodológica:** Bandas presidenciales (`governments.json`), hitos históricos verificados (`events.json`), rupturas estructurales (`structural_breaks`), `MethodologyDrawer` (*Qué mide*, *Punto ciego*, *Último cambio de fórmula*, descarga CSV).
@@ -28,7 +33,7 @@ Plataforma abierta y auditable para poner los indicadores económicos y sociales
 ├── .github/workflows/
 │   ├── etl-daily.yml         # Cron diario (06:00 ART): ETL -> Pydantic -> commit data/
 │   └── validate-pr.yml       # CI: pytest + npm test + Pydantic + tsc + lint + build
-├── data/                     # Git-as-a-Database (20 series + catálogos y deflactores)
+├── data/                     # Git-as-a-Database (31 series + catálogos y deflactores)
 │   ├── catalog.json
 │   ├── deflators.json        # ipc_empalmado, usd_a3500, usd_ccl, pbi_nominal
 │   ├── governments.json

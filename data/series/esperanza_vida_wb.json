@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "id": "esperanza_vida_wb",
+  "board": "demografia",
+  "title": "Esperanza de Vida al Nacer (años)",
+  "short_title": "Esperanza de vida (años)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "years",
+    "label": "Años",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / ONU",
+    "api_provider": "world_bank",
+    "external_id": "ARG:SP.DYN.LE00.IN",
+    "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=AR",
+    "last_updated": "2027-01-01T05:10:59.812600Z"
+  },
+  "methodology": {
+    "measures": "Número promedio de años que viviría un recién nacido si las tasas de mortalidad por edad observadas se mantuvieran constantes.",
+    "blind_spots": "Indicador agregado que no refleja brechas por nivel socioeconómico, sexo o región geográfica.",
+    "last_formula_change": {
+      "date": "2022-01-01",
+      "description": "Revisión de tablas de mortalidad tras el impacto de la pandemia 2020–2021.",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SP.DYN.LE00.IN"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "demografia",
+    "esperanza de vida",
+    "salud",
+    "mortalidad",
+    "longevidad"
+  ],
+  "related_series": [
+    "poblacion_total_wb",
+    "tasa_fecundidad_wb"
+  ],
+  "observations": [
+    {
+      "date": "1960-01-01",
+      "value": 64.242,
+      "is_preliminary": false
+    },
+    {
+      "date": "1961-01-01",
+      "value": 64.631,
+      "is_preliminary": false
+    },
+    {
+      "date": "1962-01-01",
+      "value": 64.618,
+      "is_preliminary": false
+    },
+    {
+      "date": "1963-01-01",
+      "value": 64.855,
+      "is_preliminary": false
+    },
+    {
+      "date": "1964-01-01",
+      "value": 64.816,
+      "is_preliminary": false
+    },
+    {
+      "date": "1965-01-01",
+      "value": 65.053,
+      "is_preliminary": false
+    },
+    {
+      "date": "1966-01-01",
+      "value": 65.398,
+      "is_preliminary": false
+    },
+    {
+      "date": "1967-01-01",
+      "value": 65.467,
+      "is_preliminary": false
+    },
+    {
+      "date": "1968-01-01",
+      "value": 65.234,
+      "is_preliminary": false
+    },
+    {
+      "date": "1969-01-01",
+      "value": 65.085,
+      "is_preliminary": false
+    },
+    {
+      "date": "1970-01-01",
+      "value": 65.647,
+      "is_preliminary": false
+    },
+    {
+      "date": "1971-01-01",
+      "value": 65.619,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 65.953,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 66.186,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 66.405,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": 66.965,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": 67.03,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 67.595,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": 67.999,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 68.434,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 68.576,
+      "is_preliminary": false
+    },
+    {
+      "date": "1981-01-01",
+      "value": 68.858,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 68.973,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 69.29,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 69.353,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 69.879,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 70.281,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 70.699,
+      "is_preliminary": false
+    },
+    {
+      "date": "1988-01-01",
+      "value": 71.097,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": 71.502,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": 71.615,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 72.02,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 72.096,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 72.303,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 72.732,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 72.864,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 73.056,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 73.407,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 73.412,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 73.683,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 73.91,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 74.154,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 74.312,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 74.307,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 74.871,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 75.231,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 75.279,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 74.783,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 75.428,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 75.577,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 75.68,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 76.1,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 75.802,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 75.829,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 76.268,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 76.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 76.105,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 76.543,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 76.77,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 76.847,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 75.878,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 73.948,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 75.806,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 77.395,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 77.543,
+      "is_preliminary": false
+    }
+  ]
+}

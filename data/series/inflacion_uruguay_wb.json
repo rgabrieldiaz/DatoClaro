@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "URY:FP.CPI.TOTL.ZG",
     "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=UY",
-    "last_updated": "2027-01-01T04:19:32.216597Z"
+    "last_updated": "2027-01-01T05:10:50.602101Z"
   },
   "methodology": {
     "measures": "Variación porcentual anual del índice de precios al consumidor de Uruguay (referencia regional).",

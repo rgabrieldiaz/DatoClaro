@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:GC.NLD.TOTL.GD.ZS",
     "url": "https://data.worldbank.org/indicator/GC.NLD.TOTL.GD.ZS",
-    "last_updated": "2027-01-01T04:19:28.806814Z"
+    "last_updated": "2027-01-01T05:10:48.681516Z"
   },
   "methodology": {
     "measures": "Capacidad o necesidad neta de financiamiento del gobierno central (ingresos menos gastos totales, incluyendo intereses) como porcentaje del PBI.",
