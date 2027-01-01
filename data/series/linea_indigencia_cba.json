@@ -1,0 +1,679 @@
+{
+  "schema_version": "1.0.0",
+  "id": "linea_indigencia_cba",
+  "board": "pobreza-ingresos",
+  "title": "Línea de Indigencia (Canasta Básica Alimentaria — Adulto Equivalente)",
+  "short_title": "Línea de indigencia (ARS)",
+  "tier": "A",
+  "frequency": "monthly",
+  "unit": {
+    "base": "ars_nominal",
+    "label": "ARS corrientes",
+    "convertible_to": [
+      "constant_ipc",
+      "usd_ccl"
+    ]
+  },
+  "source": {
+    "institution": "INDEC",
+    "api_provider": "datos_gob_ar",
+    "external_id": "150.1_LA_INDICIA_0_D_16",
+    "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-149",
+    "last_updated": "2027-01-01T03:55:21.011720Z"
+  },
+  "methodology": {
+    "measures": "Costo mensual en pesos corrientes de la Canasta Básica Alimentaria (requerimientos calóricos mínimos) para un adulto equivalente en GBA.",
+    "blind_spots": "No incluye bienes no alimentarios, servicios ni alquileres; en pesos corrientes requiere deflación para comparación histórica.",
+    "last_formula_change": {
+      "date": "2016-04-01",
+      "description": "Actualización de la valorización de la CBA tras la normalización estadística.",
+      "doc_url": "https://www.indec.gob.ar/ftp/cuadros/sociedad/EPH_metodologia_22_pobreza.pdf"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "indigencia",
+    "canasta alimentaria",
+    "cba",
+    "pobreza",
+    "alimentos",
+    "ingresos"
+  ],
+  "related_series": [
+    "linea_pobreza_cbt",
+    "ripte_nominal"
+  ],
+  "observations": [
+    {
+      "date": "2016-04-01",
+      "value": 4679.91,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-05-01",
+      "value": 4824.56,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-06-01",
+      "value": 4988.25,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-07-01",
+      "value": 5149.41,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-08-01",
+      "value": 5175.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-09-01",
+      "value": 5287.67,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-10-01",
+      "value": 5374.56,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-11-01",
+      "value": 5446.59,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-12-01",
+      "value": 5458.86,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 5528.47,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-02-01",
+      "value": 5626.95,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-03-01",
+      "value": 5798.57,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-04-01",
+      "value": 5918.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-05-01",
+      "value": 5986.07,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-06-01",
+      "value": 6045.34,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-07-01",
+      "value": 6132.54,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-08-01",
+      "value": 6247.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-09-01",
+      "value": 6332.62,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-10-01",
+      "value": 6424.82,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-11-01",
+      "value": 6568.85,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-12-01",
+      "value": 6644.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 6789.53,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-02-01",
+      "value": 6987.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-03-01",
+      "value": 7090.19,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-04-01",
+      "value": 7132.06,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-05-01",
+      "value": 7473.63,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-06-01",
+      "value": 7840.72,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-07-01",
+      "value": 8118.57,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-08-01",
+      "value": 8347.57,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-09-01",
+      "value": 9059.51,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-10-01",
+      "value": 9735.42,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-11-01",
+      "value": 10122.9,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-12-01",
+      "value": 10197.53,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 10577.16,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-02-01",
+      "value": 11117.11,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-03-01",
+      "value": 11640.06,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-04-01",
+      "value": 11844.84,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-05-01",
+      "value": 12086.78,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-06-01",
+      "value": 12409.72,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-07-01",
+      "value": 12773.78,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-08-01",
+      "value": 13258.32,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-09-01",
+      "value": 13913.9,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-10-01",
+      "value": 14202.26,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-11-01",
+      "value": 15098.79,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-12-01",
+      "value": 15584.14,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 16478.78,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-02-01",
+      "value": 16785.87,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-03-01",
+      "value": 17353.25,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-04-01",
+      "value": 17896.63,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-05-01",
+      "value": 17875.68,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-06-01",
+      "value": 18029.1,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-07-01",
+      "value": 18321.51,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-08-01",
+      "value": 18792.42,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-09-01",
+      "value": 19430.45,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-10-01",
+      "value": 20710.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-11-01",
+      "value": 21573.1749,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-12-01",
+      "value": 22680.9708,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 23722.2081,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-02-01",
+      "value": 24575.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-03-01",
+      "value": 25685.0997,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-04-01",
+      "value": 26676.9279,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-05-01",
+      "value": 27423.41,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-06-01",
+      "value": 28413.82,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-07-01",
+      "value": 29002.86,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-08-01",
+      "value": 29213.26,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-09-01",
+      "value": 30013.82,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-10-01",
+      "value": 30925.34,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-11-01",
+      "value": 31724.38,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-12-01",
+      "value": 32963.69,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 34333.82,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-02-01",
+      "value": 37413.97,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-03-01",
+      "value": 39862.39,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-04-01",
+      "value": 42526.96,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-05-01",
+      "value": 44498.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-06-01",
+      "value": 46525.36,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-07-01",
+      "value": 49465.59,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-08-01",
+      "value": 52989.79,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-09-01",
+      "value": 56731.91,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-10-01",
+      "value": 62105.66,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-11-01",
+      "value": 64012.22,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-12-01",
+      "value": 67187.35,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 72043.47,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-02-01",
+      "value": 80483.13,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-03-01",
+      "value": 87719.29,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-04-01",
+      "value": 94148.47,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-05-01",
+      "value": 99052.64,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-06-01",
+      "value": 104227.28,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-07-01",
+      "value": 111642.16,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-08-01",
+      "value": 130590.35,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-09-01",
+      "value": 147880.57,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-10-01",
+      "value": 160602.53,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-11-01",
+      "value": 185050.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-12-01",
+      "value": 240678.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 285561.33,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-02-01",
+      "value": 322851.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-03-01",
+      "value": 358048.65,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-04-01",
+      "value": 373044.24,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-05-01",
+      "value": 386977.6641,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-06-01",
+      "value": 393319.2711,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-07-01",
+      "value": 405697.13,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-08-01",
+      "value": 421473.837,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-09-01",
+      "value": 428719.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-10-01",
+      "value": 434619.5313,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-11-01",
+      "value": 439239.58,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-12-01",
+      "value": 449313.69,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 453384.05,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-02-01",
+      "value": 468107.72,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-03-01",
+      "value": 495615.76,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-04-01",
+      "value": 502291.15,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-05-01",
+      "value": 500280.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-06-01",
+      "value": 506008.08,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-07-01",
+      "value": 515404.89,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-08-01",
+      "value": 520529.16,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-09-01",
+      "value": 527736.34,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-10-01",
+      "value": 544304.4,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-11-01",
+      "value": 566364.43,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-12-01",
+      "value": 589510.48,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-01-01",
+      "value": 623990.34,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-02-01",
+      "value": 644088.41,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-03-01",
+      "value": 658010.9267999999,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-04-01",
+      "value": 665053.3458,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-05-01",
+      "value": 681246.0891,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-06-01",
+      "value": 689852.6661,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-07-01",
+      "value": 708016.2423,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-08-01",
+      "value": 726469.3824,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-09-01",
+      "value": 738689.8998,
+      "is_preliminary": false
+    }
+  ]
+}

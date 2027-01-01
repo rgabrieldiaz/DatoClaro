@@ -10,7 +10,8 @@
     "base": "ars_nominal",
     "label": "ARS corrientes",
     "convertible_to": [
-      "constant_ipc"
+      "constant_ipc",
+      "usd_ccl"
     ]
   },
   "source": {
@@ -18,7 +19,7 @@
     "api_provider": "datos_gob_ar",
     "external_id": "158.1_REPTE_0_0_5",
     "url": "https://www.argentina.gob.ar/trabajo/seguridadsocial/ripte",
-    "last_updated": "2027-01-01T01:08:11.745674Z"
+    "last_updated": "2027-01-01T03:55:20.755932Z"
   },
   "methodology": {
     "measures": "Remuneración promedio sujeta a aportes al SIPA de trabajadores estables en relación de dependencia del sector privado y público.",
@@ -39,8 +40,8 @@
     "poder adquisitivo"
   ],
   "related_series": [
-    "linea_pobreza_cbt",
-    "ipc_nacional_mensual"
+    "indice_salarios_indec",
+    "linea_pobreza_cbt"
   ],
   "observations": [
     {

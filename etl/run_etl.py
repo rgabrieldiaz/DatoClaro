@@ -163,8 +163,38 @@ def process_series(cfg: dict[str, Any]) -> bool:
         return False
 
 
+def fetch_usd_ccl() -> list[dict[str, Any]]:
+    """Descarga cotizaciones diarias históricas de Dólar CCL desde ArgentinaDatos."""
+    url = "https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui"
+    resp = requests.get(url, timeout=TIMEOUT)
+    resp.raise_for_status()
+    payload = resp.json()
+    by_date: dict[str, float] = {}
+    for row in payload:
+        fecha = row.get("fecha")
+        venta = row.get("venta")
+        if fecha and isinstance(venta, (int, float)) and venta > 0:
+            by_date[fecha] = round(float(venta), 4)
+    return [{"date": d, "value": by_date[d]} for d in sorted(by_date.keys())]
+
+
+def fetch_pbi_nominal_millions() -> list[dict[str, Any]]:
+    """Descarga PBI nominal anual en ARS (Banco Mundial) en millones de ARS y expande mensual."""
+    obs = fetch_world_bank("ARG:NY.GDP.MKTP.CN")
+    expanded: list[dict[str, Any]] = []
+    for o in sorted(obs, key=lambda item: item.date):
+        if o.value <= 0:
+            continue
+        millions = round(o.value / 1_000_000.0, 2)
+        year = o.date.year
+        # Expandir a los 12 meses del año para cruce directo YYYY-MM en el Super-Switch
+        for month in range(1, 13):
+            expanded.append({"date": f"{year}-{month:02d}-01", "value": millions})
+    return expanded
+
+
 def build_deflators() -> None:
-    """Genera/actualiza data/deflators.json con índice IPC acumulado si existe."""
+    """Genera/actualiza data/deflators.json (IPC acumulado, A3500, CCL y PBI nominal)."""
     ipc_file = SERIES_DIR / "ipc_nacional_mensual.json"
     ipc_empalmado: list[dict[str, Any]] = []
 
@@ -187,7 +217,6 @@ def build_deflators() -> None:
     try:
         a3500_obs = fetch_bcra("5")
         if a3500_obs:
-            # Ordenar y deduplicar por fecha
             by_date = {o.date.isoformat(): round(o.value, 4) for o in a3500_obs}
             usd_a3500 = [
                 {"date": d, "value": by_date[d]} for d in sorted(by_date.keys())
@@ -195,12 +224,28 @@ def build_deflators() -> None:
     except Exception as exc:
         logger.warning("No se pudo actualizar usd_a3500 (%s). Se conserva previo.", exc)
 
+    usd_ccl: list[dict[str, Any]] = existing.get("usd_ccl", [])
+    try:
+        ccl_rows = fetch_usd_ccl()
+        if ccl_rows:
+            usd_ccl = ccl_rows
+    except Exception as exc:
+        logger.warning("No se pudo actualizar usd_ccl (%s). Se conserva previo.", exc)
+
+    pbi_nominal: list[dict[str, Any]] = existing.get("pbi_nominal", [])
+    try:
+        pbi_rows = fetch_pbi_nominal_millions()
+        if pbi_rows:
+            pbi_nominal = pbi_rows
+    except Exception as exc:
+        logger.warning("No se pudo actualizar pbi_nominal (%s). Se conserva previo.", exc)
+
     deflators_payload = {
         "last_updated": datetime.now(timezone.utc).isoformat(),
         "ipc_empalmado": ipc_empalmado or existing.get("ipc_empalmado", []),
         "usd_a3500": usd_a3500,
-        "usd_ccl": existing.get("usd_ccl", []),
-        "pbi_nominal": existing.get("pbi_nominal", []),
+        "usd_ccl": usd_ccl,
+        "pbi_nominal": pbi_nominal,
     }
 
     DEFLATORS_FILE.write_text(
@@ -208,8 +253,11 @@ def build_deflators() -> None:
         encoding="utf-8",
     )
     logger.info(
-        "Deflactores actualizados (%d puntos de IPC).",
+        "Deflactores actualizados (IPC=%d, A3500=%d, CCL=%d, PBI=%d).",
         len(deflators_payload["ipc_empalmado"]),
+        len(deflators_payload["usd_a3500"]),
+        len(deflators_payload["usd_ccl"]),
+        len(deflators_payload["pbi_nominal"]),
     )
 
 

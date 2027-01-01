@@ -11,6 +11,7 @@ import {
 import { DayOneComparator } from "@/components/charts/DayOneComparator";
 import { MethodologyDrawer } from "@/components/charts/MethodologyDrawer";
 import { VerifiableCardModal } from "@/components/export/VerifiableCardModal";
+import type { HistoricalEvent } from "@/lib/data-loader";
 import { applySuperSwitch } from "@/lib/transforms";
 import {
   buildShareUrl,
@@ -39,6 +40,7 @@ export interface BoardViewProps {
   seriesList: SeriesV1[];
   deflators: DeflatorsFile;
   governments: GovernmentPeriod[];
+  events?: HistoricalEvent[];
 }
 
 export function BoardView({
@@ -48,6 +50,7 @@ export function BoardView({
   seriesList,
   deflators,
   governments,
+  events = [],
 }: BoardViewProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -58,6 +61,7 @@ export function BoardView({
     seriesList[0]?.id ?? ""
   );
   const [showComparePanel, setShowComparePanel] = useState(true);
+  const [showEvents, setShowEvents] = useState(false);
   const [isMethodologyOpen, setIsMethodologyOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [chartInstance, setChartInstance] = useState<echarts.ECharts | null>(
@@ -338,12 +342,53 @@ export function BoardView({
                 overlays={overlays}
                 governments={governments}
                 showGovernments={viewState.showGovernments}
+                events={events}
+                showEvents={showEvents}
                 structuralBreaks={primarySeries.structural_breaks}
                 height={440}
                 onChartReady={setChartInstance}
               />
             )}
           </div>
+
+          {/* Hitos históricos en el rango visible */}
+          {showEvents && events.length > 0 && visibleObservations.length > 0 && (
+            <div className="border-t border-black">
+              <div className="border-b border-black px-4 py-2.5 text-[11px] font-bold uppercase tracking-widest md:px-6">
+                HITOS HISTÓRICOS EN RANGO
+              </div>
+              <ul className="divide-y divide-black">
+                {events
+                  .filter(
+                    (e) =>
+                      e.date >= visibleObservations[0].date &&
+                      e.date <=
+                        visibleObservations[visibleObservations.length - 1].date
+                  )
+                  .map((evt) => (
+                    <li
+                      key={evt.id}
+                      className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs md:px-6"
+                    >
+                      <span>
+                        <span className="mr-3 font-mono font-bold tabular-nums">
+                          {evt.date}
+                        </span>
+                        {evt.title}
+                      </span>
+                      <a
+                        href={evt.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[10px] font-bold uppercase tracking-widest underline"
+                      >
+                        {evt.category} ↗
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
 
           {/* Capa 3 Footer Bar */}
           <div className="flex flex-wrap items-stretch justify-between border-t border-black text-xs font-bold uppercase tracking-widest">
@@ -403,6 +448,16 @@ export function BoardView({
                   type="checkbox"
                   checked={viewState.dayOneMode}
                   onChange={(e) => updateUrl({ dayOneMode: e.target.checked })}
+                  className="h-4 w-4 accent-black"
+                />
+              </label>
+
+              <label className="flex cursor-pointer items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider">
+                <span>Hitos históricos ({events.length})</span>
+                <input
+                  type="checkbox"
+                  checked={showEvents}
+                  onChange={(e) => setShowEvents(e.target.checked)}
                   className="h-4 w-4 accent-black"
                 />
               </label>

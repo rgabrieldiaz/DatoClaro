@@ -10,7 +10,8 @@
     "base": "ars_nominal",
     "label": "ARS corrientes",
     "convertible_to": [
-      "constant_ipc"
+      "constant_ipc",
+      "usd_ccl"
     ]
   },
   "source": {
@@ -18,7 +19,7 @@
     "api_provider": "datos_gob_ar",
     "external_id": "150.1_LA_POBREZA_0_D_13",
     "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-149",
-    "last_updated": "2027-01-01T01:08:12.303112Z"
+    "last_updated": "2027-01-01T03:55:20.925105Z"
   },
   "methodology": {
     "measures": "Costo mensual en pesos corrientes de la Canasta Básica Total (alimentos y servicios esenciales) para un adulto equivalente en GBA.",
@@ -40,8 +41,8 @@
     "costo de vida"
   ],
   "related_series": [
-    "ripte_nominal",
-    "ipc_nacional_mensual"
+    "linea_indigencia_cba",
+    "ripte_nominal"
   ],
   "observations": [
     {

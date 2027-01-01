@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0.0",
+  "id": "indice_salarios_indec",
+  "board": "pobreza-ingresos",
+  "title": "Índice de Salarios — Nivel General (INDEC)",
+  "short_title": "Índice de Salarios",
+  "tier": "A",
+  "frequency": "monthly",
+  "unit": {
+    "base": "index",
+    "label": "Índice oct-2016=100",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "INDEC",
+    "api_provider": "datos_gob_ar",
+    "external_id": "149.1_TL_INDIIOS_OCTU_0_21",
+    "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-61",
+    "last_updated": "2027-01-01T03:55:20.839557Z"
+  },
+  "methodology": {
+    "measures": "Evolución mensual de los salarios pagados en los sectores privado registrado, público y privado no registrado.",
+    "blind_spots": "Se presenta en índice nominal base octubre 2016=100; el componente no registrado tiene rezago estadístico adicional.",
+    "last_formula_change": {
+      "date": "2016-10-01",
+      "description": "Inicio de la serie base octubre 2016=100 con cobertura nacional.",
+      "doc_url": "https://www.indec.gob.ar/ftp/cuadros/sociedad/metodologia_indice_salarios.pdf"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "salarios",
+    "sueldos",
+    "indec",
+    "ingresos",
+    "paritarias"
+  ],
+  "related_series": [
+    "ripte_nominal",
+    "ipc_nacional_mensual"
+  ],
+  "observations": [
+    {
+      "date": "2016-10-01",
+      "value": 100.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-11-01",
+      "value": 101.41,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-12-01",
+      "value": 102.79,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 104.38,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-02-01",
+      "value": 105.76,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-03-01",
+      "value": 108.82,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-04-01",
+      "value": 112.63,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-05-01",
+      "value": 114.43,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-06-01",
+      "value": 116.45,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-07-01",
+      "value": 121.1,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-08-01",
+      "value": 123.95,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-09-01",
+      "value": 125.71,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-10-01",
+      "value": 127.62,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-11-01",
+      "value": 129.61,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-12-01",
+      "value": 131.03,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 132.48,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-02-01",
+      "value": 133.59,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-03-01",
+      "value": 136.14,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-04-01",
+      "value": 139.81,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-05-01",
+      "value": 141.93,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-06-01",
+      "value": 143.14,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-07-01",
+      "value": 146.9,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-08-01",
+      "value": 151.05,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-09-01",
+      "value": 155.44,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-10-01",
+      "value": 161.12,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-11-01",
+      "value": 165.83,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-12-01",
+      "value": 169.94,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 175.19,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-02-01",
+      "value": 179.84,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-03-01",
+      "value": 186.94,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-04-01",
+      "value": 191.11,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-05-01",
+      "value": 196.51,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-06-01",
+      "value": 200.44,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-07-01",
+      "value": 209.9,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-08-01",
+      "value": 215.02,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-09-01",
+      "value": 220.77,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-10-01",
+      "value": 227.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-11-01",
+      "value": 233.32,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-12-01",
+      "value": 239.44,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 253.78,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-02-01",
+      "value": 263.55,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-03-01",
+      "value": 271.58,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-04-01",
+      "value": 272.03,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-05-01",
+      "value": 271.84,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-06-01",
+      "value": 273.47,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-07-01",
+      "value": 278.37,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-08-01",
+      "value": 283.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-09-01",
+      "value": 291.02,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-10-01",
+      "value": 302.94,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-11-01",
+      "value": 312.92,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-12-01",
+      "value": 318.42,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 328.84,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-02-01",
+      "value": 343.06,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-03-01",
+      "value": 360.28,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-04-01",
+      "value": 371.84,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-05-01",
+      "value": 382.42,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-06-01",
+      "value": 391.16,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-07-01",
+      "value": 410.37,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-08-01",
+      "value": 423.41,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-09-01",
+      "value": 440.34,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-10-01",
+      "value": 458.07,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-11-01",
+      "value": 476.11,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-12-01",
+      "value": 488.33,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 506.68,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-02-01",
+      "value": 522.56,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-03-01",
+      "value": 561.16,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-04-01",
+      "value": 589.01,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-05-01",
+      "value": 625.63,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-06-01",
+      "value": 655.94,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-07-01",
+      "value": 692.32,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-08-01",
+      "value": 737.46,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-09-01",
+      "value": 787.08,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-10-01",
+      "value": 827.54,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-11-01",
+      "value": 883.06,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-12-01",
+      "value": 929.56,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 973.35,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-02-01",
+      "value": 1031.74,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-03-01",
+      "value": 1136.04,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-04-01",
+      "value": 1200.49,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-05-01",
+      "value": 1290.46,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-06-01",
+      "value": 1368.71,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-07-01",
+      "value": 1519.5,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-08-01",
+      "value": 1635.33,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-09-01",
+      "value": 1826.29,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-10-01",
+      "value": 1978.41,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-11-01",
+      "value": 2157.73,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-12-01",
+      "value": 2348.79,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 2734.97,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-02-01",
+      "value": 3099.2,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-03-01",
+      "value": 3417.34,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-04-01",
+      "value": 3764.21,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-05-01",
+      "value": 4077.32,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-06-01",
+      "value": 4329.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-07-01",
+      "value": 4653.26,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-08-01",
+      "value": 4916.19,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-09-01",
+      "value": 5147.61,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-10-01",
+      "value": 5383.96,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-11-01",
+      "value": 5591.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-12-01",
+      "value": 5765.54,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 5934.47,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-02-01",
+      "value": 6161.52,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-03-01",
+      "value": 6344.81,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-04-01",
+      "value": 6559.31,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-05-01",
+      "value": 6755.22,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-06-01",
+      "value": 6956.46,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-07-01",
+      "value": 7129.22,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-08-01",
+      "value": 7354.44,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-09-01",
+      "value": 7518.03,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-10-01",
+      "value": 7705.88,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-11-01",
+      "value": 7843.14,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-12-01",
+      "value": 7969.6,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-01-01",
+      "value": 8171.66,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-02-01",
+      "value": 8370.04,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-03-01",
+      "value": 8654.99,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-04-01",
+      "value": 8978.1,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-05-01",
+      "value": 9177.39,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-06-01",
+      "value": 9442.5,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-07-01",
+      "value": 9708.64,
+      "is_preliminary": false
+    },
+    {
+      "date": "2026-08-01",
+      "value": 9973.55,
+      "is_preliminary": false
+    }
+  ]
+}

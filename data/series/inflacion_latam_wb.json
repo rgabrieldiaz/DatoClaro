@@ -3,7 +3,7 @@
   "id": "inflacion_latam_wb",
   "board": "inflacion-moneda",
   "title": "Inflación Anual — Espejo Internacional (Argentina)",
-  "short_title": "Inflación anual (Banco Mundial)",
+  "short_title": "Inflación anual AR (BM)",
   "tier": "A",
   "frequency": "annual",
   "unit": {
@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:FP.CPI.TOTL.ZG",
     "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-    "last_updated": "2027-01-01T01:08:10.289037Z"
+    "last_updated": "2027-01-01T03:55:18.655224Z"
   },
   "methodology": {
     "measures": "Variación porcentual anual del índice de precios al consumidor armonizado para comparaciones internacionales.",
@@ -37,7 +37,8 @@
     "anual"
   ],
   "related_series": [
-    "ipc_nacional_mensual"
+    "inflacion_brasil_wb",
+    "inflacion_chile_wb"
   ],
   "observations": [
     {

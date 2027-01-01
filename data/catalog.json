@@ -1,7 +1,27 @@
 {
-  "generated_at": "2027-01-01T01:08:13.002142+00:00",
-  "total_series": 9,
+  "generated_at": "2027-01-01T03:55:22.382977+00:00",
+  "total_series": 15,
   "series": [
+    {
+      "id": "base_monetaria_bcra",
+      "board": "inflacion-moneda",
+      "title": "Base Monetaria del BCRA",
+      "short_title": "Base Monetaria (ARS)",
+      "tier": "A",
+      "frequency": "daily",
+      "unit_label": "Millones de ARS",
+      "tags": [
+        "base monetaria",
+        "emision",
+        "bcra",
+        "dinero",
+        "moneda",
+        "pesos"
+      ],
+      "start_date": "2003-01-02",
+      "end_date": "2026-12-28",
+      "last_updated": "2027-01-01T03:55:17.992809Z"
+    },
     {
       "id": "crecimiento_pbi_anual_wb",
       "board": "actividad-empleo",
@@ -21,7 +41,7 @@
       ],
       "start_date": "1961-01-01",
       "end_date": "2025-01-01",
-      "last_updated": "2027-01-01T01:08:10.937103Z"
+      "last_updated": "2027-01-01T03:55:19.855038Z"
     },
     {
       "id": "desocupacion_anual_wb",
@@ -40,7 +60,7 @@
       ],
       "start_date": "1991-01-01",
       "end_date": "2025-01-01",
-      "last_updated": "2027-01-01T01:08:11.031038Z"
+      "last_updated": "2027-01-01T03:55:20.004733Z"
     },
     {
       "id": "emae_desestacionalizado",
@@ -60,13 +80,70 @@
       ],
       "start_date": "2004-01-01",
       "end_date": "2026-08-01",
-      "last_updated": "2027-01-01T01:08:10.841320Z"
+      "last_updated": "2027-01-01T03:55:19.688377Z"
+    },
+    {
+      "id": "indice_salarios_indec",
+      "board": "pobreza-ingresos",
+      "title": "Índice de Salarios — Nivel General (INDEC)",
+      "short_title": "Índice de Salarios",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "Índice oct-2016=100",
+      "tags": [
+        "salarios",
+        "sueldos",
+        "indec",
+        "ingresos",
+        "paritarias"
+      ],
+      "start_date": "2016-10-01",
+      "end_date": "2026-08-01",
+      "last_updated": "2027-01-01T03:55:20.839557Z"
+    },
+    {
+      "id": "inflacion_brasil_wb",
+      "board": "inflacion-moneda",
+      "title": "Inflación Anual — Espejo Regional (Brasil)",
+      "short_title": "Inflación anual BR (BM)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% anual",
+      "tags": [
+        "inflacion",
+        "brasil",
+        "latam",
+        "espejo regional",
+        "banco mundial"
+      ],
+      "start_date": "1981-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T03:55:18.859487Z"
+    },
+    {
+      "id": "inflacion_chile_wb",
+      "board": "inflacion-moneda",
+      "title": "Inflación Anual — Espejo Regional (Chile)",
+      "short_title": "Inflación anual CL (BM)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% anual",
+      "tags": [
+        "inflacion",
+        "chile",
+        "latam",
+        "espejo regional",
+        "banco mundial"
+      ],
+      "start_date": "1971-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T03:55:19.114636Z"
     },
     {
       "id": "inflacion_latam_wb",
       "board": "inflacion-moneda",
       "title": "Inflación Anual — Espejo Internacional (Argentina)",
-      "short_title": "Inflación anual (Banco Mundial)",
+      "short_title": "Inflación anual AR (BM)",
       "tier": "A",
       "frequency": "annual",
       "unit_label": "% anual",
@@ -79,7 +156,7 @@
       ],
       "start_date": "2018-01-01",
       "end_date": "2024-01-01",
-      "last_updated": "2027-01-01T01:08:10.289037Z"
+      "last_updated": "2027-01-01T03:55:18.655224Z"
     },
     {
       "id": "ipc_nacional_mensual",
@@ -98,7 +175,27 @@
       ],
       "start_date": "2017-01-01",
       "end_date": "2026-10-01",
-      "last_updated": "2027-01-01T01:08:09.515114Z"
+      "last_updated": "2027-01-01T03:55:17.377261Z"
+    },
+    {
+      "id": "linea_indigencia_cba",
+      "board": "pobreza-ingresos",
+      "title": "Línea de Indigencia (Canasta Básica Alimentaria — Adulto Equivalente)",
+      "short_title": "Línea de indigencia (ARS)",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "ARS corrientes",
+      "tags": [
+        "indigencia",
+        "canasta alimentaria",
+        "cba",
+        "pobreza",
+        "alimentos",
+        "ingresos"
+      ],
+      "start_date": "2016-04-01",
+      "end_date": "2026-09-01",
+      "last_updated": "2027-01-01T03:55:21.011720Z"
     },
     {
       "id": "linea_pobreza_cbt",
@@ -118,7 +215,27 @@
       ],
       "start_date": "2016-04-01",
       "end_date": "2026-09-01",
-      "last_updated": "2027-01-01T01:08:12.303112Z"
+      "last_updated": "2027-01-01T03:55:20.925105Z"
+    },
+    {
+      "id": "recaudacion_tributaria",
+      "board": "cuentas-publicas",
+      "title": "Recaudación Tributaria Total (ARCA / ex-AFIP)",
+      "short_title": "Recaudación (ARS)",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "Millones de ARS",
+      "tags": [
+        "recaudacion",
+        "impuestos",
+        "arca",
+        "afip",
+        "cuentas publicas",
+        "ingresos fiscales"
+      ],
+      "start_date": "1997-01-01",
+      "end_date": "2026-10-01",
+      "last_updated": "2027-01-01T03:55:20.670106Z"
     },
     {
       "id": "reservas_brutas_bcra",
@@ -137,7 +254,7 @@
       ],
       "start_date": "2003-01-02",
       "end_date": "2026-12-28",
-      "last_updated": "2027-01-01T01:08:10.186053Z"
+      "last_updated": "2027-01-01T03:55:18.545319Z"
     },
     {
       "id": "resultado_fiscal_wb",
@@ -158,7 +275,7 @@
       ],
       "start_date": "1990-01-01",
       "end_date": "2024-01-01",
-      "last_updated": "2027-01-01T01:08:11.119048Z"
+      "last_updated": "2027-01-01T03:55:20.113141Z"
     },
     {
       "id": "ripte_nominal",
@@ -177,7 +294,7 @@
       ],
       "start_date": "1994-07-01",
       "end_date": "2026-08-01",
-      "last_updated": "2027-01-01T01:08:11.745674Z"
+      "last_updated": "2027-01-01T03:55:20.755932Z"
     }
   ]
 }

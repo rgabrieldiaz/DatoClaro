@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BoardView } from "@/components/boards/BoardView";
 import {
   loadDeflators,
+  loadEvents,
   loadGovernments,
   loadMultipleSeries,
   loadSeriesByBoard,
@@ -52,17 +53,18 @@ export default async function BoardPage({
   const boardId = board as BoardId;
   const meta = BOARD_CONFIG[boardId];
 
-  const [entries, deflators, governments] = await Promise.all([
+  const [entries, deflators, governments, events] = await Promise.all([
     loadSeriesByBoard(boardId),
     loadDeflators(),
     loadGovernments(),
+    loadEvents(),
   ]);
   const seriesList = await loadMultipleSeries(entries.map((e) => e.id));
 
   return (
     <Suspense
       fallback={
-        <div className="h-[540px] w-full rounded-lg border border-[#E5E7EB] bg-white" />
+        <div className="h-[540px] w-full border border-black bg-white" />
       }
     >
       <BoardView
@@ -72,6 +74,7 @@ export default async function BoardPage({
         seriesList={seriesList}
         deflators={deflators}
         governments={governments}
+        events={events}
       />
     </Suspense>
   );

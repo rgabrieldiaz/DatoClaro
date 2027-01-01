@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0.0",
+  "id": "inflacion_brasil_wb",
+  "board": "inflacion-moneda",
+  "title": "Inflación Anual — Espejo Regional (Brasil)",
+  "short_title": "Inflación anual BR (BM)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "percent",
+    "label": "% anual",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial",
+    "api_provider": "world_bank",
+    "external_id": "BRA:FP.CPI.TOTL.ZG",
+    "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BR",
+    "last_updated": "2027-01-01T03:55:18.859487Z"
+  },
+  "methodology": {
+    "measures": "Variación porcentual anual del índice de precios al consumidor de Brasil (referencia regional).",
+    "blind_spots": "Periodicidad anual con rezago respecto a publicaciones mensuales locales.",
+    "last_formula_change": {
+      "date": "2018-01-01",
+      "description": "Actualización periódica en World Development Indicators (WDI).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "inflacion",
+    "brasil",
+    "latam",
+    "espejo regional",
+    "banco mundial"
+  ],
+  "related_series": [
+    "inflacion_latam_wb",
+    "inflacion_chile_wb"
+  ],
+  "observations": [
+    {
+      "date": "1981-01-01",
+      "value": 101.7251,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 100.5434,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 135.0277,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 192.1217,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 225.9897,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 147.1428,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 228.3362,
+      "is_preliminary": false
+    },
+    {
+      "date": "1988-01-01",
+      "value": 629.1145,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": 1430.7237,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": 2947.7328,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 432.7867,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 951.9621,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 1927.3808,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 2075.8884,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 66.007,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 15.7577,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 6.9267,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 3.1951,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 4.8584,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 7.0441,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 6.8404,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 8.4502,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 14.7149,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 6.5972,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 6.8695,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 4.1836,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 3.6413,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 5.6786,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 4.888,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 5.0387,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 6.6364,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 5.4035,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 6.2043,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 6.329,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 9.0299,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 8.7391,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 3.4464,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 3.6649,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 3.733,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 3.2118,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 8.3017,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 9.2801,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 4.5936,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 4.3675,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 5.0168,
+      "is_preliminary": false
+    }
+  ]
+}

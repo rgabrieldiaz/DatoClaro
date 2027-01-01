@@ -18,6 +18,7 @@ import {
   type TooltipComponentOption,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
+import type { HistoricalEvent } from "@/lib/data-loader";
 import type {
   GovernmentPeriod,
   Observation,
@@ -64,6 +65,8 @@ export interface TimeSeriesChartProps {
   overlays?: OverlaySeries[];
   governments?: GovernmentPeriod[];
   showGovernments?: boolean;
+  events?: HistoricalEvent[];
+  showEvents?: boolean;
   structuralBreaks?: StructuralBreak[];
   highlightWindow?: HighlightWindow | null;
   height?: number;
@@ -99,6 +102,8 @@ export function TimeSeriesChart({
   overlays = [],
   governments = [],
   showGovernments = false,
+  events = [],
+  showEvents = false,
   structuralBreaks = [],
   highlightWindow = null,
   height = 420,
@@ -215,6 +220,25 @@ export function TimeSeriesChart({
             fontSize: 9,
           },
         }));
+
+    if (showEvents && minDate && maxDate && events.length > 0) {
+      for (const evt of events) {
+        if (evt.date >= minDate && evt.date <= maxDate) {
+          markLineData.push({
+            xAxis: evt.date,
+            name: evt.title,
+            lineStyle: {
+              color: "#737373",
+              type: "dotted",
+              width: 1,
+            },
+            label: {
+              show: false,
+            },
+          });
+        }
+      }
+    }
 
     const seriesList: LineSeriesOption[] = [
       {
@@ -387,6 +411,8 @@ export function TimeSeriesChart({
     overlays,
     governments,
     showGovernments,
+    events,
+    showEvents,
     structuralBreaks,
     highlightWindow,
   ]);

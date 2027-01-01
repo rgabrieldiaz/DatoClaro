@@ -31,7 +31,34 @@ series:
         splice_available: true
         splice_source: "IPC Congreso / CABA + San Luis"
     tags: ["inflacion", "ipc", "precios", "costo de vida", "mensual"]
-    related_series: ["reservas_brutas_bcra", "inflacion_latam_wb"]
+    related_series: ["base_monetaria_bcra", "reservas_brutas_bcra", "inflacion_latam_wb"]
+
+  - id: "base_monetaria_bcra"
+    board: "inflacion-moneda"
+    title: "Base Monetaria del BCRA"
+    short_title: "Base Monetaria (ARS)"
+    tier: "A"
+    frequency: "daily"
+    unit:
+      base: "ars_nominal"
+      label: "Millones de ARS"
+      convertible_to: ["constant_ipc", "usd_ccl", "pct_gdp"]
+    source:
+      institution: "BCRA"
+      api_provider: "bcra"
+      external_id: "15"
+      url: "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
+    methodology:
+      measures: "Suma del dinero circulante en poder del público, entidades financieras y depósitos en cuenta corriente en pesos en el BCRA."
+      blind_spots: "No incluye pasivos remunerados del Banco Central ni letras fiscales de liquidez, por lo que no equivale a la oferta monetaria ampliada (M2/M3)."
+      last_formula_change:
+        date: "2003-01-01"
+        description: "Publicación diaria estandarizada de agregados monetarios (API v4.0)."
+        doc_url: "https://www.bcra.gob.ar/Catalogo/apis.asp"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["base monetaria", "emision", "bcra", "dinero", "moneda", "pesos"]
+    related_series: ["ipc_nacional_mensual", "reservas_brutas_bcra"]
 
   - id: "reservas_brutas_bcra"
     board: "inflacion-moneda"
@@ -58,12 +85,12 @@ series:
       has_backtesting: true
     structural_breaks: []
     tags: ["reservas", "bcra", "dolares", "banco central", "divisas"]
-    related_series: ["ipc_nacional_mensual", "inflacion_latam_wb"]
+    related_series: ["ipc_nacional_mensual", "base_monetaria_bcra"]
 
   - id: "inflacion_latam_wb"
     board: "inflacion-moneda"
     title: "Inflación Anual — Espejo Internacional (Argentina)"
-    short_title: "Inflación anual (Banco Mundial)"
+    short_title: "Inflación anual AR (BM)"
     tier: "A"
     frequency: "annual"
     unit:
@@ -85,7 +112,61 @@ series:
       has_backtesting: true
     structural_breaks: []
     tags: ["inflacion", "latam", "banco mundial", "comparativa internacional", "anual"]
-    related_series: ["ipc_nacional_mensual"]
+    related_series: ["inflacion_brasil_wb", "inflacion_chile_wb"]
+
+  - id: "inflacion_brasil_wb"
+    board: "inflacion-moneda"
+    title: "Inflación Anual — Espejo Regional (Brasil)"
+    short_title: "Inflación anual BR (BM)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% anual"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "BRA:FP.CPI.TOTL.ZG"
+      url: "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=BR"
+    methodology:
+      measures: "Variación porcentual anual del índice de precios al consumidor de Brasil (referencia regional)."
+      blind_spots: "Periodicidad anual con rezago respecto a publicaciones mensuales locales."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Actualización periódica en World Development Indicators (WDI)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["inflacion", "brasil", "latam", "espejo regional", "banco mundial"]
+    related_series: ["inflacion_latam_wb", "inflacion_chile_wb"]
+
+  - id: "inflacion_chile_wb"
+    board: "inflacion-moneda"
+    title: "Inflación Anual — Espejo Regional (Chile)"
+    short_title: "Inflación anual CL (BM)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% anual"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "CHL:FP.CPI.TOTL.ZG"
+      url: "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=CL"
+    methodology:
+      measures: "Variación porcentual anual del índice de precios al consumidor de Chile (referencia regional)."
+      blind_spots: "Periodicidad anual con rezago respecto a publicaciones mensuales locales."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Actualización periódica en World Development Indicators (WDI)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["inflacion", "chile", "latam", "espejo regional", "banco mundial"]
+    related_series: ["inflacion_latam_wb", "inflacion_brasil_wb"]
 
   # --- TABLERO 2: ACTIVIDAD Y EMPLEO ---
   - id: "emae_desestacionalizado"
@@ -195,7 +276,34 @@ series:
       has_backtesting: true
     structural_breaks: []
     tags: ["fiscal", "deficit", "superavit", "gasto publico", "cuentas publicas", "pbi", "deuda"]
-    related_series: []
+    related_series: ["recaudacion_tributaria"]
+
+  - id: "recaudacion_tributaria"
+    board: "cuentas-publicas"
+    title: "Recaudación Tributaria Total (ARCA / ex-AFIP)"
+    short_title: "Recaudación (ARS)"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "ars_nominal"
+      label: "Millones de ARS"
+      convertible_to: ["constant_ipc", "usd_ccl"]
+    source:
+      institution: "Ministerio de Economía"
+      api_provider: "datos_gob_ar"
+      external_id: "172.3_TL_RECAION_M_0_0_17"
+      url: "https://www.argentina.gob.ar/economia/ingresospublicos/recaudacion"
+    methodology:
+      measures: "Total mensual recaudado en impuestos nacionales, derechos de exportación/importación y aportes a la seguridad social."
+      blind_spots: "Serie nominal en pesos corrientes; para evaluar evolución real es obligatorio activar Constante (IPC) o USD (CCL)."
+      last_formula_change:
+        date: "2016-01-01"
+        description: "Estandarización de serie mensual consolidada en datos.gob.ar."
+        doc_url: "https://www.argentina.gob.ar/economia/ingresospublicos/recaudacion"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["recaudacion", "impuestos", "arca", "afip", "cuentas publicas", "ingresos fiscales"]
+    related_series: ["resultado_fiscal_wb"]
 
   # --- TABLERO 4: POBREZA E INGRESOS ---
   - id: "ripte_nominal"
@@ -207,7 +315,7 @@ series:
     unit:
       base: "ars_nominal"
       label: "ARS corrientes"
-      convertible_to: ["constant_ipc"]
+      convertible_to: ["constant_ipc", "usd_ccl"]
     source:
       institution: "Sec. de Seguridad Social / Trabajo"
       api_provider: "datos_gob_ar"
@@ -223,7 +331,34 @@ series:
       has_backtesting: true
     structural_breaks: []
     tags: ["ripte", "salarios", "ingresos", "sueldos", "poder adquisitivo"]
-    related_series: ["linea_pobreza_cbt", "ipc_nacional_mensual"]
+    related_series: ["indice_salarios_indec", "linea_pobreza_cbt"]
+
+  - id: "indice_salarios_indec"
+    board: "pobreza-ingresos"
+    title: "Índice de Salarios — Nivel General (INDEC)"
+    short_title: "Índice de Salarios"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "index"
+      label: "Índice oct-2016=100"
+      convertible_to: []
+    source:
+      institution: "INDEC"
+      api_provider: "datos_gob_ar"
+      external_id: "149.1_TL_INDIIOS_OCTU_0_21"
+      url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-61"
+    methodology:
+      measures: "Evolución mensual de los salarios pagados en los sectores privado registrado, público y privado no registrado."
+      blind_spots: "Se presenta en índice nominal base octubre 2016=100; el componente no registrado tiene rezago estadístico adicional."
+      last_formula_change:
+        date: "2016-10-01"
+        description: "Inicio de la serie base octubre 2016=100 con cobertura nacional."
+        doc_url: "https://www.indec.gob.ar/ftp/cuadros/sociedad/metodologia_indice_salarios.pdf"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["salarios", "sueldos", "indec", "ingresos", "paritarias"]
+    related_series: ["ripte_nominal", "ipc_nacional_mensual"]
 
   - id: "linea_pobreza_cbt"
     board: "pobreza-ingresos"
@@ -234,7 +369,7 @@ series:
     unit:
       base: "ars_nominal"
       label: "ARS corrientes"
-      convertible_to: ["constant_ipc"]
+      convertible_to: ["constant_ipc", "usd_ccl"]
     source:
       institution: "INDEC"
       api_provider: "datos_gob_ar"
@@ -250,4 +385,31 @@ series:
       has_backtesting: true
     structural_breaks: []
     tags: ["pobreza", "canasta", "cbt", "indigencia", "ingresos", "costo de vida"]
-    related_series: ["ripte_nominal", "ipc_nacional_mensual"]
+    related_series: ["linea_indigencia_cba", "ripte_nominal"]
+
+  - id: "linea_indigencia_cba"
+    board: "pobreza-ingresos"
+    title: "Línea de Indigencia (Canasta Básica Alimentaria — Adulto Equivalente)"
+    short_title: "Línea de indigencia (ARS)"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "ars_nominal"
+      label: "ARS corrientes"
+      convertible_to: ["constant_ipc", "usd_ccl"]
+    source:
+      institution: "INDEC"
+      api_provider: "datos_gob_ar"
+      external_id: "150.1_LA_INDICIA_0_D_16"
+      url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-149"
+    methodology:
+      measures: "Costo mensual en pesos corrientes de la Canasta Básica Alimentaria (requerimientos calóricos mínimos) para un adulto equivalente en GBA."
+      blind_spots: "No incluye bienes no alimentarios, servicios ni alquileres; en pesos corrientes requiere deflación para comparación histórica."
+      last_formula_change:
+        date: "2016-04-01"
+        description: "Actualización de la valorización de la CBA tras la normalización estadística."
+        doc_url: "https://www.indec.gob.ar/ftp/cuadros/sociedad/EPH_metodologia_22_pobreza.pdf"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["indigencia", "canasta alimentaria", "cba", "pobreza", "alimentos", "ingresos"]
+    related_series: ["linea_pobreza_cbt", "ripte_nominal"]
