@@ -447,7 +447,7 @@ export function BoardView({
 
         {/* Capa 2 Side Column */}
         {showComparePanel && (
-          <aside className="flex flex-col border-t border-black lg:col-span-3 lg:border-t-0">
+          <aside className="flex flex-col border-t border-black lg:sticky lg:top-[112px] lg:col-span-3 lg:self-start lg:border-t-0">
             <div className="border-b border-black px-4 py-3 text-xs font-bold uppercase tracking-widest md:px-6">
               CAPA 2 / COMPARADOR
             </div>
