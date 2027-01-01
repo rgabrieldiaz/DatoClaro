@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:FP.CPI.TOTL.ZG",
     "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
-    "last_updated": "2027-01-01T03:55:18.655224Z"
+    "last_updated": "2027-01-01T04:19:27.439013Z"
   },
   "methodology": {
     "measures": "Variación porcentual anual del índice de precios al consumidor armonizado para comparaciones internacionales.",

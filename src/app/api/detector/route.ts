@@ -7,19 +7,27 @@ import {
   runLocalFallbackSearch,
   type DetectorAnalysis,
 } from "@/lib/detector-prompt";
+import {
+  checkDistributedRateLimit,
+  getCachedAnalysis,
+  setCachedAnalysis,
+} from "@/lib/upstash-cache";
 import type { CatalogFile } from "@/types/series";
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
-const RATE_LIMIT_WINDOW_MS = 1000 * 60 * 60;
+const CACHE_TTL_SECONDS = 60 * 60 * 6;
+const CACHE_TTL_MS = 1000 * CACHE_TTL_SECONDS;
+const RATE_LIMIT_WINDOW_SECONDS = 60 * 60;
+const RATE_LIMIT_WINDOW_MS = 1000 * RATE_LIMIT_WINDOW_SECONDS;
 const RATE_LIMIT_MAX_REQ = 15;
 
-const analysisCache = new Map<
+// Fallback en memoria si Upstash Redis no está configurado
+const memoryCache = new Map<
   string,
   { expiresAt: number; data: DetectorAnalysis }
 >();
-const ipHits = new Map<string, { resetAt: number; count: number }>();
+const memoryIpHits = new Map<string, { resetAt: number; count: number }>();
 
 async function loadCatalog(): Promise<CatalogFile> {
   const catalogPath = path.join(process.cwd(), "data", "catalog.json");
@@ -31,12 +39,12 @@ function normalizeCacheKey(claim: string): string {
   return claim.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function isRateLimited(ip: string): boolean {
+function isMemoryRateLimited(ip: string): boolean {
   const now = Date.now();
-  const record = ipHits.get(ip);
+  const record = memoryIpHits.get(ip);
 
   if (!record || record.resetAt < now) {
-    ipHits.set(ip, { resetAt: now + RATE_LIMIT_WINDOW_MS, count: 1 });
+    memoryIpHits.set(ip, { resetAt: now + RATE_LIMIT_WINDOW_MS, count: 1 });
     return false;
   }
 
@@ -119,19 +127,41 @@ export async function POST(req: NextRequest) {
 
     const catalog = await loadCatalog();
     const cacheKey = normalizeCacheKey(claim);
-    const cached = analysisCache.get(cacheKey);
 
-    if (cached && cached.expiresAt > Date.now()) {
-      return NextResponse.json(cached.data, {
-        headers: { "X-Detector-Cache": "HIT" },
+    // 1. Caché distribuida (Upstash Redis) -> fallback memoria
+    const redisCached = await getCachedAnalysis(cacheKey);
+    if (redisCached) {
+      return NextResponse.json(redisCached, {
+        headers: {
+          "X-Detector-Cache": "HIT",
+          "X-Detector-Cache-Store": "upstash",
+        },
       });
     }
 
+    const memCached = memoryCache.get(cacheKey);
+    if (memCached && memCached.expiresAt > Date.now()) {
+      return NextResponse.json(memCached.data, {
+        headers: {
+          "X-Detector-Cache": "HIT",
+          "X-Detector-Cache-Store": "memory",
+        },
+      });
+    }
+
+    // 2. Rate-limit distribuido (Upstash Redis) -> fallback memoria
     const ip =
       req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const distributedLimited = await checkDistributedRateLimit(
+      ip,
+      RATE_LIMIT_MAX_REQ,
+      RATE_LIMIT_WINDOW_SECONDS
+    );
+    const rateLimited =
+      distributedLimited !== null ? distributedLimited : isMemoryRateLimited(ip);
 
     let result: DetectorAnalysis | null = null;
-    if (!isRateLimited(ip)) {
+    if (!rateLimited) {
       try {
         result = await queryGeminiTextToQuery(claim, catalog);
       } catch {
@@ -142,10 +172,11 @@ export async function POST(req: NextRequest) {
     const finalResult = result ?? runLocalFallbackSearch(claim, catalog.series);
 
     if (finalResult.mode === "ai") {
-      analysisCache.set(cacheKey, {
+      memoryCache.set(cacheKey, {
         expiresAt: Date.now() + CACHE_TTL_MS,
         data: finalResult,
       });
+      await setCachedAnalysis(cacheKey, finalResult, CACHE_TTL_SECONDS);
     }
 
     return NextResponse.json(finalResult, {

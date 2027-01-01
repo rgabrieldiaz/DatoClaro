@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:NY.GDP.MKTP.KD.ZG",
     "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
-    "last_updated": "2027-01-01T03:55:19.855038Z"
+    "last_updated": "2027-01-01T04:19:28.596287Z"
   },
   "methodology": {
     "measures": "Tasa de crecimiento porcentual anual del Producto Bruto Interno a precios constantes en moneda local, armonizada para comparaciones internacionales.",

@@ -68,6 +68,7 @@ export function BoardView({
     null
   );
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedEmbed, setCopiedEmbed] = useState(false);
 
   const updateUrl = (patch: Partial<typeof viewState>) => {
     const nextQuery = serializeChartState({ ...viewState, ...patch });
@@ -147,6 +148,21 @@ export function BoardView({
     await navigator.clipboard.writeText(shareUrl);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
+  };
+
+  const handleCopyEmbedCode = async () => {
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://datoclaro.vercel.app";
+    const qs = serializeChartState(viewState);
+    const embedUrl = qs
+      ? `${origin}/embed/${primarySeries.id}?${qs}`
+      : `${origin}/embed/${primarySeries.id}`;
+    const snippet = `<iframe src="${embedUrl}" width="100%" height="480" style="border:0;" loading="lazy" title="${primarySeries.title}"></iframe>`;
+    await navigator.clipboard.writeText(snippet);
+    setCopiedEmbed(true);
+    setTimeout(() => setCopiedEmbed(false), 2000);
   };
 
   return (
@@ -404,6 +420,13 @@ export function BoardView({
               </a>
             </div>
             <div className="flex items-stretch">
+              <button
+                type="button"
+                onClick={handleCopyEmbedCode}
+                className="swiss-invert border-l border-black px-4 py-3"
+              >
+                {copiedEmbed ? "IFRAME COPIADO" : "EMBED </>"}
+              </button>
               <button
                 type="button"
                 onClick={handleCopyShareUrl}

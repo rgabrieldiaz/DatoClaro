@@ -16,7 +16,7 @@
     "api_provider": "world_bank",
     "external_id": "ARG:SL.UEM.TOTL.ZS",
     "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
-    "last_updated": "2027-01-01T03:55:20.004733Z"
+    "last_updated": "2027-01-01T04:19:28.713472Z"
   },
   "methodology": {
     "measures": "Proporción de la fuerza de trabajo que se encuentra sin empleo pero disponible y buscando activamente trabajo.",

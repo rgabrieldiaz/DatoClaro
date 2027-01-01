@@ -1,4 +1,9 @@
-export type ApiProvider = "datos_gob_ar" | "bcra" | "world_bank" | "curated";
+export type ApiProvider =
+  | "datos_gob_ar"
+  | "bcra"
+  | "world_bank"
+  | "argentina_datos"
+  | "curated";
 
 export type BoardId =
   | "inflacion-moneda"

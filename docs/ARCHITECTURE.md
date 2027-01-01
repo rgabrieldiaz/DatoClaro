@@ -29,7 +29,8 @@ flowchart LR
 | **Contratos y Matemática** | `src/types/series.ts`, `src/lib/transforms.ts`, `src/lib/url-state.ts` | Tipos espejo de `etl/schema.py`, conversiones puras del Super-Switch, normalización Base 100 (*Día 1 a Día N*) y serialización en URL. |
 | **Carga de Datos** | `src/lib/data-loader.ts` | Lectura segura en disco (`node:fs/promises`) solo desde Server Components / Route Handlers, con validación `SAFE_ID_PATTERN`. |
 | **Visualización** | `src/components/charts/` | Apache ECharts modular (`echarts/core`, `CanvasRenderer`) con bandas presidenciales, rupturas metodológicas, hitos históricos (`events.json`) y `MethodologyDrawer`. |
-| **Detector de Recortes** | `src/app/api/detector/route.ts`, `src/lib/detector-prompt.ts` | Traducción *Text-to-Query* estricta con Gemini Flash (`responseSchema`), guardrail de IDs contra `data/catalog.json`, caché/rate-limit en memoria y degradación automática a búsqueda local. |
+| **Detector de Recortes** | `src/app/api/detector/route.ts`, `src/lib/detector-prompt.ts`, `src/lib/upstash-cache.ts` | Traducción *Text-to-Query* estricta con Gemini Flash (`responseSchema`), guardrail de IDs contra `data/catalog.json`, caché/rate-limit distribuido vía Upstash Redis REST (con fallback automático a memoria) y degradación a búsqueda local. |
+| **Embeds** | `src/app/embed/[seriesId]/page.tsx`, `src/components/embed/EmbedChartClient.tsx` | Vista liviana embebible (`<iframe>`) generada en SSG para diarios, newsletters y streams. |
 | **Exportación** | `src/components/export/VerifiableCardModal.tsx` | Generación en cliente de Tarjetas Verificables (`16:9` y `1:1`) con código QR al estado exacto de la URL. |
 | **CI/CD** | `.github/workflows/` | `etl-daily.yml` (actualización diaria 06:00 ART) y `validate-pr.yml` (Pydantic + `pytest` + `npm test` + `tsc` + `lint` + `next build`). |
 

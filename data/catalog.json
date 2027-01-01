@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T03:55:22.382977+00:00",
-  "total_series": 15,
+  "generated_at": "2027-01-01T04:19:33.534809+00:00",
+  "total_series": 20,
   "series": [
     {
       "id": "base_monetaria_bcra",
@@ -20,7 +20,27 @@
       ],
       "start_date": "2003-01-02",
       "end_date": "2026-12-28",
-      "last_updated": "2027-01-01T03:55:17.992809Z"
+      "last_updated": "2027-01-01T04:19:26.592022Z"
+    },
+    {
+      "id": "brecha_cambiaria_pct",
+      "board": "inflacion-moneda",
+      "title": "Brecha Cambiaria — Dólar CCL vs. Oficial A3500",
+      "short_title": "Brecha cambiaria (%)",
+      "tier": "A",
+      "frequency": "daily",
+      "unit_label": "% sobre A3500",
+      "tags": [
+        "brecha",
+        "dolar",
+        "ccl",
+        "a3500",
+        "cepo",
+        "tipo de cambio"
+      ],
+      "start_date": "2013-01-02",
+      "end_date": "2026-12-30",
+      "last_updated": "2027-01-01T04:19:33.499934Z"
     },
     {
       "id": "crecimiento_pbi_anual_wb",
@@ -41,7 +61,7 @@
       ],
       "start_date": "1961-01-01",
       "end_date": "2025-01-01",
-      "last_updated": "2027-01-01T03:55:19.855038Z"
+      "last_updated": "2027-01-01T04:19:28.596287Z"
     },
     {
       "id": "desocupacion_anual_wb",
@@ -60,7 +80,7 @@
       ],
       "start_date": "1991-01-01",
       "end_date": "2025-01-01",
-      "last_updated": "2027-01-01T03:55:20.004733Z"
+      "last_updated": "2027-01-01T04:19:28.713472Z"
     },
     {
       "id": "emae_desestacionalizado",
@@ -80,7 +100,7 @@
       ],
       "start_date": "2004-01-01",
       "end_date": "2026-08-01",
-      "last_updated": "2027-01-01T03:55:19.688377Z"
+      "last_updated": "2027-01-01T04:19:28.498730Z"
     },
     {
       "id": "indice_salarios_indec",
@@ -99,7 +119,7 @@
       ],
       "start_date": "2016-10-01",
       "end_date": "2026-08-01",
-      "last_updated": "2027-01-01T03:55:20.839557Z"
+      "last_updated": "2027-01-01T04:19:30.015552Z"
     },
     {
       "id": "inflacion_brasil_wb",
@@ -118,7 +138,7 @@
       ],
       "start_date": "1981-01-01",
       "end_date": "2025-01-01",
-      "last_updated": "2027-01-01T03:55:18.859487Z"
+      "last_updated": "2027-01-01T04:19:27.684034Z"
     },
     {
       "id": "inflacion_chile_wb",
@@ -137,7 +157,7 @@
       ],
       "start_date": "1971-01-01",
       "end_date": "2025-01-01",
-      "last_updated": "2027-01-01T03:55:19.114636Z"
+      "last_updated": "2027-01-01T04:19:28.412306Z"
     },
     {
       "id": "inflacion_latam_wb",
@@ -156,7 +176,45 @@
       ],
       "start_date": "2018-01-01",
       "end_date": "2024-01-01",
-      "last_updated": "2027-01-01T03:55:18.655224Z"
+      "last_updated": "2027-01-01T04:19:27.439013Z"
+    },
+    {
+      "id": "inflacion_peru_wb",
+      "board": "inflacion-moneda",
+      "title": "Inflación Anual — Espejo Regional (Perú)",
+      "short_title": "Inflación anual PE (BM)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% anual",
+      "tags": [
+        "inflacion",
+        "peru",
+        "latam",
+        "espejo regional",
+        "banco mundial"
+      ],
+      "start_date": "1960-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T04:19:32.472619Z"
+    },
+    {
+      "id": "inflacion_uruguay_wb",
+      "board": "inflacion-moneda",
+      "title": "Inflación Anual — Espejo Regional (Uruguay)",
+      "short_title": "Inflación anual UY (BM)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% anual",
+      "tags": [
+        "inflacion",
+        "uruguay",
+        "latam",
+        "espejo regional",
+        "banco mundial"
+      ],
+      "start_date": "1960-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T04:19:32.216597Z"
     },
     {
       "id": "ipc_nacional_mensual",
@@ -175,7 +233,7 @@
       ],
       "start_date": "2017-01-01",
       "end_date": "2026-10-01",
-      "last_updated": "2027-01-01T03:55:17.377261Z"
+      "last_updated": "2027-01-01T04:19:26.008524Z"
     },
     {
       "id": "linea_indigencia_cba",
@@ -195,7 +253,7 @@
       ],
       "start_date": "2016-04-01",
       "end_date": "2026-09-01",
-      "last_updated": "2027-01-01T03:55:21.011720Z"
+      "last_updated": "2027-01-01T04:19:31.138810Z"
     },
     {
       "id": "linea_pobreza_cbt",
@@ -215,7 +273,26 @@
       ],
       "start_date": "2016-04-01",
       "end_date": "2026-09-01",
-      "last_updated": "2027-01-01T03:55:20.925105Z"
+      "last_updated": "2027-01-01T04:19:30.564529Z"
+    },
+    {
+      "id": "pbi_per_capita_wb",
+      "board": "actividad-empleo",
+      "title": "PBI per cápita (USD constantes 2015)",
+      "short_title": "PBI per cápita (USD)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "USD constantes 2015",
+      "tags": [
+        "pbi per capita",
+        "actividad",
+        "desarrollo",
+        "ingreso",
+        "banco mundial"
+      ],
+      "start_date": "1960-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T04:19:31.763963Z"
     },
     {
       "id": "recaudacion_tributaria",
@@ -235,7 +312,7 @@
       ],
       "start_date": "1997-01-01",
       "end_date": "2026-10-01",
-      "last_updated": "2027-01-01T03:55:20.670106Z"
+      "last_updated": "2027-01-01T04:19:28.892102Z"
     },
     {
       "id": "reservas_brutas_bcra",
@@ -254,7 +331,7 @@
       ],
       "start_date": "2003-01-02",
       "end_date": "2026-12-28",
-      "last_updated": "2027-01-01T03:55:18.545319Z"
+      "last_updated": "2027-01-01T04:19:27.167563Z"
     },
     {
       "id": "resultado_fiscal_wb",
@@ -275,7 +352,27 @@
       ],
       "start_date": "1990-01-01",
       "end_date": "2024-01-01",
-      "last_updated": "2027-01-01T03:55:20.113141Z"
+      "last_updated": "2027-01-01T04:19:28.806814Z"
+    },
+    {
+      "id": "riesgo_pais_embi",
+      "board": "cuentas-publicas",
+      "title": "Riesgo País (EMBI+ Argentina)",
+      "short_title": "Riesgo País (pbs)",
+      "tier": "C",
+      "frequency": "daily",
+      "unit_label": "Puntos básicos (pbs)",
+      "tags": [
+        "riesgo pais",
+        "embi",
+        "bonos",
+        "deuda",
+        "soberano",
+        "cuentas publicas"
+      ],
+      "start_date": "1999-01-22",
+      "end_date": "2026-12-31",
+      "last_updated": "2027-01-01T04:19:31.495897Z"
     },
     {
       "id": "ripte_nominal",
@@ -294,7 +391,7 @@
       ],
       "start_date": "1994-07-01",
       "end_date": "2026-08-01",
-      "last_updated": "2027-01-01T03:55:20.755932Z"
+      "last_updated": "2027-01-01T04:19:29.466705Z"
     }
   ]
 }

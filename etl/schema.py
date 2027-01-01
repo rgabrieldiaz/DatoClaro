@@ -11,7 +11,7 @@ class UnitSpec(BaseModel):
 
 class SourceSpec(BaseModel):
     institution: str
-    api_provider: Literal["datos_gob_ar", "bcra", "world_bank", "curated"]
+    api_provider: Literal["datos_gob_ar", "bcra", "world_bank", "argentina_datos", "curated"]
     external_id: str
     url: HttpUrl
     last_updated: datetime

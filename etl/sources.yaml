@@ -413,3 +413,112 @@ series:
     structural_breaks: []
     tags: ["indigencia", "canasta alimentaria", "cba", "pobreza", "alimentos", "ingresos"]
     related_series: ["linea_pobreza_cbt", "ripte_nominal"]
+
+  # --- OLEADA 2: ALTO IMPACTO ---
+  - id: "riesgo_pais_embi"
+    board: "cuentas-publicas"
+    title: "Riesgo País (EMBI+ Argentina)"
+    short_title: "Riesgo País (pbs)"
+    tier: "C"
+    frequency: "daily"
+    unit:
+      base: "basis_points"
+      label: "Puntos básicos (pbs)"
+      convertible_to: []
+    source:
+      institution: "JP Morgan / ArgentinaDatos"
+      api_provider: "argentina_datos"
+      external_id: "finanzas/indices/riesgo-pais"
+      url: "https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais.html"
+    methodology:
+      measures: "Diferencial de rendimiento en puntos básicos entre bonos soberanos argentinos en dólares y bonos del Tesoro de EE. UU."
+      blind_spots: "Feed comunitario Nivel C basado en el índice EMBI+ de JP Morgan; sujeto a reestructuraciones de deuda y cambios en la canasta de bonos."
+      last_formula_change:
+        date: "2020-09-10"
+        description: "Actualización de la canasta de bonos tras el canje de deuda soberana 2020."
+        doc_url: "https://argentinadatos.com/docs/operations/get-finanzas-indices-riesgo-pais.html"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["riesgo pais", "embi", "bonos", "deuda", "soberano", "cuentas publicas"]
+    related_series: ["resultado_fiscal_wb", "recaudacion_tributaria"]
+
+  - id: "pbi_per_capita_wb"
+    board: "actividad-empleo"
+    title: "PBI per cápita (USD constantes 2015)"
+    short_title: "PBI per cápita (USD)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "usd_constant"
+      label: "USD constantes 2015"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "ARG:NY.GDP.PCAP.KD"
+      url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD"
+    methodology:
+      measures: "Producto Bruto Interno dividido por la población total a mitad de año, expresado en dólares constantes de 2015."
+      blind_spots: "Es un promedio agregado: no refleja la distribución del ingreso ni cambios trimestrales dentro del año."
+      last_formula_change:
+        date: "2016-01-01"
+        description: "Reexpresión a precios constantes base 2015 en WDI."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.PCAP.KD"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["pbi per capita", "actividad", "desarrollo", "ingreso", "banco mundial"]
+    related_series: ["crecimiento_pbi_anual_wb", "emae_desestacionalizado"]
+
+  - id: "inflacion_uruguay_wb"
+    board: "inflacion-moneda"
+    title: "Inflación Anual — Espejo Regional (Uruguay)"
+    short_title: "Inflación anual UY (BM)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% anual"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "URY:FP.CPI.TOTL.ZG"
+      url: "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=UY"
+    methodology:
+      measures: "Variación porcentual anual del índice de precios al consumidor de Uruguay (referencia regional)."
+      blind_spots: "Periodicidad anual con rezago respecto a publicaciones mensuales locales."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Actualización periódica en World Development Indicators (WDI)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["inflacion", "uruguay", "latam", "espejo regional", "banco mundial"]
+    related_series: ["inflacion_latam_wb", "inflacion_brasil_wb"]
+
+  - id: "inflacion_peru_wb"
+    board: "inflacion-moneda"
+    title: "Inflación Anual — Espejo Regional (Perú)"
+    short_title: "Inflación anual PE (BM)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% anual"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "PER:FP.CPI.TOTL.ZG"
+      url: "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=PE"
+    methodology:
+      measures: "Variación porcentual anual del índice de precios al consumidor de Perú (referencia regional)."
+      blind_spots: "Periodicidad anual con rezago respecto a publicaciones mensuales locales."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Actualización periódica en World Development Indicators (WDI)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["inflacion", "peru", "latam", "espejo regional", "banco mundial"]
+    related_series: ["inflacion_latam_wb", "inflacion_chile_wb"]

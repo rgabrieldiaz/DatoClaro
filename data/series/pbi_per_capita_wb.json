@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "id": "pbi_per_capita_wb",
+  "board": "actividad-empleo",
+  "title": "PBI per cápita (USD constantes 2015)",
+  "short_title": "PBI per cápita (USD)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "usd_constant",
+    "label": "USD constantes 2015",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial",
+    "api_provider": "world_bank",
+    "external_id": "ARG:NY.GDP.PCAP.KD",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD",
+    "last_updated": "2027-01-01T04:19:31.763963Z"
+  },
+  "methodology": {
+    "measures": "Producto Bruto Interno dividido por la población total a mitad de año, expresado en dólares constantes de 2015.",
+    "blind_spots": "Es un promedio agregado: no refleja la distribución del ingreso ni cambios trimestrales dentro del año.",
+    "last_formula_change": {
+      "date": "2016-01-01",
+      "description": "Reexpresión a precios constantes base 2015 en WDI.",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.PCAP.KD"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "pbi per capita",
+    "actividad",
+    "desarrollo",
+    "ingreso",
+    "banco mundial"
+  ],
+  "related_series": [
+    "crecimiento_pbi_anual_wb",
+    "emae_desestacionalizado"
+  ],
+  "observations": [
+    {
+      "date": "1960-01-01",
+      "value": 7397.1097,
+      "is_preliminary": false
+    },
+    {
+      "date": "1961-01-01",
+      "value": 7670.5955,
+      "is_preliminary": false
+    },
+    {
+      "date": "1962-01-01",
+      "value": 7480.2717,
+      "is_preliminary": false
+    },
+    {
+      "date": "1963-01-01",
+      "value": 6967.7502,
+      "is_preliminary": false
+    },
+    {
+      "date": "1964-01-01",
+      "value": 7551.0249,
+      "is_preliminary": false
+    },
+    {
+      "date": "1965-01-01",
+      "value": 8219.5516,
+      "is_preliminary": false
+    },
+    {
+      "date": "1966-01-01",
+      "value": 8041.2249,
+      "is_preliminary": false
+    },
+    {
+      "date": "1967-01-01",
+      "value": 8172.2746,
+      "is_preliminary": false
+    },
+    {
+      "date": "1968-01-01",
+      "value": 8436.3086,
+      "is_preliminary": false
+    },
+    {
+      "date": "1969-01-01",
+      "value": 9111.946,
+      "is_preliminary": false
+    },
+    {
+      "date": "1970-01-01",
+      "value": 9244.1225,
+      "is_preliminary": false
+    },
+    {
+      "date": "1971-01-01",
+      "value": 9614.6106,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 9617.6881,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 9729.5326,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 10100.4469,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": 9936.4958,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": 9584.7485,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 10088.3375,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": 9480.9401,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 10284.6064,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 10275.7987,
+      "is_preliminary": false
+    },
+    {
+      "date": "1981-01-01",
+      "value": 9587.6738,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": 9365.6847,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 9617.7001,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 9614.4473,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": 8973.3187,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 9378.4687,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 9484.4588,
+      "is_preliminary": false
+    },
+    {
+      "date": "1988-01-01",
+      "value": 9236.8077,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": 8445.4101,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": 8115.0939,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 8729.8232,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 9293.1869,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 9920.6736,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 10359.8927,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 9934.1078,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 10352.14,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 11056.6881,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 11348.2022,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 10838.3199,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 10631.6504,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 10051.9448,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 8861.562,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 9545.5319,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 10302.4465,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 11099.7509,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 11870.2792,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 12811.9021,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 13197.357,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 12285.3785,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 13387.1554,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 14040.6189,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 13754.4254,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 13946.0951,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 13456.1319,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 13679.6265,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 13265.8861,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 13520.113,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 13058.3285,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 12706.3978,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 11393.0506,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 12549.2812,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 13276.8232,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 12993.7489,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 12771.7809,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 13299.1969,
+      "is_preliminary": false
+    }
+  ]
+}

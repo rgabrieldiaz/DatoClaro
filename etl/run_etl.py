@@ -103,10 +103,27 @@ def fetch_world_bank(external_id: str) -> list[Observation]:
     return observations
 
 
+def fetch_argentina_datos(endpoint_path: str) -> list[Observation]:
+    """Consulta endpoints públicos de api.argentinadatos.com (ej. riesgo-pais)."""
+    url = f"https://api.argentinadatos.com/v1/{endpoint_path.lstrip('/')}"
+    resp = requests.get(url, timeout=TIMEOUT)
+    resp.raise_for_status()
+    payload = resp.json()
+
+    observations: list[Observation] = []
+    for item in payload:
+        fecha = item.get("fecha")
+        valor = item.get("valor")
+        if fecha and valor is not None:
+            observations.append(Observation(date=fecha, value=float(valor)))
+    return observations
+
+
 FETCHERS = {
     "datos_gob_ar": fetch_datos_gob_ar,
     "bcra": fetch_bcra,
     "world_bank": fetch_world_bank,
+    "argentina_datos": fetch_argentina_datos,
 }
 
 
@@ -193,7 +210,71 @@ def fetch_pbi_nominal_millions() -> list[dict[str, Any]]:
     return expanded
 
 
-def build_deflators() -> None:
+def build_brecha_cambiaria(deflators_payload: dict[str, Any]) -> None:
+    """Calcula la brecha cambiaria diaria (%) entre Dólar CCL y Oficial A3500."""
+    ccl_map = {p["date"]: p["value"] for p in deflators_payload.get("usd_ccl", [])}
+    a3500_map = {p["date"]: p["value"] for p in deflators_payload.get("usd_a3500", [])}
+    common_dates = sorted(set(ccl_map.keys()) & set(a3500_map.keys()))
+
+    observations = [
+        {"date": d, "value": round(((ccl_map[d] - a3500_map[d]) / a3500_map[d]) * 100.0, 2)}
+        for d in common_dates
+        if a3500_map[d] > 0
+    ]
+    if not observations:
+        logger.warning("Sin fechas comunes entre CCL y A3500 para calcular brecha cambiaria.")
+        return
+
+    payload = {
+        "schema_version": "1.0.0",
+        "id": "brecha_cambiaria_pct",
+        "board": "inflacion-moneda",
+        "title": "Brecha Cambiaria — Dólar CCL vs. Oficial A3500",
+        "short_title": "Brecha cambiaria (%)",
+        "tier": "A",
+        "frequency": "daily",
+        "unit": {
+            "base": "percent",
+            "label": "% sobre A3500",
+            "convertible_to": [],
+        },
+        "source": {
+            "institution": "BCRA + ArgentinaDatos (Cálculo propio)",
+            "api_provider": "curated",
+            "external_id": "calc:ccl_vs_a3500",
+            "url": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Tipos_de_cambios.asp",
+            "last_updated": datetime.now(timezone.utc),
+        },
+        "methodology": {
+            "measures": "Diferencia porcentual diaria entre la cotización de venta del Dólar Contado con Liquidación (CCL) y el Tipo de Cambio Oficial Mayorista A3500.",
+            "blind_spots": "Cruza únicamente fechas hábiles coincidentes desde 2013; no captura el dólar blue ni restricciones de acceso por sector.",
+            "last_formula_change": {
+                "date": "2013-01-02",
+                "description": "Inicio de la serie histórica diaria de CCL empalmada con A3500 oficial.",
+                "doc_url": "https://www.bcra.gob.ar/Catalogo/apis.asp",
+            },
+            "has_backtesting": True,
+        },
+        "structural_breaks": [
+            {
+                "date": "2019-09-01",
+                "type": "methodology_change",
+                "label": "Restablecimiento de controles cambiarios",
+                "splice_available": False,
+            }
+        ],
+        "tags": ["brecha", "dolar", "ccl", "a3500", "cepo", "tipo de cambio"],
+        "related_series": ["reservas_brutas_bcra", "base_monetaria_bcra"],
+        "observations": observations,
+    }
+
+    validated = SeriesV1.model_validate(payload)
+    out = SERIES_DIR / "brecha_cambiaria_pct.json"
+    out.write_text(validated.model_dump_json(indent=2), encoding="utf-8")
+    logger.info("OK brecha_cambiaria_pct (%d observaciones calculadas).", len(validated.observations))
+
+
+def build_deflators() -> dict[str, Any]:
     """Genera/actualiza data/deflators.json (IPC acumulado, A3500, CCL y PBI nominal)."""
     ipc_file = SERIES_DIR / "ipc_nacional_mensual.json"
     ipc_empalmado: list[dict[str, Any]] = []
@@ -259,6 +340,7 @@ def build_deflators() -> None:
         len(deflators_payload["usd_ccl"]),
         len(deflators_payload["pbi_nominal"]),
     )
+    return deflators_payload
 
 
 def build_catalog() -> None:
@@ -305,7 +387,8 @@ def main() -> None:
         if process_series(item):
             success_count += 1
 
-    build_deflators()
+    deflators_payload = build_deflators()
+    build_brecha_cambiaria(deflators_payload)
     build_catalog()
     logger.info(
         "ETL finalizado: %d/%d series actualizadas.",
