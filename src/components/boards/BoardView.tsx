@@ -167,10 +167,10 @@ export function BoardView({
 
   return (
     <div>
-      {/* Strip 1: Board Selector */}
+      {/* Strip 1: Board Selector (sticky debajo del Navbar) */}
       <nav
         aria-label="Tableros económicos"
-        className="grid grid-cols-2 border-b border-black md:grid-cols-4"
+        className="sticky top-[56px] z-40 grid grid-cols-2 border-b border-black bg-white md:grid-cols-4"
       >
         {ALL_BOARDS.map((b, idx) => (
           <Link
