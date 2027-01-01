@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "id": "desocupacion_anual_wb",
+  "board": "actividad-empleo",
+  "title": "Tasa de Desocupación Total (% Fuerza Laboral)",
+  "short_title": "Desocupación (%)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "percent",
+    "label": "% fuerza laboral",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / OIT",
+    "api_provider": "world_bank",
+    "external_id": "ARG:SL.UEM.TOTL.ZS",
+    "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+    "last_updated": "2027-01-01T01:08:11.031038Z"
+  },
+  "methodology": {
+    "measures": "Proporción de la fuerza de trabajo que se encuentra sin empleo pero disponible y buscando activamente trabajo.",
+    "blind_spots": "No distingue entre empleo formal e informal ni captura el subempleo horario o trabajadores desalentados fuera de la PEA.",
+    "last_formula_change": {
+      "date": "2020-01-01",
+      "description": "Armonización periódica de estimaciones modeladas de la OIT sobre encuestas nacionales.",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SL.UEM.TOTL.ZS"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "desocupacion",
+    "empleo",
+    "desempleo",
+    "trabajo",
+    "mercado laboral"
+  ],
+  "related_series": [
+    "emae_desestacionalizado",
+    "crecimiento_pbi_anual_wb"
+  ],
+  "observations": [
+    {
+      "date": "1991-01-01",
+      "value": 5.44,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 6.36,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 10.1,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 11.76,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": 18.8,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 17.11,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 14.82,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 12.65,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": 14.05,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": 15.0,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": 17.32,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": 19.59,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 15.36,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 13.522,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 11.506,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 10.078,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 8.47,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 7.837,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": 8.645,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 7.714,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 7.18,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": 7.217,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 7.1,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": 7.268,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 7.577,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": 8.088,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 8.347,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": 9.22,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 9.843,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 11.461,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 8.736,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 6.805,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 6.139,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 7.15,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 7.145,
+      "is_preliminary": false
+    }
+  ]
+}

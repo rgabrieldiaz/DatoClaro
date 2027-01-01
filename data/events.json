@@ -1,0 +1,79 @@
+[
+  {
+    "id": "intervencion_indec_2007",
+    "date": "2007-01-29",
+    "title": "Inicio de cambios en la dirección técnica del IPC-INDEC",
+    "category": "metodologia",
+    "source_url": "https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf"
+  },
+  {
+    "id": "crisis_subprime_2008",
+    "date": "2008-09-15",
+    "title": "Crisis financiera internacional (quiebra de Lehman Brothers)",
+    "category": "shock_externo",
+    "source_url": "https://www.imf.org/en/Publications/WEO"
+  },
+  {
+    "id": "cepo_cambiario_2011",
+    "date": "2011-10-31",
+    "title": "Implementación del Programa de Consulta de Operaciones Cambiarias (AFIP/BCRA)",
+    "category": "regimen_cambiario",
+    "source_url": "https://www.boletinoficial.gob.ar/"
+  },
+  {
+    "id": "salida_cepo_2015",
+    "date": "2015-12-17",
+    "title": "Unificación del mercado de cambios (Com. A 5850 BCRA)",
+    "category": "regimen_cambiario",
+    "source_url": "https://www.bcra.gob.ar/Pdfs/comytexord/A5850.pdf"
+  },
+  {
+    "id": "normalizacion_indec_2016",
+    "date": "2016-06-15",
+    "title": "Reanudación de la publicación oficial del IPC por el INDEC",
+    "category": "metodologia",
+    "source_url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31"
+  },
+  {
+    "id": "acuerdo_fmi_2018",
+    "date": "2018-06-20",
+    "title": "Aprobación de acuerdo Stand-By con el FMI",
+    "category": "financiamiento",
+    "source_url": "https://www.imf.org/en/News/Articles/2018/06/20/pr18245-argentina-imf-executive-board-approves-us50-billion-stand-by-arrangement"
+  },
+  {
+    "id": "reinstauracion_cepo_2019",
+    "date": "2019-09-01",
+    "title": "Restablecimiento de controles cambiarios (Decreto 609/2019)",
+    "category": "regimen_cambiario",
+    "source_url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/215206/20190901"
+  },
+  {
+    "id": "pandemia_aspo_2020",
+    "date": "2020-03-20",
+    "title": "Inicio del Aislamiento Social, Preventivo y Obligatorio (Decreto 297/2020)",
+    "category": "shock_externo",
+    "source_url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/227042/20200320"
+  },
+  {
+    "id": "sequia_historica_2023",
+    "date": "2023-03-01",
+    "title": "Sequía severa en la región pampeana (caída histórica de cosecha gruesa)",
+    "category": "shock_externo",
+    "source_url": "https://www.bcr.com.ar/es/mercados/investigacion-y-desarrollo/informativo-semanal"
+  },
+  {
+    "id": "dnu_70_2023",
+    "date": "2023-12-20",
+    "title": "Publicación del DNU 70/2023 (Bases para la Reconstrucción de la Economía)",
+    "category": "regulatorio",
+    "source_url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/301122/20231221"
+  },
+  {
+    "id": "ley_bases_2024",
+    "date": "2024-07-08",
+    "title": "Promulgación de la Ley 27.742 (Ley de Bases y Puntos de Partida)",
+    "category": "regulatorio",
+    "source_url": "https://www.boletinoficial.gob.ar/detalleAviso/primera/310197/20240708"
+  }
+]

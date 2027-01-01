@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0.0",
+  "id": "crecimiento_pbi_anual_wb",
+  "board": "actividad-empleo",
+  "title": "Crecimiento Anual del PBI Real (Argentina)",
+  "short_title": "Crecimiento PBI (% anual)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "percent",
+    "label": "% anual",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial",
+    "api_provider": "world_bank",
+    "external_id": "ARG:NY.GDP.MKTP.KD.ZG",
+    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG",
+    "last_updated": "2027-01-01T01:08:10.937103Z"
+  },
+  "methodology": {
+    "measures": "Tasa de crecimiento porcentual anual del Producto Bruto Interno a precios constantes en moneda local, armonizada para comparaciones internacionales.",
+    "blind_spots": "Frecuencia anual con rezago de publicación; no captura giros trimestrales o mensuales del ciclo ni variaciones de la economía informal no estimada.",
+    "last_formula_change": {
+      "date": "2016-01-01",
+      "description": "Actualización de series de cuentas nacionales conforme a revisiones base 2004.",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD.ZG"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "pbi",
+    "actividad",
+    "crecimiento",
+    "consumo",
+    "recesion",
+    "economia",
+    "latam"
+  ],
+  "related_series": [
+    "emae_desestacionalizado",
+    "desocupacion_anual_wb"
+  ],
+  "observations": [
+    {
+      "date": "1961-01-01",
+      "value": 5.4278,
+      "is_preliminary": false
+    },
+    {
+      "date": "1962-01-01",
+      "value": -0.852,
+      "is_preliminary": false
+    },
+    {
+      "date": "1963-01-01",
+      "value": -5.3082,
+      "is_preliminary": false
+    },
+    {
+      "date": "1964-01-01",
+      "value": 10.1303,
+      "is_preliminary": false
+    },
+    {
+      "date": "1965-01-01",
+      "value": 10.5694,
+      "is_preliminary": false
+    },
+    {
+      "date": "1966-01-01",
+      "value": -0.6597,
+      "is_preliminary": false
+    },
+    {
+      "date": "1967-01-01",
+      "value": 3.192,
+      "is_preliminary": false
+    },
+    {
+      "date": "1968-01-01",
+      "value": 4.8225,
+      "is_preliminary": false
+    },
+    {
+      "date": "1969-01-01",
+      "value": 9.6795,
+      "is_preliminary": false
+    },
+    {
+      "date": "1970-01-01",
+      "value": 3.0456,
+      "is_preliminary": false
+    },
+    {
+      "date": "1971-01-01",
+      "value": 5.6581,
+      "is_preliminary": false
+    },
+    {
+      "date": "1972-01-01",
+      "value": 1.6284,
+      "is_preliminary": false
+    },
+    {
+      "date": "1973-01-01",
+      "value": 2.8118,
+      "is_preliminary": false
+    },
+    {
+      "date": "1974-01-01",
+      "value": 5.5338,
+      "is_preliminary": false
+    },
+    {
+      "date": "1975-01-01",
+      "value": -0.0284,
+      "is_preliminary": false
+    },
+    {
+      "date": "1976-01-01",
+      "value": -2.0183,
+      "is_preliminary": false
+    },
+    {
+      "date": "1977-01-01",
+      "value": 6.9341,
+      "is_preliminary": false
+    },
+    {
+      "date": "1978-01-01",
+      "value": -4.5061,
+      "is_preliminary": false
+    },
+    {
+      "date": "1979-01-01",
+      "value": 10.2228,
+      "is_preliminary": false
+    },
+    {
+      "date": "1980-01-01",
+      "value": 1.5188,
+      "is_preliminary": false
+    },
+    {
+      "date": "1981-01-01",
+      "value": -5.1898,
+      "is_preliminary": false
+    },
+    {
+      "date": "1982-01-01",
+      "value": -0.7357,
+      "is_preliminary": false
+    },
+    {
+      "date": "1983-01-01",
+      "value": 4.3491,
+      "is_preliminary": false
+    },
+    {
+      "date": "1984-01-01",
+      "value": 1.5707,
+      "is_preliminary": false
+    },
+    {
+      "date": "1985-01-01",
+      "value": -5.189,
+      "is_preliminary": false
+    },
+    {
+      "date": "1986-01-01",
+      "value": 6.1534,
+      "is_preliminary": false
+    },
+    {
+      "date": "1987-01-01",
+      "value": 2.7049,
+      "is_preliminary": false
+    },
+    {
+      "date": "1988-01-01",
+      "value": -1.0899,
+      "is_preliminary": false
+    },
+    {
+      "date": "1989-01-01",
+      "value": -7.1569,
+      "is_preliminary": false
+    },
+    {
+      "date": "1990-01-01",
+      "value": -2.4672,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": 9.1331,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 7.9373,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 8.207,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": 5.8362,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": -2.8452,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": 5.5267,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": 8.111,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": 3.8502,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": -3.3855,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": -0.789,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": -4.4088,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": -10.8945,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": 8.837,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": 9.0296,
+      "is_preliminary": false
+    },
+    {
+      "date": "2005-01-01",
+      "value": 8.8517,
+      "is_preliminary": false
+    },
+    {
+      "date": "2006-01-01",
+      "value": 8.0472,
+      "is_preliminary": false
+    },
+    {
+      "date": "2007-01-01",
+      "value": 9.0077,
+      "is_preliminary": false
+    },
+    {
+      "date": "2008-01-01",
+      "value": 4.0572,
+      "is_preliminary": false
+    },
+    {
+      "date": "2009-01-01",
+      "value": -5.9185,
+      "is_preliminary": false
+    },
+    {
+      "date": "2010-01-01",
+      "value": 10.1254,
+      "is_preliminary": false
+    },
+    {
+      "date": "2011-01-01",
+      "value": 6.004,
+      "is_preliminary": false
+    },
+    {
+      "date": "2012-01-01",
+      "value": -1.0264,
+      "is_preliminary": false
+    },
+    {
+      "date": "2013-01-01",
+      "value": 2.4053,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": -2.5126,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": 2.7312,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": -2.0803,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": 2.8185,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": -2.6174,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": -2.0009,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": -9.9005,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 10.4418,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 6.0207,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": -1.8508,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": -1.3678,
+      "is_preliminary": false
+    },
+    {
+      "date": "2025-01-01",
+      "value": 4.4832,
+      "is_preliminary": false
+    }
+  ]
+}

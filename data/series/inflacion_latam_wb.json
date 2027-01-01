@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "id": "inflacion_latam_wb",
+  "board": "inflacion-moneda",
+  "title": "Inflación Anual — Espejo Internacional (Argentina)",
+  "short_title": "Inflación anual (Banco Mundial)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "percent",
+    "label": "% anual",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial",
+    "api_provider": "world_bank",
+    "external_id": "ARG:FP.CPI.TOTL.ZG",
+    "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+    "last_updated": "2027-01-01T01:08:10.289037Z"
+  },
+  "methodology": {
+    "measures": "Variación porcentual anual del índice de precios al consumidor armonizado para comparaciones internacionales.",
+    "blind_spots": "Periodicidad anual con rezago respecto a las publicaciones mensuales locales.",
+    "last_formula_change": {
+      "date": "2018-01-01",
+      "description": "Actualización de serie empalmada en World Development Indicators (WDI).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "inflacion",
+    "latam",
+    "banco mundial",
+    "comparativa internacional",
+    "anual"
+  ],
+  "related_series": [
+    "ipc_nacional_mensual"
+  ],
+  "observations": [
+    {
+      "date": "2018-01-01",
+      "value": 34.2772,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": 53.5483,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": 42.0151,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": 48.4094,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": 72.4308,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": 133.4889,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 219.8839,
+      "is_preliminary": false
+    }
+  ]
+}

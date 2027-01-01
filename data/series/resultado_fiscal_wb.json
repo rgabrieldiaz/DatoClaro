@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "id": "resultado_fiscal_wb",
+  "board": "cuentas-publicas",
+  "title": "Resultado Fiscal Global (% del PBI)",
+  "short_title": "Resultado Fiscal (% PBI)",
+  "tier": "A",
+  "frequency": "annual",
+  "unit": {
+    "base": "pct_gdp",
+    "label": "% del PBI",
+    "convertible_to": []
+  },
+  "source": {
+    "institution": "Banco Mundial / FMI",
+    "api_provider": "world_bank",
+    "external_id": "ARG:GC.NLD.TOTL.GD.ZS",
+    "url": "https://data.worldbank.org/indicator/GC.NLD.TOTL.GD.ZS",
+    "last_updated": "2027-01-01T01:08:11.119048Z"
+  },
+  "methodology": {
+    "measures": "Capacidad o necesidad neta de financiamiento del gobierno central (ingresos menos gastos totales, incluyendo intereses) como porcentaje del PBI.",
+    "blind_spots": "Se publica en base anual y con rezago; no reemplaza el seguimiento mensual base caja del Sector Público Nacional ni consolida déficits provinciales.",
+    "last_formula_change": {
+      "date": "2014-01-01",
+      "description": "Adopción del Manual de Estadísticas de Finanzas Públicas (MEFP 2014).",
+      "doc_url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/GC.NLD.TOTL.GD.ZS"
+    },
+    "has_backtesting": true
+  },
+  "structural_breaks": [],
+  "tags": [
+    "fiscal",
+    "deficit",
+    "superavit",
+    "gasto publico",
+    "cuentas publicas",
+    "pbi",
+    "deuda"
+  ],
+  "related_series": [],
+  "observations": [
+    {
+      "date": "1990-01-01",
+      "value": -0.1078,
+      "is_preliminary": false
+    },
+    {
+      "date": "1991-01-01",
+      "value": -0.2295,
+      "is_preliminary": false
+    },
+    {
+      "date": "1992-01-01",
+      "value": 0.2646,
+      "is_preliminary": false
+    },
+    {
+      "date": "1993-01-01",
+      "value": 0.4832,
+      "is_preliminary": false
+    },
+    {
+      "date": "1994-01-01",
+      "value": -0.3261,
+      "is_preliminary": false
+    },
+    {
+      "date": "1995-01-01",
+      "value": -1.718,
+      "is_preliminary": false
+    },
+    {
+      "date": "1996-01-01",
+      "value": -2.334,
+      "is_preliminary": false
+    },
+    {
+      "date": "1997-01-01",
+      "value": -1.6575,
+      "is_preliminary": false
+    },
+    {
+      "date": "1998-01-01",
+      "value": -1.5862,
+      "is_preliminary": false
+    },
+    {
+      "date": "1999-01-01",
+      "value": -2.9244,
+      "is_preliminary": false
+    },
+    {
+      "date": "2000-01-01",
+      "value": -2.7722,
+      "is_preliminary": false
+    },
+    {
+      "date": "2001-01-01",
+      "value": -3.3195,
+      "is_preliminary": false
+    },
+    {
+      "date": "2002-01-01",
+      "value": -5.7063,
+      "is_preliminary": false
+    },
+    {
+      "date": "2003-01-01",
+      "value": -2.8294,
+      "is_preliminary": false
+    },
+    {
+      "date": "2004-01-01",
+      "value": -0.4253,
+      "is_preliminary": false
+    },
+    {
+      "date": "2014-01-01",
+      "value": -2.9061,
+      "is_preliminary": false
+    },
+    {
+      "date": "2015-01-01",
+      "value": -3.3901,
+      "is_preliminary": false
+    },
+    {
+      "date": "2016-01-01",
+      "value": -5.3338,
+      "is_preliminary": false
+    },
+    {
+      "date": "2017-01-01",
+      "value": -5.5182,
+      "is_preliminary": false
+    },
+    {
+      "date": "2018-01-01",
+      "value": -5.3364,
+      "is_preliminary": false
+    },
+    {
+      "date": "2019-01-01",
+      "value": -4.9289,
+      "is_preliminary": false
+    },
+    {
+      "date": "2020-01-01",
+      "value": -8.6955,
+      "is_preliminary": false
+    },
+    {
+      "date": "2021-01-01",
+      "value": -4.3724,
+      "is_preliminary": false
+    },
+    {
+      "date": "2022-01-01",
+      "value": -4.4271,
+      "is_preliminary": false
+    },
+    {
+      "date": "2023-01-01",
+      "value": -3.5664,
+      "is_preliminary": false
+    },
+    {
+      "date": "2024-01-01",
+      "value": 0.0769,
+      "is_preliminary": false
+    }
+  ]
+}

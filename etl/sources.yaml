@@ -1,0 +1,253 @@
+series:
+  # --- TABLERO 1: INFLACIÓN Y MONEDA ---
+  - id: "ipc_nacional_mensual"
+    board: "inflacion-moneda"
+    title: "IPC Nacional — Variación Mensual"
+    short_title: "Inflación mensual (IPC)"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "percent"
+      label: "% mensual"
+      convertible_to: ["index_base_100", "yoy_percent"]
+    source:
+      institution: "INDEC"
+      api_provider: "datos_gob_ar"
+      external_id: "145.3_INGNACUAL_DICI_M_38"
+      url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31"
+    methodology:
+      measures: "Variación mensual de precios de una canasta representativa de bienes y servicios en aglomerados urbanos de las 6 regiones del país."
+      blind_spots: "Utiliza ponderadores derivados de la ENGHo 2004-2005, lo que puede subrepresentar cambios recientes en el peso de tarifas y servicios."
+      last_formula_change:
+        date: "2016-12-01"
+        description: "Inicio de cobertura nacional tras la normalización estadística del INDEC."
+        doc_url: "https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf"
+      has_backtesting: true
+    structural_breaks:
+      - date: "2007-01-01"
+        end_date: "2015-12-01"
+        type: "intervention"
+        label: "Intervención estadística INDEC"
+        splice_available: true
+        splice_source: "IPC Congreso / CABA + San Luis"
+    tags: ["inflacion", "ipc", "precios", "costo de vida", "mensual"]
+    related_series: ["reservas_brutas_bcra", "inflacion_latam_wb"]
+
+  - id: "reservas_brutas_bcra"
+    board: "inflacion-moneda"
+    title: "Reservas Internacionales Brutas del BCRA"
+    short_title: "Reservas Brutas (USD)"
+    tier: "A"
+    frequency: "daily"
+    unit:
+      base: "usd_nominal"
+      label: "Millones de USD"
+      convertible_to: []
+    source:
+      institution: "BCRA"
+      api_provider: "bcra"
+      external_id: "1"
+      url: "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
+    methodology:
+      measures: "Stock diario de reservas internacionales brutas contabilizadas en el balance del Banco Central."
+      blind_spots: "Incluye encajes bancarios, swaps de monedas y pasivos de corto plazo; no equivale a reservas netas de libre disponibilidad."
+      last_formula_change:
+        date: "2003-01-01"
+        description: "Publicación diaria estandarizada de principales variables monetarias (API v4.0)."
+        doc_url: "https://www.bcra.gob.ar/Catalogo/apis.asp"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["reservas", "bcra", "dolares", "banco central", "divisas"]
+    related_series: ["ipc_nacional_mensual", "inflacion_latam_wb"]
+
+  - id: "inflacion_latam_wb"
+    board: "inflacion-moneda"
+    title: "Inflación Anual — Espejo Internacional (Argentina)"
+    short_title: "Inflación anual (Banco Mundial)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% anual"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "ARG:FP.CPI.TOTL.ZG"
+      url: "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+    methodology:
+      measures: "Variación porcentual anual del índice de precios al consumidor armonizado para comparaciones internacionales."
+      blind_spots: "Periodicidad anual con rezago respecto a las publicaciones mensuales locales."
+      last_formula_change:
+        date: "2018-01-01"
+        description: "Actualización de serie empalmada en World Development Indicators (WDI)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FP.CPI.TOTL.ZG"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["inflacion", "latam", "banco mundial", "comparativa internacional", "anual"]
+    related_series: ["ipc_nacional_mensual"]
+
+  # --- TABLERO 2: ACTIVIDAD Y EMPLEO ---
+  - id: "emae_desestacionalizado"
+    board: "actividad-empleo"
+    title: "EMAE — Estimador Mensual de Actividad Económica (Desestacionalizado)"
+    short_title: "EMAE desestacionalizado"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "index"
+      label: "Índice 2004=100"
+      convertible_to: []
+    source:
+      institution: "INDEC"
+      api_provider: "datos_gob_ar"
+      external_id: "143.3_NO_PR_2004_A_31"
+      url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-48"
+    methodology:
+      measures: "Evolución mensual de la actividad económica agregada ajustada por estacionalidad (Base 2004=100), anticipo del PBI trimestral."
+      blind_spots: "Utiliza estructura sectorial de año base 2004 y puede sufrir revisiones posteriores ante la publicación del PBI trimestral."
+      last_formula_change:
+        date: "2016-06-01"
+        description: "Revisión de series desestacionalizadas y empalme base 2004."
+        doc_url: "https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_2016.pdf"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["emae", "actividad", "consumo", "economia", "pbi", "recesion"]
+    related_series: ["crecimiento_pbi_anual_wb", "desocupacion_anual_wb"]
+
+  - id: "crecimiento_pbi_anual_wb"
+    board: "actividad-empleo"
+    title: "Crecimiento Anual del PBI Real (Argentina)"
+    short_title: "Crecimiento PBI (% anual)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% anual"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial"
+      api_provider: "world_bank"
+      external_id: "ARG:NY.GDP.MKTP.KD.ZG"
+      url: "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG"
+    methodology:
+      measures: "Tasa de crecimiento porcentual anual del Producto Bruto Interno a precios constantes en moneda local, armonizada para comparaciones internacionales."
+      blind_spots: "Frecuencia anual con rezago de publicación; no captura giros trimestrales o mensuales del ciclo ni variaciones de la economía informal no estimada."
+      last_formula_change:
+        date: "2016-01-01"
+        description: "Actualización de series de cuentas nacionales conforme a revisiones base 2004."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GDP.MKTP.KD.ZG"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["pbi", "actividad", "crecimiento", "consumo", "recesion", "economia", "latam"]
+    related_series: ["emae_desestacionalizado", "desocupacion_anual_wb"]
+
+  - id: "desocupacion_anual_wb"
+    board: "actividad-empleo"
+    title: "Tasa de Desocupación Total (% Fuerza Laboral)"
+    short_title: "Desocupación (%)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "percent"
+      label: "% fuerza laboral"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / OIT"
+      api_provider: "world_bank"
+      external_id: "ARG:SL.UEM.TOTL.ZS"
+      url: "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS"
+    methodology:
+      measures: "Proporción de la fuerza de trabajo que se encuentra sin empleo pero disponible y buscando activamente trabajo."
+      blind_spots: "No distingue entre empleo formal e informal ni captura el subempleo horario o trabajadores desalentados fuera de la PEA."
+      last_formula_change:
+        date: "2020-01-01"
+        description: "Armonización periódica de estimaciones modeladas de la OIT sobre encuestas nacionales."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SL.UEM.TOTL.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["desocupacion", "empleo", "desempleo", "trabajo", "mercado laboral"]
+    related_series: ["emae_desestacionalizado", "crecimiento_pbi_anual_wb"]
+
+  # --- TABLERO 3: CUENTAS PÚBLICAS ---
+  - id: "resultado_fiscal_wb"
+    board: "cuentas-publicas"
+    title: "Resultado Fiscal Global (% del PBI)"
+    short_title: "Resultado Fiscal (% PBI)"
+    tier: "A"
+    frequency: "annual"
+    unit:
+      base: "pct_gdp"
+      label: "% del PBI"
+      convertible_to: []
+    source:
+      institution: "Banco Mundial / FMI"
+      api_provider: "world_bank"
+      external_id: "ARG:GC.NLD.TOTL.GD.ZS"
+      url: "https://data.worldbank.org/indicator/GC.NLD.TOTL.GD.ZS"
+    methodology:
+      measures: "Capacidad o necesidad neta de financiamiento del gobierno central (ingresos menos gastos totales, incluyendo intereses) como porcentaje del PBI."
+      blind_spots: "Se publica en base anual y con rezago; no reemplaza el seguimiento mensual base caja del Sector Público Nacional ni consolida déficits provinciales."
+      last_formula_change:
+        date: "2014-01-01"
+        description: "Adopción del Manual de Estadísticas de Finanzas Públicas (MEFP 2014)."
+        doc_url: "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/GC.NLD.TOTL.GD.ZS"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["fiscal", "deficit", "superavit", "gasto publico", "cuentas publicas", "pbi", "deuda"]
+    related_series: []
+
+  # --- TABLERO 4: POBREZA E INGRESOS ---
+  - id: "ripte_nominal"
+    board: "pobreza-ingresos"
+    title: "RIPTE — Remuneración Imponible Promedio de los Trabajadores Estables"
+    short_title: "RIPTE (ARS)"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "ars_nominal"
+      label: "ARS corrientes"
+      convertible_to: ["constant_ipc"]
+    source:
+      institution: "Sec. de Seguridad Social / Trabajo"
+      api_provider: "datos_gob_ar"
+      external_id: "158.1_REPTE_0_0_5"
+      url: "https://www.argentina.gob.ar/trabajo/seguridadsocial/ripte"
+    methodology:
+      measures: "Remuneración promedio sujeta a aportes al SIPA de trabajadores estables en relación de dependencia del sector privado y público."
+      blind_spots: "Excluye trabajadores informales, monotributistas y conceptos no remunerativos; su comparación intertemporal exige deflactar por IPC."
+      last_formula_change:
+        date: "2016-01-01"
+        description: "Publicación mensual estandarizada en el Portal de Datos Abiertos."
+        doc_url: "https://www.argentina.gob.ar/trabajo/seguridadsocial/ripte"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["ripte", "salarios", "ingresos", "sueldos", "poder adquisitivo"]
+    related_series: ["linea_pobreza_cbt", "ipc_nacional_mensual"]
+
+  - id: "linea_pobreza_cbt"
+    board: "pobreza-ingresos"
+    title: "Línea de Pobreza (Canasta Básica Total — Adulto Equivalente)"
+    short_title: "Línea de pobreza (ARS)"
+    tier: "A"
+    frequency: "monthly"
+    unit:
+      base: "ars_nominal"
+      label: "ARS corrientes"
+      convertible_to: ["constant_ipc"]
+    source:
+      institution: "INDEC"
+      api_provider: "datos_gob_ar"
+      external_id: "150.1_LA_POBREZA_0_D_13"
+      url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-149"
+    methodology:
+      measures: "Costo mensual en pesos corrientes de la Canasta Básica Total (alimentos y servicios esenciales) para un adulto equivalente en GBA."
+      blind_spots: "Es un umbral monetario en pesos corrientes; sin deflactar por IPC no permite comparar capacidad de compra real en el tiempo. No incluye alquileres."
+      last_formula_change:
+        date: "2016-04-01"
+        description: "Actualización de la valorización de la CBT tras la normalización estadística."
+        doc_url: "https://www.indec.gob.ar/ftp/cuadros/sociedad/EPH_metodologia_22_pobreza.pdf"
+      has_backtesting: true
+    structural_breaks: []
+    tags: ["pobreza", "canasta", "cbt", "indigencia", "ingresos", "costo de vida"]
+    related_series: ["ripte_nominal", "ipc_nacional_mensual"]

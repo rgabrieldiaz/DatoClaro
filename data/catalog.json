@@ -1,0 +1,183 @@
+{
+  "generated_at": "2027-01-01T01:08:13.002142+00:00",
+  "total_series": 9,
+  "series": [
+    {
+      "id": "crecimiento_pbi_anual_wb",
+      "board": "actividad-empleo",
+      "title": "Crecimiento Anual del PBI Real (Argentina)",
+      "short_title": "Crecimiento PBI (% anual)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% anual",
+      "tags": [
+        "pbi",
+        "actividad",
+        "crecimiento",
+        "consumo",
+        "recesion",
+        "economia",
+        "latam"
+      ],
+      "start_date": "1961-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T01:08:10.937103Z"
+    },
+    {
+      "id": "desocupacion_anual_wb",
+      "board": "actividad-empleo",
+      "title": "Tasa de Desocupación Total (% Fuerza Laboral)",
+      "short_title": "Desocupación (%)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% fuerza laboral",
+      "tags": [
+        "desocupacion",
+        "empleo",
+        "desempleo",
+        "trabajo",
+        "mercado laboral"
+      ],
+      "start_date": "1991-01-01",
+      "end_date": "2025-01-01",
+      "last_updated": "2027-01-01T01:08:11.031038Z"
+    },
+    {
+      "id": "emae_desestacionalizado",
+      "board": "actividad-empleo",
+      "title": "EMAE — Estimador Mensual de Actividad Económica (Desestacionalizado)",
+      "short_title": "EMAE desestacionalizado",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "Índice 2004=100",
+      "tags": [
+        "emae",
+        "actividad",
+        "consumo",
+        "economia",
+        "pbi",
+        "recesion"
+      ],
+      "start_date": "2004-01-01",
+      "end_date": "2026-08-01",
+      "last_updated": "2027-01-01T01:08:10.841320Z"
+    },
+    {
+      "id": "inflacion_latam_wb",
+      "board": "inflacion-moneda",
+      "title": "Inflación Anual — Espejo Internacional (Argentina)",
+      "short_title": "Inflación anual (Banco Mundial)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% anual",
+      "tags": [
+        "inflacion",
+        "latam",
+        "banco mundial",
+        "comparativa internacional",
+        "anual"
+      ],
+      "start_date": "2018-01-01",
+      "end_date": "2024-01-01",
+      "last_updated": "2027-01-01T01:08:10.289037Z"
+    },
+    {
+      "id": "ipc_nacional_mensual",
+      "board": "inflacion-moneda",
+      "title": "IPC Nacional — Variación Mensual",
+      "short_title": "Inflación mensual (IPC)",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "% mensual",
+      "tags": [
+        "inflacion",
+        "ipc",
+        "precios",
+        "costo de vida",
+        "mensual"
+      ],
+      "start_date": "2017-01-01",
+      "end_date": "2026-10-01",
+      "last_updated": "2027-01-01T01:08:09.515114Z"
+    },
+    {
+      "id": "linea_pobreza_cbt",
+      "board": "pobreza-ingresos",
+      "title": "Línea de Pobreza (Canasta Básica Total — Adulto Equivalente)",
+      "short_title": "Línea de pobreza (ARS)",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "ARS corrientes",
+      "tags": [
+        "pobreza",
+        "canasta",
+        "cbt",
+        "indigencia",
+        "ingresos",
+        "costo de vida"
+      ],
+      "start_date": "2016-04-01",
+      "end_date": "2026-09-01",
+      "last_updated": "2027-01-01T01:08:12.303112Z"
+    },
+    {
+      "id": "reservas_brutas_bcra",
+      "board": "inflacion-moneda",
+      "title": "Reservas Internacionales Brutas del BCRA",
+      "short_title": "Reservas Brutas (USD)",
+      "tier": "A",
+      "frequency": "daily",
+      "unit_label": "Millones de USD",
+      "tags": [
+        "reservas",
+        "bcra",
+        "dolares",
+        "banco central",
+        "divisas"
+      ],
+      "start_date": "2003-01-02",
+      "end_date": "2026-12-28",
+      "last_updated": "2027-01-01T01:08:10.186053Z"
+    },
+    {
+      "id": "resultado_fiscal_wb",
+      "board": "cuentas-publicas",
+      "title": "Resultado Fiscal Global (% del PBI)",
+      "short_title": "Resultado Fiscal (% PBI)",
+      "tier": "A",
+      "frequency": "annual",
+      "unit_label": "% del PBI",
+      "tags": [
+        "fiscal",
+        "deficit",
+        "superavit",
+        "gasto publico",
+        "cuentas publicas",
+        "pbi",
+        "deuda"
+      ],
+      "start_date": "1990-01-01",
+      "end_date": "2024-01-01",
+      "last_updated": "2027-01-01T01:08:11.119048Z"
+    },
+    {
+      "id": "ripte_nominal",
+      "board": "pobreza-ingresos",
+      "title": "RIPTE — Remuneración Imponible Promedio de los Trabajadores Estables",
+      "short_title": "RIPTE (ARS)",
+      "tier": "A",
+      "frequency": "monthly",
+      "unit_label": "ARS corrientes",
+      "tags": [
+        "ripte",
+        "salarios",
+        "ingresos",
+        "sueldos",
+        "poder adquisitivo"
+      ],
+      "start_date": "1994-07-01",
+      "end_date": "2026-08-01",
+      "last_updated": "2027-01-01T01:08:11.745674Z"
+    }
+  ]
+}

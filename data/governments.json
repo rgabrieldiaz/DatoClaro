@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kirchner_2003",
+    "label": "N. Kirchner (2003–2007)",
+    "start_date": "2003-05-25",
+    "end_date": "2007-12-09"
+  },
+  {
+    "id": "cfk_1_2007",
+    "label": "C. Fernández I (2007–2011)",
+    "start_date": "2007-12-10",
+    "end_date": "2011-12-09"
+  },
+  {
+    "id": "cfk_2_2011",
+    "label": "C. Fernández II (2011–2015)",
+    "start_date": "2011-12-10",
+    "end_date": "2015-12-09"
+  },
+  {
+    "id": "macri_2015",
+    "label": "M. Macri (2015–2019)",
+    "start_date": "2015-12-10",
+    "end_date": "2019-12-09"
+  },
+  {
+    "id": "fernandez_2019",
+    "label": "A. Fernández (2019–2023)",
+    "start_date": "2019-12-10",
+    "end_date": "2023-12-09"
+  },
+  {
+    "id": "milei_2023",
+    "label": "J. Milei (2023–act.)",
+    "start_date": "2023-12-10",
+    "end_date": null
+  }
+]

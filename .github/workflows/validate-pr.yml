@@ -1,0 +1,85 @@
+name: Validar PR — Datos, TypeScript y Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-data:
+    name: Validar esquema Pydantic (JSONs)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias ETL
+        run: pip install -r etl/requirements.txt
+
+      - name: Validar data/series/*.json y data/catalog.json contra etl/schema.py
+        run: |
+          python - <<'EOF'
+          import json
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("etl").resolve()))
+          from schema import CatalogEntry, SeriesV1
+
+          series_dir = Path("data/series")
+          files = sorted(series_dir.glob("*.json")) if series_dir.exists() else []
+
+          if not files:
+              print("Aviso: todavía no hay archivos en data/series/. Se omite validación de series.")
+          else:
+              for f in files:
+                  raw = json.loads(f.read_text(encoding="utf-8"))
+                  SeriesV1.model_validate(raw)
+                  print(f"OK {f.name}")
+
+          catalog_file = Path("data/catalog.json")
+          if catalog_file.exists():
+              catalog = json.loads(catalog_file.read_text(encoding="utf-8"))
+              for entry in catalog.get("series", []):
+                  CatalogEntry.model_validate(entry)
+              print(f"OK catalog.json ({len(catalog.get('series', []))} entradas)")
+          EOF
+
+  validate-web:
+    name: Validar TypeScript, Lint y Build Next.js
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Chequeo de tipos (TypeScript)
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build de producción (Next.js)
+        env:
+          GEMINI_API_KEY: ""
+        run: npm run build
